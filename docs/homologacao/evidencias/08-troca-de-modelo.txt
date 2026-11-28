@@ -1,0 +1,60 @@
+# Troca do modelo físico de ticket-classification (F1) só no gateway, 2026-11-28T14:31:04Z
+## ANTES
+23:  - model_name: ticket-classification          # primário
+24-    litellm_params:
+25-      model: openai/gpt-fake-large
+26-      input_cost_per_token: 0.0000025   # US$ 2,50 / 10,00 por 1M (provider-fake/README.md)
+app Id=dab763142a772b3b5fcdbea84a883a31b Image=sha256:ace42b3ddeb797dd0bad6b095a1d3eb36ea133a31463af155da32f8c17a3b8c7 StartedAt=2026-11-28T14:29:11.682252709Z RestartCount=0
+gateway StartedAt=2026-11-28T14:29:00.796882084Z
+{"ticket_id":"TK-00042","category":"delivery","priority":"high"}  HTTP 200 1.312649s
+  /admin/calls -> 2026-11-28T14:31:05.354+00:00 openai gpt-fake-large classify 200
+
+## Edição (só gateway/config.yaml): primário openai/gpt-fake-large -> anthropic/claude-fake-large
+warning: in the working copy of 'gateway/config.yaml', LF will be replaced by CRLF the next time Git touches it
+ gateway/config.yaml | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+warning: in the working copy of 'gateway/config.yaml', LF will be replaced by CRLF the next time Git touches it
+diff --git a/gateway/config.yaml b/gateway/config.yaml
+index f0c764b..62fa93f 100644
+--- a/gateway/config.yaml
++++ b/gateway/config.yaml
+@@ -22,12 +22,13 @@ model_list:
+   # ---------------- F1: ticket-classification ----------------
+   - model_name: ticket-classification          # primário
+     litellm_params:
+-      model: openai/gpt-fake-large
+-      input_cost_per_token: 0.0000025   # US$ 2,50 / 10,00 por 1M (provider-fake/README.md)
+-      output_cost_per_token: 0.00001
+-      api_base: http://provider-fake:8090/openai/v1
+-      api_key: os.environ/FAKE_OPENAI_KEY
++      model: anthropic/claude-fake-large
++      input_cost_per_token: 0.000003
++      output_cost_per_token: 0.000015
++      api_base: http://provider-fake:8090/anthropic
++      api_key: os.environ/FAKE_ANTHROPIC_KEY
+       timeout: 3                               # por tentativa; normal ~1,1 s
++      max_tokens: 2000
+ 
+   - model_name: ticket-classification-equivalent   # fallback técnico: large de OUTRO provider
+     litellm_params:
+
+$ docker compose restart gateway
+ Container desafio-arquitetura-era-ia-1-gateway-1 Started 
+gateway pronto em 9 s
+## DEPOIS
+app Id=dab763142a772b3b5fcdbea84a883a31b Image=sha256:ace42b3ddeb797dd0bad6b095a1d3eb36ea133a31463af155da32f8c17a3b8c7 StartedAt=2026-11-28T14:29:11.682252709Z RestartCount=0
+gateway StartedAt=2026-11-28T14:31:08.706051879Z
+{"ticket_id":"TK-00042","category":"delivery","priority":"high"}  HTTP 200 1.157987s
+  /admin/calls -> 2026-11-28T14:31:15.904+00:00 anthropic claude-fake-large classify 200
+app Up 2 minutes (healthy)
+edge Up 2 minutes
+gateway Up 8 seconds (health: starting)
+gateway-db Up 2 minutes (healthy)
+provider-fake Up 2 minutes (healthy)
+
+## RESTAURAÇÃO: git restore gateway/config.yaml + docker compose restart gateway
+ Container desafio-arquitetura-era-ia-1-gateway-1 Started 
+app Id=dab763142a772b3b5fcdbea84a883a31b Image=sha256:ace42b3ddeb797dd0bad6b095a1d3eb36ea133a31463af155da32f8c17a3b8c7 StartedAt=2026-11-28T14:29:11.682252709Z RestartCount=0
+gateway StartedAt=2026-11-28T14:31:19.543798532Z
+{"ticket_id":"TK-00042","category":"delivery","priority":"high"}  HTTP 200 1.252088s
+  /admin/calls -> 2026-11-28T14:31:26.800+00:00 openai gpt-fake-large classify 200

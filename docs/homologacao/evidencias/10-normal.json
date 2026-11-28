@@ -1,0 +1,449 @@
+{
+  "cenario": "normal",
+  "inicio": "2026-11-28T14:33:14.482+00:00",
+  "fim": "2026-11-28T14:34:27.327+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "criterios": [
+    {
+      "criterio": "F1 normal: 200, contrato válido e <= 3 s nas 9 entradas",
+      "ok": true,
+      "observado": "1.062–1.163 s"
+    },
+    {
+      "criterio": "F1 normal: TK-00042 = delivery/high, 1 chamada no primário",
+      "ok": true,
+      "observado": [
+        "openai/gpt-fake-large classify 200"
+      ]
+    },
+    {
+      "criterio": "F4 pedido-e-produto: {'order_number': '#481516', 'product': 'fone de ouvido bluetooth'}",
+      "ok": true,
+      "observado": "{'ticket_id': 'TK-00200', 'order_number': '#481516', 'product': 'fone de ouvido bluetooth'} em 1.239 s"
+    },
+    {
+      "criterio": "F4 so-pedido: {'order_number': '#481516', 'product': None}",
+      "ok": true,
+      "observado": "{'ticket_id': 'TK-00201', 'order_number': '#481516', 'product': None} em 1.088 s"
+    },
+    {
+      "criterio": "F4 so-produto: {'order_number': None, 'product': 'teclado mecânico'}",
+      "ok": true,
+      "observado": "{'ticket_id': 'TK-00202', 'order_number': None, 'product': 'teclado mecânico'} em 1.163 s"
+    },
+    {
+      "criterio": "F4 nenhum: {'order_number': None, 'product': None}",
+      "ok": true,
+      "observado": "{'ticket_id': 'TK-00203', 'order_number': None, 'product': None} em 1.062 s"
+    },
+    {
+      "criterio": "F2: Content-Type text/event-stream",
+      "ok": true,
+      "observado": "text/event-stream; charset=utf-8"
+    },
+    {
+      "criterio": "F2: 1º trecho <= 1,5 s",
+      "ok": true,
+      "observado": [
+        0.828,
+        0.813,
+        0.812
+      ]
+    },
+    {
+      "criterio": "F2: 1º trecho < 50% do total",
+      "ok": true,
+      "observado": [
+        "5.1% de 16.15 s",
+        "5.0% de 16.132 s",
+        "5.0% de 16.134 s"
+      ]
+    },
+    {
+      "criterio": "F2: entrega progressiva",
+      "ok": true,
+      "observado": [
+        "606 trechos em 15.273 s",
+        "606 trechos em 15.271 s",
+        "606 trechos em 15.272 s"
+      ]
+    },
+    {
+      "criterio": "F2: event end com o ticket_id e nada depois",
+      "ok": true,
+      "observado": [
+        "end",
+        "end",
+        "end"
+      ]
+    },
+    {
+      "criterio": "F2: provider chamado em streaming (1 chamada stream=true)",
+      "ok": true,
+      "observado": [
+        [
+          "anthropic/claude-fake-large suggest 200"
+        ],
+        [
+          "anthropic/claude-fake-large suggest 200"
+        ],
+        [
+          "anthropic/claude-fake-large suggest 200"
+        ]
+      ]
+    },
+    {
+      "criterio": "F3: 202 em <= 1 s com Location e Retry-After",
+      "ok": true,
+      "observado": "202 em 0.0029 s, Location /reports/topics/status/a0ea312f-14dc-4203-844a-edcb2cf10d57, Retry-After 5"
+    },
+    {
+      "criterio": "F3: estados 200 -> 303 -> resultado 200 com total_tickets 137 (1 dia)",
+      "ok": true,
+      "observado": "['running'] -> 303 em 9.872 s; total 137"
+    },
+    {
+      "criterio": "F3: 2ª leitura igual e nenhuma chamada nas leituras",
+      "ok": true,
+      "observado": 0
+    }
+  ],
+  "aprovado": true,
+  "evidencia": {
+    "f1": [
+      {
+        "status": 200,
+        "seconds": 1.098,
+        "body": {
+          "ticket_id": "TK-00042",
+          "category": "delivery",
+          "priority": "high"
+        },
+        "ticket": "TK-00042",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      },
+      {
+        "status": 200,
+        "seconds": 1.088,
+        "body": {
+          "ticket_id": "TK-00100",
+          "category": "payment",
+          "priority": "high"
+        },
+        "ticket": "TK-00100",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      },
+      {
+        "status": 200,
+        "seconds": 1.163,
+        "body": {
+          "ticket_id": "TK-00101",
+          "category": "exchange_return",
+          "priority": "medium"
+        },
+        "ticket": "TK-00101",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      },
+      {
+        "status": 200,
+        "seconds": 1.139,
+        "body": {
+          "ticket_id": "TK-00102",
+          "category": "product_defect",
+          "priority": "medium"
+        },
+        "ticket": "TK-00102",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      },
+      {
+        "status": 200,
+        "seconds": 1.089,
+        "body": {
+          "ticket_id": "TK-00103",
+          "category": "other",
+          "priority": "medium"
+        },
+        "ticket": "TK-00103",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      },
+      {
+        "status": 200,
+        "seconds": 1.087,
+        "body": {
+          "ticket_id": "TK-00104",
+          "category": "other",
+          "priority": "high"
+        },
+        "ticket": "TK-00104",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      },
+      {
+        "status": 200,
+        "seconds": 1.113,
+        "body": {
+          "ticket_id": "TK-00105",
+          "category": "delivery",
+          "priority": "medium"
+        },
+        "ticket": "TK-00105",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      },
+      {
+        "status": 200,
+        "seconds": 1.062,
+        "body": {
+          "ticket_id": "TK-00106",
+          "category": "other",
+          "priority": "low"
+        },
+        "ticket": "TK-00106",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      },
+      {
+        "status": 200,
+        "seconds": 1.088,
+        "body": {
+          "ticket_id": "TK-00107",
+          "category": "other",
+          "priority": "medium"
+        },
+        "ticket": "TK-00107",
+        "calls": [
+          "openai/gpt-fake-large classify 200"
+        ]
+      }
+    ],
+    "f4": {
+      "pedido-e-produto": {
+        "status": 200,
+        "seconds": 1.239,
+        "body": {
+          "ticket_id": "TK-00200",
+          "order_number": "#481516",
+          "product": "fone de ouvido bluetooth"
+        },
+        "calls": [
+          "openai/gpt-fake-large extract 200"
+        ]
+      },
+      "so-pedido": {
+        "status": 200,
+        "seconds": 1.088,
+        "body": {
+          "ticket_id": "TK-00201",
+          "order_number": "#481516",
+          "product": null
+        },
+        "calls": [
+          "openai/gpt-fake-large extract 200"
+        ]
+      },
+      "so-produto": {
+        "status": 200,
+        "seconds": 1.163,
+        "body": {
+          "ticket_id": "TK-00202",
+          "order_number": null,
+          "product": "teclado mecânico"
+        },
+        "calls": [
+          "openai/gpt-fake-large extract 200"
+        ]
+      },
+      "nenhum": {
+        "status": 200,
+        "seconds": 1.062,
+        "body": {
+          "ticket_id": "TK-00203",
+          "order_number": null,
+          "product": null
+        },
+        "calls": [
+          "openai/gpt-fake-large extract 200"
+        ]
+      }
+    },
+    "f2": [
+      {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers_s": 0.828,
+        "first_chunk_s": 0.828,
+        "total_s": 16.15,
+        "chunks": 606,
+        "terminal": "end",
+        "terminal_data": {
+          "ticket_id": "TK-00042"
+        },
+        "text_len": 2424,
+        "events_after_terminal": 0,
+        "body": null,
+        "ratio_first_total": 0.0513,
+        "spread_s": 15.273,
+        "text_head": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido",
+        "calls": [
+          {
+            "ts": "2026-11-28T14:33:29.020+00:00",
+            "provider": "anthropic",
+            "model": "claude-fake-large",
+            "task": "suggest",
+            "stream": true,
+            "status": 200,
+            "input_tokens": 19,
+            "output_tokens": 606,
+            "duration_ms": 16115
+          }
+        ]
+      },
+      {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers_s": 0.813,
+        "first_chunk_s": 0.813,
+        "total_s": 16.132,
+        "chunks": 606,
+        "terminal": "end",
+        "terminal_data": {
+          "ticket_id": "TK-00042"
+        },
+        "text_len": 2424,
+        "events_after_terminal": 0,
+        "body": null,
+        "ratio_first_total": 0.0504,
+        "spread_s": 15.271,
+        "text_head": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido",
+        "calls": [
+          {
+            "ts": "2026-11-28T14:33:45.173+00:00",
+            "provider": "anthropic",
+            "model": "claude-fake-large",
+            "task": "suggest",
+            "stream": true,
+            "status": 200,
+            "input_tokens": 19,
+            "output_tokens": 606,
+            "duration_ms": 16100
+          }
+        ]
+      },
+      {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers_s": 0.812,
+        "first_chunk_s": 0.812,
+        "total_s": 16.134,
+        "chunks": 606,
+        "terminal": "end",
+        "terminal_data": {
+          "ticket_id": "TK-00042"
+        },
+        "text_len": 2424,
+        "events_after_terminal": 0,
+        "body": null,
+        "ratio_first_total": 0.0503,
+        "spread_s": 15.272,
+        "text_head": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido",
+        "calls": [
+          {
+            "ts": "2026-11-28T14:34:01.311+00:00",
+            "provider": "anthropic",
+            "model": "claude-fake-large",
+            "task": "suggest",
+            "stream": true,
+            "status": 200,
+            "input_tokens": 19,
+            "output_tokens": 606,
+            "duration_ms": 16101
+          }
+        ]
+      }
+    ],
+    "f3": {
+      "accept_status": 202,
+      "accept_s": 0.0029,
+      "location": "/reports/topics/status/a0ea312f-14dc-4203-844a-edcb2cf10d57",
+      "retry_after": "5",
+      "accept_body": {
+        "job_id": "a0ea312f-14dc-4203-844a-edcb2cf10d57",
+        "state": "pending"
+      },
+      "states": [
+        {
+          "state": "running",
+          "t": 0.006
+        }
+      ],
+      "statuses": [
+        202,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        303,
+        200
+      ],
+      "final": "done",
+      "final_s": 9.872,
+      "result_location": "/reports/topics/a0ea312f-14dc-4203-844a-edcb2cf10d57",
+      "result_status": 200,
+      "total_tickets": 137,
+      "topics": 15,
+      "second_read_equal": true,
+      "calls_during_reads": 0,
+      "calls": [
+        "anthropic/claude-fake-large topics 200"
+      ]
+    }
+  }
+}

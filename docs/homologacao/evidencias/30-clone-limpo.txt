@@ -1,0 +1,81 @@
+# Clone limpo da versão candidata (Passo 16), 2026-11-28T14:42:47Z
+Origem: git clone do repositório local em 38c0b1e + diff da árvore de trabalho (candidata, sem commit por decisão do Igor)
+Diretório: helpdesk-validation (projeto compose novo: sem containers, volumes ou .env anteriores)
+$ ls .env
+ls: cannot access '.env': No such file or directory
+$ docker volume ls | grep helpdesk-validation
+(vazio)
+
+$ cp .env.example .env && docker compose up -d --build --wait
+ Container helpdesk-validation-app-1 Healthy 
+ Container helpdesk-validation-edge-1 Starting 
+ Container helpdesk-validation-edge-1 Started 
+ Container helpdesk-validation-gateway-db-1 Waiting 
+ Container helpdesk-validation-gateway-bootstrap-1 Waiting 
+ Container helpdesk-validation-provider-fake-1 Waiting 
+ Container helpdesk-validation-edge-1 Waiting 
+ Container helpdesk-validation-app-1 Waiting 
+ Container helpdesk-validation-gateway-1 Waiting 
+ Container helpdesk-validation-app-1 Healthy 
+ Container helpdesk-validation-provider-fake-1 Healthy 
+ Container helpdesk-validation-edge-1 Healthy 
+ Container helpdesk-validation-gateway-bootstrap-1 Exited 
+ Container helpdesk-validation-gateway-db-1 Healthy 
+ Container helpdesk-validation-gateway-1 Healthy 
+rc=0; tempo total: 28 s
+
+$ curl -s -i localhost:8000/health
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Sat, 28 Nov 2026 14:43:15 GMT
+Content-Type: application/json
+Content-Length: 15
+Connection: keep-alive
+
+{"status":"ok"}
+
+$ docker compose ps -a
+app | helpdesk-validation-app | Up 3 seconds (healthy)
+edge | nginx:1.27-alpine | Up 1 second
+gateway | ghcr.io/berriai/litellm:v1.102.1 | Up 19 seconds (healthy)
+gateway-bootstrap | ghcr.io/berriai/litellm:v1.102.1 | Exited (0) 4 seconds ago
+gateway-db | postgres:17.2-alpine | Up 24 seconds (healthy)
+provider-fake | helpdesk-validation-provider-fake | Up 25 seconds (healthy)
+
+$ docker compose logs gateway-bootstrap
+[bootstrap] helpdesk-app             sk-...0001  criada; budget=20.0 rpm=600 spend=0.0000000
+[bootstrap] governance-budget-demo   sk-...0001  criada; budget=0.0004 rpm=None spend=0.0000000
+[bootstrap] governance-rate-demo     sk-...0001  criada; budget=1.0 rpm=3 spend=0.0000000
+[bootstrap] concluído
+
+$ curl -s localhost:4000/key/info?key=<cada chave> (master key só para consulta)
+{'key_alias': 'helpdesk-app', 'models': ['ticket-classification', 'order-extraction', 'reply-suggestion', 'topics-report'], 'max_budget': 20.0, 'spend': 0.0, 'rpm_limit': 600, 'budget_duration': '30d'}
+{'key_alias': 'governance-budget-demo', 'models': ['ticket-classification'], 'max_budget': 0.0004, 'spend': 0.0, 'rpm_limit': None, 'budget_duration': None}
+{'key_alias': 'governance-rate-demo', 'models': ['ticket-classification'], 'max_budget': 1.0, 'spend': 0.0, 'rpm_limit': 3, 'budget_duration': None}
+
+$ preços por modelo (curl localhost:4000/model/info)
+ticket-classification openai/gpt-fake-large 2.5e-06 1e-05
+ticket-classification-equivalent anthropic/claude-fake-large 3e-06 1.5e-05
+ticket-classification-degraded openai/gpt-fake-mini 1.5e-07 6e-07
+order-extraction openai/gpt-fake-large 2.5e-06 1e-05
+order-extraction-equivalent anthropic/claude-fake-large 3e-06 1.5e-05
+reply-suggestion anthropic/claude-fake-large 3e-06 1.5e-05
+reply-suggestion-equivalent openai/gpt-fake-large 2.5e-06 1e-05
+reply-suggestion-degraded anthropic/claude-fake-mini 8e-07 4e-06
+topics-report anthropic/claude-fake-large 3e-06 1.5e-05
+topics-report-equivalent openai/gpt-fake-large 2.5e-06 1e-05
+
+$ docker compose exec app env | grep -E "KEY|GATEWAY|FAKE|DATABASE"
+GATEWAY_URL=http://gateway:4000
+GATEWAY_API_KEY=sk-help***
+GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305
+
+$ 4 features pela borda
+{"ticket_id":"TK-00200","category":"product_defect","priority":"medium"}  HTTP 200 1.464532s
+{"ticket_id":"TK-00200","order_number":"#481516","product":"fone de ouvido bluetooth"}  HTTP 200 1.239906s
+  F2 HTTP 200 text/event-stream; charset=utf-8 total 16.229627s
+data: {"ticket_id": "TK-00042"}
+
+HTTP/1.1 202 Accepted
+location: /reports/topics/status/037ee01d-1b39-4821-ad36-c662f995a526
+retry-after: 5

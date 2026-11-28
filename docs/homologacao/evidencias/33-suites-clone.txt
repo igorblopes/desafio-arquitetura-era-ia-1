@@ -1,0 +1,36 @@
+===== metricas (2026-11-28T14:48:42Z)
+................................................................         [100%]
+64 passed in 1.26s
+----- metricas: 15 s
+===== caracterizacao (2026-11-28T14:48:57Z)
+................................                                         [100%]
+32 passed in 61.09s (0:01:01)
+----- caracterizacao: 66 s
+===== resiliencia (2026-11-28T14:50:03Z)
+.................................                                        [100%]
+33 passed in 156.84s (0:02:36)
+----- resiliencia: 162 s
+===== fallback (2026-11-28T14:52:45Z)
+..........................................                               [100%]
+42 passed in 231.91s (0:03:51)
+----- fallback: 237 s
+===== governanca (2026-11-28T14:56:42Z)
+.................................                                        [100%]
+=============================== warnings summary ===============================
+tests/governance/test_governance_resilience.py::test_app_traduz_orcamento_esgotado_sem_repetir
+  /usr/local/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+33 passed, 1 warning in 202.49s (0:03:22)
+----- governanca: 211 s
+===== execucao (2026-11-28T15:00:14Z)
+../usr/local/lib/python3.12/site-packages/starlette/testclient.py:40
+  /usr/local/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/execution/test_report_latency.py:64: relatório do mês: ~5,6 min; rode com RUN_MONTHLY_REPORT=1
+162 passed, 1 skipped, 1 warning in 690.27s (0:11:30)
+----- execucao: 699 s

@@ -1,0 +1,148 @@
+# Reprodução das medições (Passo 16) 2026-11-28T14:29:40Z
+$ git diff 13fc247 HEAD -- metrics/*.py tests/metrics/ (régua sem mudança desde o Passo 05)
+$ python -m pytest tests/metrics -q
+................................................................         [100%]
+64 passed in 1.20s
+
+$ python metrics/measure.py --source ../helpdesk-v1/app/helpdesk --name v1-coupled --output-dir /tmp/m
+component                     ca  ce     i     a     d  classes  zona-de-dor
+classification                 1   3  0.75  0.00  0.25  0/0      -
+config                         6   0  0.00  0.00  1.00  0/0      SIM
+extraction                     1   3  0.75  0.00  0.25  0/0      -
+llm                            4   1  0.20  0.00  0.80  0/0      SIM
+main                           0   5  1.00  0.00  0.00  0/0      -
+report                         1   4  0.80  0.00  0.20  0/0      -
+schemas                        5   0  0.00  0.00  1.00  0/7      SIM
+suggestion                     1   3  0.75  0.00  0.25  0/0      -
+tickets                        1   1  0.50  0.00  0.50  0/0      -
+
+arestas (20):
+  classification -> config
+  classification -> llm
+  classification -> schemas
+  extraction -> config
+  extraction -> llm
+  extraction -> schemas
+  llm -> config
+  main -> classification
+  main -> extraction
+  main -> report
+  main -> schemas
+  main -> suggestion
+  report -> config
+  report -> llm
+  report -> schemas
+  report -> tickets
+  suggestion -> config
+  suggestion -> llm
+  suggestion -> schemas
+  tickets -> config
+soma Ca = 20, soma Ce = 20 (ok)
+
+CSV: /tmp/m/v1-coupled.csv
+PNG: /tmp/m/v1-coupled.png
+$ diff metrics/results/v1-coupled.csv /tmp/m/v1-coupled.csv
+IDÊNTICO
+4c65b98af87a83ada52bad0021cd41e5cdddd43b94b31aca778c0f0159cd09c7  metrics/results/v1-coupled.csv
+4c65b98af87a83ada52bad0021cd41e5cdddd43b94b31aca778c0f0159cd09c7  /tmp/m/v1-coupled.csv
+
+$ python metrics/measure.py --source ../helpdesk-v2/app/helpdesk --name v2-decoupled --output-dir /tmp/m
+component                     ca  ce     i     a     d  classes  zona-de-dor
+adapters.gateway               1   2  0.67  0.00  0.33  0/1      -
+classification                 1   2  0.67  0.00  0.33  0/0      -
+config                         3   0  0.00  0.00  1.00  0/0      SIM
+extraction                     1   2  0.67  0.00  0.33  0/0      -
+main                           0   6  1.00  0.00  0.00  0/0      -
+ports                          5   0  0.00  1.00  0.00  1/1      -
+report                         1   4  0.80  0.00  0.20  0/0      -
+schemas                        5   0  0.00  0.00  1.00  0/7      SIM
+suggestion                     1   2  0.67  0.00  0.33  0/0      -
+tickets                        1   1  0.50  0.00  0.50  0/0      -
+
+arestas (19):
+  adapters.gateway -> config
+  adapters.gateway -> ports
+  classification -> ports
+  classification -> schemas
+  extraction -> ports
+  extraction -> schemas
+  main -> adapters.gateway
+  main -> classification
+  main -> extraction
+  main -> report
+  main -> schemas
+  main -> suggestion
+  report -> config
+  report -> ports
+  report -> schemas
+  report -> tickets
+  suggestion -> ports
+  suggestion -> schemas
+  tickets -> config
+soma Ca = 19, soma Ce = 19 (ok)
+
+CSV: /tmp/m/v2-decoupled.csv
+PNG: /tmp/m/v2-decoupled.png
+$ diff metrics/results/v2-decoupled.csv /tmp/m/v2-decoupled.csv
+IDÊNTICO
+11e9ac5b6cfcc90241a16b0f3a185f029084582d73756dee857a0632bfd55910  metrics/results/v2-decoupled.csv
+11e9ac5b6cfcc90241a16b0f3a185f029084582d73756dee857a0632bfd55910  /tmp/m/v2-decoupled.csv
+
+$ python metrics/measure.py --source app/helpdesk --name main --output-dir /tmp/m
+component                     ca  ce     i     a     d  classes  zona-de-dor
+adapters.gateway               1   2  0.67  0.00  0.33  0/1      -
+classification                 1   2  0.67  0.00  0.33  0/0      -
+config                         4   0  0.00  0.00  1.00  0/0      SIM
+extraction                     1   2  0.67  0.00  0.33  0/0      -
+jobs                           1   0  0.00  0.00  1.00  0/7      SIM
+main                           0  10  1.00  0.00  0.00  0/0      -
+ports                          7   0  0.00  0.67  0.33  2/3      -
+report                         1   4  0.80  0.00  0.20  0/1      -
+schemas                        5   0  0.00  0.00  1.00  0/8      SIM
+sse                            1   1  0.50  0.00  0.50  0/0      -
+suggestion                     1   2  0.67  0.00  0.33  0/0      -
+tickets                        1   1  0.50  0.00  0.50  0/0      -
+
+arestas (24):
+  adapters.gateway -> config
+  adapters.gateway -> ports
+  classification -> ports
+  classification -> schemas
+  extraction -> ports
+  extraction -> schemas
+  main -> adapters.gateway
+  main -> classification
+  main -> config
+  main -> extraction
+  main -> jobs
+  main -> ports
+  main -> report
+  main -> schemas
+  main -> sse
+  main -> suggestion
+  report -> config
+  report -> ports
+  report -> schemas
+  report -> tickets
+  sse -> ports
+  suggestion -> ports
+  suggestion -> schemas
+  tickets -> config
+soma Ca = 24, soma Ce = 24 (ok)
+
+CSV: /tmp/m/main.csv
+PNG: /tmp/m/main.png
+main determinística: 2 execuções idênticas
+component,ca,ce,i,a,d
+adapters.gateway,1,2,0.67,0.00,0.33
+classification,1,2,0.67,0.00,0.33
+config,4,0,0.00,0.00,1.00
+extraction,1,2,0.67,0.00,0.33
+jobs,1,0,0.00,0.00,1.00
+main,0,10,1.00,0.00,0.00
+ports,7,0,0.00,0.67,0.33
+report,1,4,0.80,0.00,0.20
+schemas,5,0,0.00,0.00,1.00
+sse,1,1,0.50,0.00,0.50
+suggestion,1,2,0.67,0.00,0.33
+tickets,1,1,0.50,0.00,0.50

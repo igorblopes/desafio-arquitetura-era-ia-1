@@ -1,0 +1,81 @@
+# Auditoria de segurança antes da publicação, 2026-11-28T14:39:45Z
+
+$ git log --all --oneline -- .env | head; echo "(vazio = .env nunca versionado)"
+(vazio = .env nunca versionado)
+
+$ git check-ignore -v .env app/.mypy_cache/cache.0.db
+.gitignore:5:.env	.env
+app/.mypy_cache/.gitignore:2:*	app/.mypy_cache/cache.0.db
+
+$ git ls-files | grep -iE "\.env$|\.pem$|\.key$|id_rsa|\.sqlite|\.db$|dump|\.log$|node_modules|\.venv|__pycache__" ; echo "(vazio = nada sensível ou gerado rastreado)"
+(vazio = nada sensível ou gerado rastreado)
+
+$ git grep -nIE "sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xox[bp]-|BEGIN (RSA|OPENSSH|EC) PRIVATE" $(git rev-list --all) -- . 2>/dev/null | head; echo "(vazio = nenhum padrão de segredo real no histórico)"
+(vazio = nenhum padrão de segredo real no histórico)
+
+$ git grep -nohIE "sk-[a-z-]*-?[0-9]{4}|litellm-local-[0-9]+" HEAD | sort | uniq -c
+      1 107:sk-governance-rate-local-0001
+      1 112:sk-fake-openai-0001
+      1 116:sk-ant-fake-0001
+      1 11:litellm-local-0001
+      1 123:sk-chave-inexistente-0000
+      1 128:sk-helpdesk-local-0001
+      1 138:sk-chave-que-nao-existe-9999
+      1 140:sk-chave-inexistente-0000
+      1 147:sk-chave-inexistente-0000
+      1 156:sk-errada-0000
+      1 15:sk-gateway-local-0001
+      1 16:sk-gateway-local-0001
+      1 16:sk-helpdesk-local-0001
+      1 17:sk-fake-openai-0001
+      1 18:sk-ant-fake-0001
+      1 18:sk-governance-budget-local-0001
+      1 19:sk-governance-rate-local-0001
+      1 201:sk-chave-que-nao-existe-9999
+      1 206:sk-governance-revoke-demo-0001
+      1 21:sk-chave-que-nao-existe-9999
+      1 24:sk-ant-fake-0001
+      1 24:sk-fake-openai-0001
+      1 33:sk-gateway-local-0001
+      1 34:sk-fake-openai-0001
+      1 35:sk-ant-fake-0001
+      1 385:sk-gateway-local-0001
+      1 395:sk-governance-budget-local-0001
+      1 3:sk-fake-openai-0001
+      1 40:sk-governance-budget-local-0001
+      1 41:sk-gateway-local-0001
+      1 41:sk-governance-budget-local-0001
+      1 421:sk-governance-rate-local-0001
+      1 45:sk-governance-budget-local-0001
+      1 473:sk-gateway-local-0001
+      1 49:sk-governance-budget-local-0001
+      1 4:sk-ant-fake-0001
+      1 53:sk-chave-que-nao-existe-1234
+      1 53:sk-governance-budget-local-0001
+      1 55:sk-fake-openai-0001
+      1 58:sk-gateway-local-0001
+      1 58:sk-governance-budget-local-0001
+      1 60:sk-ant-fake-0001
+      1 64:sk-governance-budget-local-0001
+      1 76:sk-fake-openai-0001
+      1 81:sk-governance-rate-local-0001
+      1 82:sk-gateway-local-0001
+      1 82:sk-governance-rate-local-0001
+      1 84:sk-ant-fake-0001
+      1 85:sk-governance-rate-local-0001
+      1 88:sk-governance-rate-local-0001
+      1 8:sk-gateway-local-0001
+      1 91:sk-governance-rate-local-0001
+      1 94:sk-fake-openai-0001
+      1 98:sk-governance-rate-local-0001
+      1 99:sk-ant-fake-0001
+
+$ git ls-files -s | awk "{print \$4}" | xargs -I{} du -k {} 2>/dev/null | sort -rn | head -5
+1328	data/tickets.jsonl
+112	docs/piloto/metricas/pilot-after.png
+112	docs/assincrono/metricas/async-execution-step-15.png
+108	metrics/results/v2-decoupled.png
+108	docs/resiliencia/metricas/resilience-step-10.png
+
+$ git count-objects -vH | grep size-pack
+size-pack: 1.42 MiB

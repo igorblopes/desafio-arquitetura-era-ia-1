@@ -1,0 +1,64 @@
+# Integridade das tags e dos diretórios protegidos - 2026-11-28T14:25:29Z
+COMMIT_BASE=a1aedd76fc046077edc71c11222f3f999d3e1433 (upstream/main, 'initial commit')
+
+$ git diff --stat a1aedd76fc046077edc71c11222f3f999d3e1433 v1-coupled -- app/
+(fim; vazio = sem diferença)
+
+$ git diff --stat a1aedd76fc046077edc71c11222f3f999d3e1433 v1-coupled -- provider-fake/ edge/ data/ compose.yaml .env.example
+(fim; vazio = sem diferença)
+
+$ git diff --stat v1-coupled v2-decoupled -- tests/characterization/
+(fim; vazio = sem diferença)
+
+$ git diff --stat a1aedd76fc046077edc71c11222f3f999d3e1433 HEAD -- provider-fake/ edge/ data/
+(fim; vazio = sem diferença)
+
+$ git diff --stat a1aedd76fc046077edc71c11222f3f999d3e1433 v2-decoupled -- provider-fake/ edge/ data/
+(fim; vazio = sem diferença)
+
+$ git diff --stat v1-coupled HEAD -- tests/characterization/
+ tests/characterization/test_reply_suggestion.py | 31 +++++++++++++++++++++++--
+ tests/characterization/test_topics_report.py    | 26 +++++++++++++++++++--
+ 2 files changed, 53 insertions(+), 4 deletions(-)
+(fim; vazio = sem diferença)
+
+$ git diff --cached --stat
+(fim; vazio = sem diferença)
+
+$ git diff --stat
+(fim; vazio = sem diferença)
+
+$ git status --short -- provider-fake edge data
+(fim; vazio = sem diferença)
+
+$ grep -n proxy_read_timeout edge/nginx.conf
+21:        proxy_read_timeout 30s;
+(fim; vazio = sem diferença)
+
+$ git ls-tree -r v1-coupled --name-only -- tests/characterization docs | head -40
+docs/adr/0000-template.md
+docs/caracterizacao/checkpoint-passo-04.md
+docs/caracterizacao/relatorio-caracterizacao.md
+docs/diagnostico/checkpoint-passo-02.md
+docs/diagnostico/relatorio-diagnostico-v1.md
+docs/model-comparison.md
+docs/model-comparison/checkpoint-passo-03.md
+docs/model-comparison/compare_models.py
+tests/characterization/conftest.py
+tests/characterization/expected/reply_suggestion_TK-00042.json
+tests/characterization/expected/reply_suggestion_TK-00100.json
+tests/characterization/expected/topics_2026-08-01.json
+tests/characterization/test_classification.py
+tests/characterization/test_extraction.py
+tests/characterization/test_reply_suggestion.py
+tests/characterization/test_topics_report.py
+(fim; vazio = sem diferença)
+
+$ wc -l data/tickets.jsonl
+5000 data/tickets.jsonl
+(fim; vazio = sem diferença)
+
+$ git hash-object data/tickets.jsonl; git rev-parse a1aedd76fc046077edc71c11222f3f999d3e1433:data/tickets.jsonl
+2170d25d2b710f68c704217af42e6a6b8666a5fb
+2170d25d2b710f68c704217af42e6a6b8666a5fb
+(fim; vazio = sem diferença)

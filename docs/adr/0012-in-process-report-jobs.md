@@ -2,7 +2,8 @@
 
 - Status: aceita
 - Data: 2026-11-28
-- Nível: solução (o desenho das classes em `app/helpdesk/jobs.py` é decisão de software)
+- Nível: solução
+- Observação: o desenho das classes em `app/helpdesk/jobs.py` é decisão de software
 - Relaciona: [0011](0011-execution-modes.md) (F3 em Asynchronous Request-Reply), [0005](0005-resilience-policy.md), [0006](0006-fallback-policy.md), [0010](0010-gateway-governance.md)
 - Evidências: [`docs/assincrono/evidencias/`](../assincrono/evidencias/) · Relatório: [`docs/assincrono/relatorio-assincrono.md`](../assincrono/relatorio-assincrono.md)
 

@@ -1,0 +1,46 @@
+== normal
+  [OK] F1 normal: 200, contrato válido e <= 3 s nas 9 entradas: 1.062–1.162 s
+  [OK] F1 normal: TK-00042 = delivery/high, 1 chamada no primário: ['openai/gpt-fake-large classify 200']
+  [OK] F4 pedido-e-produto: {'order_number': '#481516', 'product': 'fone de ouvido bluetooth'}: {'ticket_id': 'TK-00200', 'order_number': '#481516', 'product': 'fone de ouvido bluetooth'} em 1.239 s
+  [OK] F4 so-pedido: {'order_number': '#481516', 'product': None}: {'ticket_id': 'TK-00201', 'order_number': '#481516', 'product': None} em 1.088 s
+  [OK] F4 so-produto: {'order_number': None, 'product': 'teclado mecânico'}: {'ticket_id': 'TK-00202', 'order_number': None, 'product': 'teclado mecânico'} em 1.163 s
+  [OK] F4 nenhum: {'order_number': None, 'product': None}: {'ticket_id': 'TK-00203', 'order_number': None, 'product': None} em 1.064 s
+  [OK] F2: Content-Type text/event-stream: text/event-stream; charset=utf-8
+  [OK] F2: 1º trecho <= 1,5 s: [0.813, 0.813, 0.814]
+  [OK] F2: 1º trecho < 50% do total: ['5.0% de 16.135 s', '5.0% de 16.133 s', '5.1% de 16.128 s']
+  [OK] F2: entrega progressiva: ['606 trechos em 15.274 s', '606 trechos em 15.271 s', '606 trechos em 15.266 s']
+  [OK] F2: event end com o ticket_id e nada depois: ['end', 'end', 'end']
+  [OK] F2: provider chamado em streaming (1 chamada stream=true): [['anthropic/claude-fake-large suggest 200'], ['anthropic/claude-fake-large suggest 200'], ['anthropic/claude-fake-large suggest 200']]
+  [OK] F3: 202 em <= 1 s com Location e Retry-After: 202 em 0.0024 s, Location /reports/topics/status/c0834256-2f0b-481c-a5c5-dd1e80378c8b, Retry-After 5
+  [OK] F3: estados 200 -> 303 -> resultado 200 com total_tickets 137 (1 dia): ['running'] -> 303 em 9.874 s; total 137
+  [OK] F3: 2ª leitura igual e nenhuma chamada nas leituras: 0
+== f1-timeout
+  [OK] F1 primário em timeout: resposta <= 15 s, sem 504: 200 em 4.106 s
+  [OK] F1 primário em timeout: sucesso válido pelo equivalente: ['openai/gpt-fake-large classify 504', 'anthropic/claude-fake-large classify 200']
+  [OK] F1 primário em timeout: 1 tentativa no primário (timeout não repete): 1
+== f4-timeout
+  [OK] F4 primário em timeout: resposta <= 15 s, sem 504: 200 em 4.102 s
+  [OK] F4 primário em timeout: sucesso válido pelo equivalente: ['openai/gpt-fake-large extract 504', 'anthropic/claude-fake-large extract 200']
+  [OK] F4 primário em timeout: 1 tentativa no primário (timeout não repete): 1
+== fallback-tecnico
+  [OK] F1 primário openai/gpt-fake-large 500: tentativas no primário <= 2 e sucesso em claude-fake-large: ['openai/gpt-fake-large classify 500', 'openai/gpt-fake-large classify 500', 'anthropic/claude-fake-large classify 200'] -> 200 {'ticket_id': 'TK-00042', 'category': 'delivery', 'priority': 'high'}
+  [OK] F4 primário openai/gpt-fake-large 500: tentativas no primário <= 2 e sucesso em claude-fake-large: ['openai/gpt-fake-large extract 500', 'openai/gpt-fake-large extract 500', 'anthropic/claude-fake-large extract 200'] -> 200 {'ticket_id': 'TK-00200', 'order_number': '#481516', 'product': 'fone de ouvido bluetooth'}
+  [OK] F2 primário anthropic/claude-fake-large 500: tentativas no primário <= 2 e sucesso em gpt-fake-large: ['anthropic/claude-fake-large suggest 500', 'anthropic/claude-fake-large suggest 500', 'openai/gpt-fake-large suggest 200'] -> 200 SSE, 606 trechos, end, 1º trecho 2.855 s
+  [OK] F3 primário anthropic/claude-fake-large 500: tentativas no primário <= 2 e sucesso em gpt-fake-large: ['anthropic/claude-fake-large topics 500', 'anthropic/claude-fake-large topics 500', 'openai/gpt-fake-large topics 200'] -> 202 -> 303 em 11.897 s, total_tickets 137
+== larges-500
+  [OK] F1 sem large: 200 pelo gpt-fake-mini, mesmo contrato: ['openai/gpt-fake-large classify 500', 'openai/gpt-fake-large classify 500', 'anthropic/claude-fake-large classify 500', 'openai/gpt-fake-mini classify 200'] em 2.225 s
+  [OK] F2 sem large: 200 SSE pelo claude-fake-mini, com end: ['anthropic/claude-fake-large suggest 500', 'anthropic/claude-fake-large suggest 500', 'openai/gpt-fake-large suggest 500', 'anthropic/claude-fake-mini suggest 200']; 267 trechos, 1º em 2.464 s, fim 4.397 s
+  [OK] F3 sem large: 202, depois failed model_unavailable com motivo, sem mini, resultado 409: failed em 2.534 s, ['anthropic/claude-fake-large topics 500', 'anthropic/claude-fake-large topics 500', 'openai/gpt-fake-large topics 500']
+  [OK] F4 sem large: 503 model_unavailable, sem mini e sem campos nulos fictícios: 503 {'detail': 'O modelo está indisponível.', 'code': 'model_unavailable'} ['openai/gpt-fake-large extract 500', 'openai/gpt-fake-large extract 500', 'anthropic/claude-fake-large extract 500']
+  [OK] sem large: nenhum 504 da borda: [200, 200, 503, 202, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]
+== providers-500
+  [OK] F1 com os dois providers fora: erro explícito 503, sem 504: 503 {'detail': 'O modelo está indisponível.', 'code': 'model_unavailable'} em 2.219 s, 4 chamadas
+  [OK] F2 com os dois providers fora: erro explícito 503, sem 504: 503 {'detail': 'O modelo está indisponível.', 'code': 'model_unavailable'} em 2.168 s, 4 chamadas
+  [OK] F4 com os dois providers fora: erro explícito 503, sem 504: 503 {'detail': 'O modelo está indisponível.', 'code': 'model_unavailable'} em 1.85 s, 3 chamadas
+== f2-midstream
+  [OK] F2 midstream: 200 + texto parcial antes do erro: 151 trechos (604 caracteres), 1º em 0.812 s
+  [OK] F2 midstream: event error com ticket_id e message: {'ticket_id': 'TK-00042', 'message': 'A geração foi interrompida'}
+  [OK] F2 midstream: nada depois do error (sem end) e fluxo encerrado: encerrou em 4.635 s
+  [OK] F2 midstream: 1 chamada, sem nova geração misturada (nem retry nem fallback): ['anthropic/claude-fake-large suggest 500']
+rc=0
+CRITÉRIOS: todos ok

@@ -1,0 +1,62 @@
+# Conteúdo da v2-decoupled (worktree em b637c5a)
+
+$ grep -rnE "gpt-fake|claude-fake" app/ ; echo "rc=$?"
+rc=1
+
+$ grep -rnE "FAKE_OPENAI_KEY|FAKE_ANTHROPIC_KEY|sk-fake-openai|sk-ant-fake" app/ ; echo "rc=$?"
+rc=1
+
+$ grep -rnE "import anthropic|from anthropic|provider-fake" app/ ; echo "rc=$?"
+rc=1
+
+$ ls app/helpdesk app/helpdesk/adapters
+app/helpdesk:
+__init__.py
+adapters
+classification.py
+config.py
+extraction.py
+main.py
+ports.py
+report.py
+schemas.py
+suggestion.py
+tickets.py
+
+app/helpdesk/adapters:
+__init__.py
+gateway.py
+
+$ grep -n "model_name\|model:" gateway/config.yaml
+4:# model_name   = capacidade lógica: o nome que o consumidor pede.
+14:  - model_name: ticket-classification          # F1
+16:      model: openai/gpt-fake-large
+20:  - model_name: order-extraction               # F4
+22:      model: openai/gpt-fake-large
+26:  - model_name: reply-suggestion               # F2
+28:      model: anthropic/claude-fake-large
+33:  - model_name: topics-report                  # F3
+35:      model: anthropic/claude-fake-large
+
+$ sed -n "/^  app:/,/^  [a-z-]*:$/p" compose.yaml
+  app:
+    build: ./app
+    environment:
+      # Só o endereço e a chave de consumo do gateway; nenhuma chave de provider.
+      # Provisória: é a master key (ADR 0003); virtual key por consumidor no Passo 12.
+      GATEWAY_URL: http://gateway:4000
+      GATEWAY_API_KEY: ${GATEWAY_MASTER_KEY:?defina GATEWAY_MASTER_KEY no .env}
+    volumes:
+      - ./data:/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+  # AI Gateway (LiteLLM Proxy). ADR 0003. Todas as features da app passam por ele;
+  # só ele conhece os providers e as chaves deles.
+  gateway:

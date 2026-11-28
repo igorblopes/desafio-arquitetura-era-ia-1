@@ -1,0 +1,75 @@
+{
+  "cenario": "providers-500",
+  "inicio": "2026-11-28T14:35:34.896+00:00",
+  "fim": "2026-11-28T14:35:41.750+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "criterios": [
+    {
+      "criterio": "F1 com os dois providers fora: erro explícito 503, sem 504",
+      "ok": true,
+      "observado": "503 {'detail': 'O modelo está indisponível.', 'code': 'model_unavailable'} em 2.523 s, 4 chamadas"
+    },
+    {
+      "criterio": "F2 com os dois providers fora: erro explícito 503, sem 504",
+      "ok": true,
+      "observado": "503 {'detail': 'O modelo está indisponível.', 'code': 'model_unavailable'} em 1.944 s, 4 chamadas"
+    },
+    {
+      "criterio": "F4 com os dois providers fora: erro explícito 503, sem 504",
+      "ok": true,
+      "observado": "503 {'detail': 'O modelo está indisponível.', 'code': 'model_unavailable'} em 2.33 s, 3 chamadas"
+    }
+  ],
+  "aprovado": true,
+  "evidencia": {
+    "F1": {
+      "status": 503,
+      "seconds": 2.523,
+      "body": {
+        "detail": "O modelo está indisponível.",
+        "code": "model_unavailable"
+      },
+      "calls": [
+        "openai/gpt-fake-large classify 500",
+        "openai/gpt-fake-large classify 500",
+        "anthropic/claude-fake-large classify 500",
+        "openai/gpt-fake-mini classify 500"
+      ]
+    },
+    "F2": {
+      "status": 503,
+      "content_type": "application/json",
+      "headers_s": 1.943,
+      "first_chunk_s": null,
+      "total_s": 1.944,
+      "chunks": 0,
+      "terminal": null,
+      "terminal_data": null,
+      "text_len": 0,
+      "events_after_terminal": 0,
+      "body": {
+        "detail": "O modelo está indisponível.",
+        "code": "model_unavailable"
+      },
+      "calls": [
+        "anthropic/claude-fake-large suggest 500",
+        "anthropic/claude-fake-large suggest 500",
+        "openai/gpt-fake-large suggest 500",
+        "anthropic/claude-fake-mini suggest 500"
+      ]
+    },
+    "F4": {
+      "status": 503,
+      "seconds": 2.33,
+      "body": {
+        "detail": "O modelo está indisponível.",
+        "code": "model_unavailable"
+      },
+      "calls": [
+        "openai/gpt-fake-large extract 500",
+        "openai/gpt-fake-large extract 500",
+        "anthropic/claude-fake-large extract 500"
+      ]
+    }
+  }
+}

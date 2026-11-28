@@ -1,0 +1,151 @@
+{
+  "cenario": "larges-500",
+  "inicio": "2026-11-28T14:35:22.975+00:00",
+  "fim": "2026-11-28T14:35:34.893+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "criterios": [
+    {
+      "criterio": "F1 sem large: 200 pelo gpt-fake-mini, mesmo contrato",
+      "ok": true,
+      "observado": "['openai/gpt-fake-large classify 500', 'openai/gpt-fake-large classify 500', 'anthropic/claude-fake-large classify 500', 'openai/gpt-fake-mini classify 200'] em 2.95 s"
+    },
+    {
+      "criterio": "F2 sem large: 200 SSE pelo claude-fake-mini, com end",
+      "ok": true,
+      "observado": "['anthropic/claude-fake-large suggest 500', 'anthropic/claude-fake-large suggest 500', 'openai/gpt-fake-large suggest 500', 'anthropic/claude-fake-mini suggest 200']; 267 trechos, 1º em 2.601 s, fim 4.53 s"
+    },
+    {
+      "criterio": "F3 sem large: 202, depois failed model_unavailable com motivo, sem mini, resultado 409",
+      "ok": true,
+      "observado": "failed em 2.029 s, ['anthropic/claude-fake-large topics 500', 'anthropic/claude-fake-large topics 500', 'openai/gpt-fake-large topics 500']"
+    },
+    {
+      "criterio": "F4 sem large: 503 model_unavailable, sem mini e sem campos nulos fictícios",
+      "ok": true,
+      "observado": "503 {'detail': 'O modelo está indisponível.', 'code': 'model_unavailable'} ['openai/gpt-fake-large extract 500', 'openai/gpt-fake-large extract 500', 'anthropic/claude-fake-large extract 500']"
+    },
+    {
+      "criterio": "sem large: nenhum 504 da borda",
+      "ok": true,
+      "observado": [
+        200,
+        200,
+        503,
+        202,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    }
+  ],
+  "aprovado": true,
+  "evidencia": {
+    "F1": {
+      "status": 200,
+      "seconds": 2.95,
+      "body": {
+        "ticket_id": "TK-00042",
+        "category": "delivery",
+        "priority": "high"
+      },
+      "calls": [
+        "openai/gpt-fake-large classify 500",
+        "openai/gpt-fake-large classify 500",
+        "anthropic/claude-fake-large classify 500",
+        "openai/gpt-fake-mini classify 200"
+      ]
+    },
+    "F2": {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 2.601,
+      "first_chunk_s": 2.601,
+      "total_s": 4.53,
+      "chunks": 267,
+      "terminal": "end",
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "text_len": 1066,
+      "events_after_terminal": 0,
+      "body": null,
+      "ratio_first_total": 0.5742,
+      "spread_s": 1.91,
+      "text_head": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido",
+      "calls": [
+        "anthropic/claude-fake-large suggest 500",
+        "anthropic/claude-fake-large suggest 500",
+        "openai/gpt-fake-large suggest 500",
+        "anthropic/claude-fake-mini suggest 200"
+      ]
+    },
+    "F3": {
+      "accept_status": 202,
+      "accept_s": 0.0022,
+      "location": "/reports/topics/status/5769f80c-5797-4605-ad1f-5aeb19262a0d",
+      "retry_after": "5",
+      "accept_body": {
+        "job_id": "5769f80c-5797-4605-ad1f-5aeb19262a0d",
+        "state": "pending"
+      },
+      "states": [
+        {
+          "state": "running",
+          "t": 0.005
+        },
+        {
+          "state": "failed",
+          "progress": "0/137",
+          "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+          "code": "model_unavailable",
+          "t": 2.029
+        }
+      ],
+      "statuses": [
+        202,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "final": "failed",
+      "final_s": 2.029,
+      "failed": {
+        "state": "failed",
+        "progress": "0/137",
+        "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+        "code": "model_unavailable"
+      },
+      "result_attempt": 409,
+      "calls": [
+        "anthropic/claude-fake-large topics 500",
+        "anthropic/claude-fake-large topics 500",
+        "openai/gpt-fake-large topics 500"
+      ]
+    },
+    "F4": {
+      "status": 503,
+      "seconds": 1.888,
+      "body": {
+        "detail": "O modelo está indisponível.",
+        "code": "model_unavailable"
+      },
+      "calls": [
+        "openai/gpt-fake-large extract 500",
+        "openai/gpt-fake-large extract 500",
+        "anthropic/claude-fake-large extract 500"
+      ]
+    }
+  }
+}

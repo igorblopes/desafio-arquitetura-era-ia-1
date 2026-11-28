@@ -163,3 +163,60 @@ A régua continua sem mudança (`git diff 13fc247 -- metrics/*.py tests/metrics/
 **Questões pendentes para a arquitetura final.** Exceção ou dissolução de `config`; se `schemas` vira exceção formal; a terceira medição, na `main` final.
 
 **Status:** continua aceita, sem mudança na decisão.
+
+## Revisão no Passo 16 (medição oficial da `main` e exceções definitivas, 2026-11-28)
+
+A régua continua sem mudança: `git diff 13fc247 HEAD -- metrics/*.py tests/metrics/` vazio e `tests/metrics` com `64 passed`. As três medições foram feitas com o mesmo script da `main` (`docs/homologacao/evidencias/06-metricas-reproducao.txt`):
+
+- `v1-coupled` e `v2-decoupled` foram medidas de novo, num diretório temporário, sobre worktrees das tags: os dois CSVs saíram **idênticos byte a byte** aos versionados (mesmo SHA-256).
+- `main` foi medida duas vezes com resultado idêntico e versionada em `metrics/results/main.csv` e `main.png`. Nenhum arquivo de `app/` mudou depois dessa medição.
+- Validação manual na v1 (`llm`, `classification`, `config`, `schemas`, `tickets`): os imports, os dependentes e as classes contados à mão dão os mesmos Ca, Ce, I, A e D do CSV ([relatório final](../final-validation.md), seção 6.2).
+
+**Resultado da `main` (12 componentes, 24 arestas, sem ciclos).**
+
+| Componente | Ca | Ce | I | A | D | Zona de dor (A < 0,5, I < 0,5, D ≥ 0,5) |
+|---|---|---|---|---|---|---|
+| adapters.gateway | 1 | 2 | 0.67 | 0.00 | 0.33 | não |
+| classification | 1 | 2 | 0.67 | 0.00 | 0.33 | não |
+| config | 4 | 0 | 0.00 | 0.00 | 1.00 | **sim: exceção declarada** |
+| extraction | 1 | 2 | 0.67 | 0.00 | 0.33 | não |
+| jobs | 1 | 0 | 0.00 | 0.00 | 1.00 | **sim: exceção declarada** |
+| main | 0 | 10 | 1.00 | 0.00 | 0.00 | não |
+| ports | 7 | 0 | 0.00 | 0.67 | 0.33 | não |
+| report | 1 | 4 | 0.80 | 0.00 | 0.20 | não |
+| schemas | 5 | 0 | 0.00 | 0.00 | 1.00 | **sim: exceção declarada** |
+| sse | 1 | 1 | 0.50 | 0.00 | 0.50 | não (I = 0,50 não é < 0,5) |
+| suggestion | 1 | 2 | 0.67 | 0.00 | 0.33 | não |
+| tickets | 1 | 1 | 0.50 | 0.00 | 0.50 | não (idem) |
+
+O componente que chama o gateway, `adapters.gateway`, e os componentes das features (`classification`, `suggestion`, `extraction`, `report`) estão **fora** da zona de dor, sem import acrescentado para isso. `ports` caiu de A = 1,00 para 0,67 porque passou a ter três classes: os dois `Protocol` (`LanguageModel`, `StreamingLanguageModel`) e a exceção concreta `LanguageModelError`, que faz parte do contrato.
+
+### Exceções definitivas: componentes estáveis por natureza
+
+Para cada candidato, a pergunta foi a do Passo 05: o D alto aponta rigidez real (dependentes que teriam de mudar junto com um detalhe volátil) ou é artefato da fórmula? A régua não é alterada para nenhum deles.
+
+| Componente | Métricas | Responsabilidade | Razão da estabilidade | Justificativa e alternativa recusada |
+|---|---|---|---|---|
+| `schemas` | Ca 5, Ce 0, A 0 (0/8), D 1,00 | DTOs Pydantic da entrada e da saída HTTP (`TicketInput`, `Classification`, `OrderData`, `PeriodInput`, `Topic`, `TopicsReport`, mais `ReportAccepted` e `ReportStatus` só para o OpenAPI) | o contrato das quatro features é fixado pelo enunciado ("fixas no que recebem e no resultado que produzem") e travado pela caracterização; não depende de nenhum detalhe tecnológico volátil (nem provider, nem modelo, nem gateway) | um `Protocol` por DTO seria abstração sem segunda implementação; ser muito usado é o objetivo de um contrato público. Os dependentes mudariam junto de qualquer forma, porque mudar o contrato é mudar o produto |
+| `config` | Ca 4, Ce 0, A 0 (sem classes), D 1,00 | valores nomeados: endereço e chave virtual do gateway (lidos do ambiente), prazos da app por capacidade, arquivo e tamanho do lote da F3, limites dos jobs | perdeu tudo o que era volátil na v1 (modelos físicos, URLs e chaves de provider, motivo da recusa no Passo 05); o que restou muda por **valor**, e mudar um valor não obriga nenhum dependente a mudar código. As mudanças dos Passos 13 a 15 foram só acréscimos de constantes | **dissolvê-lo foi avaliado e recusado**: levar `TICKETS_FILE` para `tickets` zera o Ce dele (Ca 1, Ce 0, D 1,00), ou seja, o problema mudaria de endereço e não de natureza; espalhar a leitura de `os.environ` pelos módulos tiraria do ponto de composição o controle do ambiente. Um `Protocol` de configuração seria cerimônia |
+| `jobs` | Ca 1, Ce 0, A 0 (0/7), D 1,00 | máquina de estados do Asynchronous Request-Reply (`pending → running → done \| failed`), armazenamento em memória com transições atômicas e o executor limitado (ADR 0012) | não importa nenhum componente interno por desenho (não conhece relatório, modelo nem gateway: recebe uma função `work`); só o ponto de composição (`main`) o usa. Os estados e o protocolo `202`/`303` são os do enunciado. I = 0 aqui é o artefato de uma folha com um único dependente: mudar `jobs` só afeta `main`, que é justamente o lugar feito para absorver mudança | **é a exceção mais discutível**, por isso o gatilho de revisão é explícito: o armazenamento é o ponto volátil (memória → banco/fila) e está fora do escopo do desafio ("sobreviver a um reinício... não é cobrado"). Um `Protocol JobStore` com uma única implementação seria abstração especulativa, proibida por este ADR; ele passa a ser exigido no dia em que existir a segunda implementação (persistência durável) ou um segundo consumidor |
+
+Não são exceções, e não podem ser: `adapters.gateway` (componente que chama o gateway) e as features. Nenhum dos dois precisou.
+
+### Evolução nas três versões
+
+| Dimensão | v1-coupled | v2-decoupled | main |
+|---|---|---|---|
+| Componentes | 9 | 10 | 12 |
+| Arestas internas | 20 | 19 | 24 |
+| Na zona de dor | 3 (`config`, `llm`, `schemas`) | 2 (`config`, `schemas`) | 3 (`config`, `jobs`, `schemas`), todos exceções declaradas |
+| Classes abstratas | 0 | 1 (`LanguageModel`) | 2 (`LanguageModel`, `StreamingLanguageModel`) |
+| Componentes que importam SDK de provider | 1 (`llm`, usado pelas 4 features) | 0 | 0 |
+| Componente concreto que fala com o gateway | — | `adapters.gateway` (D 0,33), importado só por `main` | igual |
+| Features dependem de | `llm` + `config` + `schemas` | `ports` + `schemas` | `ports` + `schemas` (F3: + `config`, `tickets`) |
+
+O que saiu de cada região: `llm` (zona de dor, D 0,80) deixou de existir na v2; o componente mais usado passou a ser uma abstração (`ports`). Da v2 para a `main` entraram dois componentes pequenos, cada um por uma decisão do ADR 0011: `sse` (formato dos eventos da F2, I 0,50) e `jobs` (ciclo de vida da F3, exceção acima). `main` ganhou 4 arestas (`config`, `jobs`, `ports`, `sse`) porque compõe mais coisa; com Ca = 0 e I = 1, isso é esperado no ponto de composição.
+
+**Limites desta leitura.** A métrica não mediu nenhum dos atributos que mais mudaram da v2 para a `main`: latência percebida (F2), acoplamento temporal (F3), resiliência e custo. Eles foram homologados pela borda e pelo `/admin/calls` (`docs/final-validation.md`).
+
+**Status:** aceita. Exceções declaradas: `schemas`, `config` e `jobs`.

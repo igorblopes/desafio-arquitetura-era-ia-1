@@ -1,0 +1,75 @@
+# Auditoria do histórico Git (Passo 16) - 2026-11-28T14:25:20Z
+
+$ git status --short
+?? docs/homologacao/
+
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/upstream/HEAD -> upstream/main
+  remotes/upstream/main
+
+$ git remote -v
+origin	https://github.com/igorblopes/desafio-arquitetura-era-ia-1.git (fetch)
+origin	https://github.com/igorblopes/desafio-arquitetura-era-ia-1.git (push)
+upstream	https://github.com/devfullcycle/desafio-arquitetura-era-ia-1.git (fetch)
+upstream	https://github.com/devfullcycle/desafio-arquitetura-era-ia-1.git (push)
+
+$ git tag -n
+v1-coupled      Original coupled architecture with characterization tests
+v2-decoupled    Decoupled architecture preserving original behavior
+
+$ git rev-parse HEAD
+38c0b1e9baa160a844d978423304754d3038d086
+
+$ git rev-parse v1-coupled^{commit} v2-decoupled^{commit}
+80283055f02175a84c8b6bc62dacf81964ad15f0
+b637c5ae2036642c0eaffa985880691a6c9aed66
+
+$ git cat-file -t v1-coupled
+tag
+
+$ git cat-file -t v2-decoupled
+tag
+
+$ git log --all --graph --decorate --oneline
+* 38c0b1e (HEAD -> main, origin/main, origin/HEAD) Implementacao de processo async, request e reply
+* 2ca9462 Implementacao de streaming SSE
+* a7650bc Impelementação de execução síncrona
+* 8227f5a Criação de governança, budget e rate limiting
+* ce6c041 feat: implement technical and business-aware model fallback
+* 062b25f feat: implement bounded timeouts, retries and backoff
+* a8e1fda Criacao de documentacao
+* b637c5a (tag: v2-decoupled) Refatoracao completa e criação de tag
+* 4a3447a Refatoracao com agente de IA
+* 6efadeb Implementacao do AI Gateway
+* b3fdeb2 Planejamento da refatoração
+* 13fc247 Ferramental de métricas de acoplamento
+* 8028305 (tag: v1-coupled) test: characterize original helpdesk behavior
+* bf5df3b Comparacao de modelos
+* ab53bae Diagnosticos e levantamento da arquitetura atual
+* a1aedd7 (upstream/main, upstream/HEAD) initial commit
+
+$ git merge-base --is-ancestor v1-coupled v2-decoupled && echo v1-ancestral-de-v2
+v1-ancestral-de-v2
+
+$ git merge-base --is-ancestor v2-decoupled HEAD && echo v2-ancestral-da-main
+v2-ancestral-da-main
+
+$ git ls-remote --tags origin
+07c2026db512dacefde56420464cf0338535d8a1	refs/tags/v1-coupled
+80283055f02175a84c8b6bc62dacf81964ad15f0	refs/tags/v1-coupled^{}
+c954c434d16c1e8d489d57baa0dd02b4fd3e1294	refs/tags/v2-decoupled
+b637c5ae2036642c0eaffa985880691a6c9aed66	refs/tags/v2-decoupled^{}
+
+$ git ls-remote origin refs/heads/main
+38c0b1e9baa160a844d978423304754d3038d086	refs/heads/main
+
+$ git rev-parse upstream/main
+a1aedd76fc046077edc71c11222f3f999d3e1433
+
+$ git log -1 --format=%H%n%ad%n%s a1aedd7
+a1aedd76fc046077edc71c11222f3f999d3e1433
+Fri Sep 25 15:46:48 2026 -0300
+initial commit

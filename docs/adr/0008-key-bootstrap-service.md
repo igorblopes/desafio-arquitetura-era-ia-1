@@ -2,7 +2,8 @@
 
 - Status: aceita
 - Data: 2026-11-28
-- Nível: solução (o script é decisão de software)
+- Nível: solução
+- Observação: o desenho do script `gateway/scripts/bootstrap_keys.py` é decisão de software
 - Relaciona: [0007](0007-gateway-governance-database.md), [0010](0010-gateway-governance.md)
 
 > **Legenda de cores:** 🟦 Consumidor · ⬜ Gateway · 🟨 Provisionamento · 🟫 Banco

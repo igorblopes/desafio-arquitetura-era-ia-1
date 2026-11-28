@@ -1469,3 +1469,41 @@ Falha persistente em ~4 a 4,6 s (v1: ~1,2 a 1,4 s), por causa do backoff padrão
 3. A suíte de caracterização prova o comportamento conhecido; os caminhos de erro precisaram de instrumentos próprios.
 4. Remover só depois do último consumidor manteve cada incremento reversível.
 5. Métrica igual à projeção confirma o desenho, mas a decisão de aceitar D pior nas features veio do código, não do número.
+
+## 29. Consolidação final (Passo 16)
+
+Esta seção fecha o plano sobre a arquitetura final. Nada da história acima foi reescrito; as decisões pendentes (seção 26.2) são resolvidas aqui com a medição oficial da `main` (`metrics/results/main.csv`, reproduzida em `docs/homologacao/evidencias/06-metricas-reproducao.txt`).
+
+### 29.1 Componentes-alvo: planejado × observado
+
+| Componente | Problema inicial (v1) | Estratégia planejada (seção 6) | Resultado observado |
+|---|---|---|---|
+| `llm` | concreto, dois SDKs, Ca 4, D 0,80, zona de dor | substituição progressiva e remoção | removido na v2; nenhum SDK de provider em `app/` na v2 nem na `main` |
+| `ports` (novo) | — | inversão de dependência (`Protocol`) | v2: A 1,00, Ca 5, D 0; `main`: ganhou `StreamingLanguageModel` (F2), A 0,67 (o contrato também tem `LanguageModelError`), Ca 7, D 0,33 |
+| `adapters.gateway` (novo) | — | encapsular o único cliente do gateway | Ca 1 (só `main`), Ce 2, D 0,33 na v2 e na `main`; único import do SDK `openai` |
+| `classification`, `extraction` | escolhiam provider e modelo | composição + DIP | Ce {ports, schemas}, D 0,33; contratos de saída validados (Passo 13) |
+| `suggestion` | idem | idem | igual; na `main` depende de `StreamingLanguageModel` (Passo 14) |
+| `report` | idem | idem; lotes e ordem inalterados | igual (D 0,20); na `main` ganhou validação por lote e progresso (Passo 15) |
+| `config` | modelos, URLs e chaves de provider | redução de responsabilidades | v2: Ca 3, só parâmetros da app; `main`: Ca 4, D 1,00; **declarado estável por natureza** (ADR 0001, revisão do Passo 16) |
+| `main` | não compunha nada | ponto de composição | único importador de `adapters.gateway`; Ce 6 (v2) → 10 (`main`) |
+| `compose.yaml` (`app`) | `env_file` com chaves dos providers | isolamento de credenciais | `app` recebe só `GATEWAY_URL` e a chave virtual `helpdesk-app` (desde o Passo 12; na v2 era a master key) |
+
+Componentes que o plano não previa e nasceram de decisões de execução (ADR 0011): `sse` (F2, D 0,50, fora da zona) e `jobs` (F3, D 1,00, exceção declarada com gatilho de revisão).
+
+### 29.2 Decisão pendente resolvida: `config`
+
+A seção 26.2 deixou aberto "exceção ou dissolução". Medido: dissolver `config` levaria `TICKETS_FILE` para `tickets`, que ficaria com Ce 0 e D 1,00; o D alto mudaria de endereço sem que nenhuma rigidez desaparecesse. `config` não carrega mais nenhum detalhe volátil e muda só por valor. Decisão: **exceção declarada** no ADR 0001.
+
+### 29.3 Critério de pronto na `main`
+
+| Critério | Situação |
+|---|---|
+| Nenhum componente na zona de dor fora das exceções declaradas | atendido (`config`, `jobs`, `schemas`, todos no ADR 0001) |
+| `adapters.gateway` e features fora da zona, sem import artificial | atendido |
+| `adapters.gateway` importado só pelo ponto de composição | atendido (aresta única `main → adapters.gateway`) |
+| Caracterização verde nas duas tags | 32/32 na `v1-coupled` e na `v2-decoupled` (`docs/homologacao/evidencias/04` e `05`) |
+| Medição da `main` igual à versão final de `app/` | atendido: nenhum arquivo de `app/` mudou depois da medição |
+
+### 29.4 Revisão
+
+Versão 1.3 (Passo 16): só consolidação. Nenhuma estratégia mudou; a única decisão nova é a de `config`, acima, e a declaração de `jobs` como exceção.

@@ -1,0 +1,83 @@
+{
+  "roteiro": "mensal",
+  "inicio_utc": "2026-11-28T14:36:06.538+00:00",
+  "periodo": {
+    "start": "2026-08-01",
+    "end": "2026-08-31"
+  },
+  "modos_do_provider": {
+    "providers": {
+      "openai": "normal",
+      "anthropic": "normal"
+    },
+    "models": {},
+    "effective_by_model": {
+      "gpt-fake-large": "normal",
+      "gpt-fake-mini": "normal",
+      "claude-fake-large": "normal",
+      "claude-fake-mini": "normal"
+    }
+  },
+  "aceite": {
+    "status": 202,
+    "segundos": 0.0049,
+    "location": "/reports/topics/status/e0903107-e023-4e62-b3f8-2484ba7d029b",
+    "retry_after": "5",
+    "corpo": {
+      "job_id": "e0903107-e023-4e62-b3f8-2484ba7d029b",
+      "state": "pending"
+    }
+  },
+  "edge_504": 0,
+  "estado_final": "done",
+  "tempo_ate_terminal_s": 335.569,
+  "segunda_leitura": {
+    "status": 200,
+    "igual": true,
+    "chamadas_novas": 0
+  },
+  "resumo_chamadas": {
+    "total": 34,
+    "por_modelo_status": {
+      "claude-fake-large 200": 34
+    },
+    "tokens_entrada": 222114,
+    "tokens_saida": 12162
+  },
+  "criterios": {
+    "202": true,
+    "aceite_ate_1s": true,
+    "location": true,
+    "retry_after": true,
+    "sem_504_da_borda": true,
+    "done": true,
+    "resultado_200": true,
+    "periodo_preservado": true,
+    "total_5000": true,
+    "temas_contagens_exemplos": true,
+    "34_chamadas_topics_200": true,
+    "progresso_monotonico": true,
+    "segunda_leitura_igual_sem_chamadas": true
+  },
+  "consultas": "68 (primeira e última abaixo)",
+  "primeira_consulta": {
+    "t": 0.208,
+    "http": 200,
+    "estado": "running",
+    "progress": "0/5000",
+    "retry_after": "5",
+    "location": null,
+    "resposta_s": 0.0025
+  },
+  "ultima_consulta": {
+    "t": 335.569,
+    "http": 303,
+    "estado": "done",
+    "progress": null,
+    "retry_after": null,
+    "location": "/reports/topics/e0903107-e023-4e62-b3f8-2484ba7d029b",
+    "resposta_s": 0.0052
+  }
+}
+
+CRITÉRIOS: todos ok
