@@ -1,0 +1,9 @@
+lista (return)                     1º trecho  1.00 s | total  1.00 s | 5 trechos
+falso streaming (acumula e fatia)  1º trecho  1.00 s | total  1.00 s | 8 trechos
+streaming real (yield ao receber)  1º trecho  0.20 s | total  1.00 s | 5 trechos
+type: generator | iter(gen) is gen: True
+next -> 'Olá' | next -> '!'
+depois de close(): StopIteration (o generator acabou)
+async generator + async for        1º trecho  0.22 s | total  1.05 s | outra task rodou 16 vezes no meio
+async next -> 'Olá'
+depois de aclose(): o async generator foi encerrado

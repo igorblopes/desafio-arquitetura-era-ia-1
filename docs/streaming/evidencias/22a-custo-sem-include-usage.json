@@ -1,0 +1,207 @@
+{
+  "gerado_em": "2026-11-28T11:04:42.701+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "gasto da chave helpdesk-app por cenário (key/info)",
+  "cenarios": [
+    {
+      "cenario": "normal (claude-fake-large)",
+      "terminal": "end",
+      "eventos_conteudo": 606,
+      "caracteres": 2424,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T11:02:37.145+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16092
+        }
+      ],
+      "tokens_provider": [
+        [
+          "claude-fake-large",
+          19,
+          606
+        ]
+      ],
+      "custo_esperado_usd": 0.009147,
+      "custo_registrado_usd": 0.009147,
+      "gasto_antes": 1.777136800000001,
+      "gasto_depois": 1.786283800000001
+    },
+    {
+      "cenario": "fallback técnico (gpt-fake-large)",
+      "terminal": "end",
+      "eventos_conteudo": 606,
+      "caracteres": 2424,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T11:03:21.357+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T11:03:22.235+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T11:03:23.414+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16106
+        }
+      ],
+      "tokens_provider": [
+        [
+          "claude-fake-large",
+          19,
+          null
+        ],
+        [
+          "claude-fake-large",
+          19,
+          null
+        ],
+        [
+          "gpt-fake-large",
+          19,
+          606
+        ]
+      ],
+      "custo_esperado_usd": 0.0062215,
+      "custo_registrado_usd": 0.006815,
+      "gasto_antes": 1.786283800000001,
+      "gasto_depois": 1.793098800000001
+    },
+    {
+      "cenario": "modelo inferior (claude-fake-mini)",
+      "terminal": "end",
+      "eventos_conteudo": 267,
+      "caracteres": 1066,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T11:04:03.620+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T11:04:04.357+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T11:04:05.720+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T11:04:05.731+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-mini",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 267,
+          "duration_ms": 2224
+        }
+      ],
+      "tokens_provider": [
+        [
+          "claude-fake-large",
+          19,
+          null
+        ],
+        [
+          "claude-fake-large",
+          19,
+          null
+        ],
+        [
+          "gpt-fake-large",
+          19,
+          null
+        ],
+        [
+          "claude-fake-mini",
+          19,
+          267
+        ]
+      ],
+      "custo_esperado_usd": 0.0012447,
+      "custo_registrado_usd": 0.0010832,
+      "gasto_antes": 1.793098800000001,
+      "gasto_depois": 1.794182000000001
+    },
+    {
+      "cenario": "falha intermediária (midstream_error)",
+      "terminal": "error",
+      "eventos_conteudo": 151,
+      "caracteres": 604,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T11:04:30.026+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 4611
+        }
+      ],
+      "tokens_provider": [
+        [
+          "claude-fake-large",
+          19,
+          null
+        ]
+      ],
+      "custo_esperado_usd": 5.7e-05,
+      "custo_registrado_usd": 7.2e-05,
+      "gasto_antes": 1.794182000000001,
+      "gasto_depois": 1.794254000000001
+    }
+  ]
+}

@@ -133,3 +133,19 @@ flowchart LR
   5. Tentativa interrompida por timeout custa 0 no gateway, mas um provider real cobraria a geração que continuou (cadeia órfã, ADR 0006).
   6. A mensagem de `401` cita o hash da chave e o nome de uma tabela interna; a app não repassa nada disso.
   7. Distinguir `429` do gateway e do provider depende do texto da mensagem do LiteLLM `v1.102.1` (coberto por teste).
+
+## Revisão no Passo 14 (2026-11-28)
+
+A F2 passou a consumir em streaming ([ADR 0011](0011-execution-modes.md)). A política não mudou; o que foi verificado e ajustado:
+
+| Pergunta | Resposta medida | Evidência (`docs/streaming/evidencias/`) |
+|---|---|---|
+| Streaming contorna orçamento ou RPM? | Não. A recusa acontece antes do router e antes de qualquer byte: a app responde `503 model_budget_exceeded` / `model_throttled` (com `Retry-After: 60`) ou `502 model_rejected` em JSON, em 10–20 ms, sem abrir o fluxo, sem `end` e sem chamada ao provider, mesmo com o primário em `500` | `21-governanca-*.json`, `21-governanca-roteiro.txt` |
+| O que conta como requisição? | Uma requisição lógica de streaming = 1 no RPM, por mais trechos (606) ou eventos SSE (607) que entregue; as tentativas físicas da cadeia também contam 1 | `/admin/calls` x eventos em `10-normal.json` |
+| Quando o custo é registrado? | No fim do fluxo, uma vez por requisição, com o preço do modelo que respondeu (normal US$ 0,009147; fallback para o `gpt-fake-large` US$ 0,0061075; mini US$ 0,0010832), iguais aos tokens que o provider registrou | `22-custo.json` |
+| Ajuste | Sem `stream_options.include_usage`, o LiteLLM não recebia o consumo do destino no formato OpenAI e **estimava** os tokens com o próprio tokenizador: 30 de entrada e 674 de saída em vez de 19 e 606, US$ 0,006815 (+11,6 %). O adapter passou a pedir `include_usage` (parâmetro da API compatível com OpenAI do gateway; nada de provider na app) | `22a-custo-sem-include-usage.json` x `22-custo.json` |
+
+Limitações novas:
+
+1. **Fluxo interrompido é subcontado.** No `midstream_error` o provider gerou ~151 tokens (604 caracteres entregues), mas o gateway registra só a entrada e 1 token de saída (o que o `message_start` informou): US$ 0,000072, status `failure`. Na desconexão do atendente, o mesmo valor com status `success`. Um provider real cobraria o que gerou; o orçamento da chave fica otimista nesses casos.
+2. **Reserva de orçamento durante o fluxo (não medido):** se a reserva do custo máximo (limitação 2 acima) durar o fluxo inteiro, ~16 s por sugestão, a recusa por reserva perto do teto fica mais provável com F2 em andamento. Fica como hipótese a verificar se o orçamento do `helpdesk-app` ficar apertado.

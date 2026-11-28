@@ -1,0 +1,355 @@
+{
+  "gerado_em": "2026-11-28T10:36:55.716+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "streaming pelo LiteLLM, capacidade reply-suggestion, chave helpdesk-app",
+  "execucoes": [
+    {
+      "rotulo": "gateway normal",
+      "falhas": [],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8192,
+      "primeiro_texto_s": 0.8194,
+      "total_s": 16.1873,
+      "eventos": 609,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.3197,
+      "headers_litellm": {
+        "x-litellm-model-name": "anthropic/claude-fake-large",
+        "x-litellm-model-group": "reply-suggestion",
+        "x-litellm-attempted-retries": "0",
+        "x-litellm-attempted-fallbacks": "0"
+      },
+      "primeiros_eventos": [
+        {
+          "t": 0.8194,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-5a48f9a3-880c-47ac-9b98-336d2897c3bf\",\"object\":\"chat.completion.chunk\",\"created\":1795862107,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Olá!\"}}]}"
+        },
+        {
+          "t": 0.843,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-5a48f9a3-880c-47ac-9b98-336d2897c3bf\",\"object\":\"chat.completion.chunk\",\"created\":1795862107,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Sin\"}}]}"
+        },
+        {
+          "t": 0.869,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-5a48f9a3-880c-47ac-9b98-336d2897c3bf\",\"object\":\"chat.completion.chunk\",\"created\":1795862107,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"to m\"}}]}"
+        },
+        {
+          "t": 0.8944,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-5a48f9a3-880c-47ac-9b98-336d2897c3bf\",\"object\":\"chat.completion.chunk\",\"created\":1795862107,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"uito\"}}]}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 16.1391,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-5a48f9a3-880c-47ac-9b98-336d2897c3bf\",\"object\":\"chat.completion.chunk\",\"created\":1795862107,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"nto.\"}}]}"
+        },
+        {
+          "t": 16.1871,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-5a48f9a3-880c-47ac-9b98-336d2897c3bf\",\"object\":\"chat.completion.chunk\",\"created\":1795862107,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}"
+        },
+        {
+          "t": 16.1871,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-5a48f9a3-880c-47ac-9b98-336d2897c3bf\",\"created\":1795862107,\"model\":\"reply-suggestion\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{}}],\"usage\":{\"completion_tokens\":606,\"prompt_tokens\":19,\"total_tokens\":625,\"completion_tokens_details\":{\"reasoning_tokens\":0,\"text_tokens\":606},\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"cache_write_tokens\":0,\"cache_c"
+        },
+        {
+          "t": 16.1871,
+          "event": "message",
+          "data": "[DONE]"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:35:07.503+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16148
+        }
+      ]
+    },
+    {
+      "rotulo": "gateway primário midstream_error",
+      "falhas": [
+        [
+          "claude-fake-large",
+          "midstream_error"
+        ]
+      ],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8134,
+      "primeiro_texto_s": 0.8135,
+      "total_s": 4.6492,
+      "eventos": 152,
+      "eventos_com_texto": 151,
+      "espalhamento_s": 3.7938,
+      "headers_litellm": {
+        "x-litellm-model-name": "anthropic/claude-fake-large",
+        "x-litellm-model-group": "reply-suggestion",
+        "x-litellm-attempted-retries": "0",
+        "x-litellm-attempted-fallbacks": "0"
+      },
+      "primeiros_eventos": [
+        {
+          "t": 0.8135,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-f0507c94-551f-432d-ae28-9a2471973795\",\"object\":\"chat.completion.chunk\",\"created\":1795862124,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Olá!\"}}]}"
+        },
+        {
+          "t": 0.8376,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-f0507c94-551f-432d-ae28-9a2471973795\",\"object\":\"chat.completion.chunk\",\"created\":1795862124,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Sin\"}}]}"
+        },
+        {
+          "t": 0.8627,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-f0507c94-551f-432d-ae28-9a2471973795\",\"object\":\"chat.completion.chunk\",\"created\":1795862124,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"to m\"}}]}"
+        },
+        {
+          "t": 0.888,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-f0507c94-551f-432d-ae28-9a2471973795\",\"object\":\"chat.completion.chunk\",\"created\":1795862124,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"uito\"}}]}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 4.557,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-f0507c94-551f-432d-ae28-9a2471973795\",\"object\":\"chat.completion.chunk\",\"created\":1795862124,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" o p\"}}]}"
+        },
+        {
+          "t": 4.5823,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-f0507c94-551f-432d-ae28-9a2471973795\",\"object\":\"chat.completion.chunk\",\"created\":1795862124,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"onto\"}}]}"
+        },
+        {
+          "t": 4.6073,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-f0507c94-551f-432d-ae28-9a2471973795\",\"object\":\"chat.completion.chunk\",\"created\":1795862124,\"model\":\"reply-suggestion\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" 2: \"}}]}"
+        },
+        {
+          "t": 4.6491,
+          "event": "message",
+          "data": "{\"error\": {\"message\": \"litellm.InternalServerError: AnthropicException - Falha simulada no meio do stream.. Handle with `litellm.InternalServerError`.\", \"type\": null, \"param\": null, \"code\": \"500\"}}"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:35:24.691+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 4622
+        }
+      ]
+    },
+    {
+      "rotulo": "gateway primário error_500",
+      "falhas": [
+        [
+          "claude-fake-large",
+          "error_500"
+        ]
+      ],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 2.7661,
+      "primeiro_texto_s": 2.7663,
+      "total_s": 18.1342,
+      "eventos": 610,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.3188,
+      "headers_litellm": {
+        "x-litellm-model-name": "openai/gpt-fake-large",
+        "x-litellm-model-group": "reply-suggestion-equivalent",
+        "x-litellm-attempted-retries": "0",
+        "x-litellm-attempted-fallbacks": "1"
+      },
+      "primeiros_eventos": [
+        {
+          "t": 2.7662,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-fd377fbe598540198aa8d074\",\"object\":\"chat.completion.chunk\",\"created\":1795862133,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}"
+        },
+        {
+          "t": 2.7663,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-fd377fbe598540198aa8d074\",\"object\":\"chat.completion.chunk\",\"created\":1795862133,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Olá!\"}}]}"
+        },
+        {
+          "t": 2.7842,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-fd377fbe598540198aa8d074\",\"object\":\"chat.completion.chunk\",\"created\":1795862133,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Sin\"}}]}"
+        },
+        {
+          "t": 2.8107,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-fd377fbe598540198aa8d074\",\"object\":\"chat.completion.chunk\",\"created\":1795862133,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"to m\"}}]}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 18.0851,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-fd377fbe598540198aa8d074\",\"object\":\"chat.completion.chunk\",\"created\":1795862133,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"nto.\"}}]}"
+        },
+        {
+          "t": 18.1104,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-fd377fbe598540198aa8d074\",\"object\":\"chat.completion.chunk\",\"created\":1795862133,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}"
+        },
+        {
+          "t": 18.1341,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-fd377fbe598540198aa8d074\",\"created\":1795862133,\"model\":\"reply-suggestion-equivalent\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{}}],\"usage\":{\"completion_tokens\":606,\"prompt_tokens\":19,\"total_tokens\":625,\"completion_tokens_details\":{\"reasoning_tokens\":0},\"cost\":0.0061075}}"
+        },
+        {
+          "t": 18.1341,
+          "event": "message",
+          "data": "[DONE]"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:35:30.346+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:35:30.901+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:35:32.292+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16154
+        }
+      ]
+    },
+    {
+      "rotulo": "gateway primário timeout",
+      "falhas": [
+        [
+          "claude-fake-large",
+          "timeout"
+        ]
+      ],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 20.8262,
+      "primeiro_texto_s": 20.8264,
+      "total_s": 36.1932,
+      "eventos": 610,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.3191,
+      "headers_litellm": {
+        "x-litellm-model-name": "openai/gpt-fake-large",
+        "x-litellm-model-group": "reply-suggestion-equivalent",
+        "x-litellm-attempted-retries": "0",
+        "x-litellm-attempted-fallbacks": "1"
+      },
+      "primeiros_eventos": [
+        {
+          "t": 20.8264,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-427c3aadcad64c2ca71c4972\",\"object\":\"chat.completion.chunk\",\"created\":1795862170,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}"
+        },
+        {
+          "t": 20.8264,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-427c3aadcad64c2ca71c4972\",\"object\":\"chat.completion.chunk\",\"created\":1795862170,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Olá!\"}}]}"
+        },
+        {
+          "t": 20.8507,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-427c3aadcad64c2ca71c4972\",\"object\":\"chat.completion.chunk\",\"created\":1795862170,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Sin\"}}]}"
+        },
+        {
+          "t": 20.8766,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-427c3aadcad64c2ca71c4972\",\"object\":\"chat.completion.chunk\",\"created\":1795862170,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"to m\"}}]}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 36.1455,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-427c3aadcad64c2ca71c4972\",\"object\":\"chat.completion.chunk\",\"created\":1795862170,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"nto.\"}}]}"
+        },
+        {
+          "t": 36.171,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-427c3aadcad64c2ca71c4972\",\"object\":\"chat.completion.chunk\",\"created\":1795862170,\"model\":\"reply-suggestion-equivalent\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}"
+        },
+        {
+          "t": 36.193,
+          "event": "message",
+          "data": "{\"id\":\"chatcmpl-427c3aadcad64c2ca71c4972\",\"created\":1795862170,\"model\":\"reply-suggestion-equivalent\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{}}],\"usage\":{\"completion_tokens\":606,\"prompt_tokens\":19,\"total_tokens\":625,\"completion_tokens_details\":{\"reasoning_tokens\":0},\"cost\":0.0061075}}"
+        },
+        {
+          "t": 36.1931,
+          "event": "message",
+          "data": "[DONE]"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:35:49.486+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 504,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": null
+        },
+        {
+          "ts": "2026-11-28T10:36:09.499+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16147
+        }
+      ]
+    }
+  ]
+}

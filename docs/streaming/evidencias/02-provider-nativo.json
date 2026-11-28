@@ -1,0 +1,400 @@
+{
+  "gerado_em": "2026-11-28T10:35:06.416+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "streaming direto no provider-fake, TASK: suggest",
+  "execucoes": [
+    {
+      "rotulo": "anthropic normal",
+      "falhas": [],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.0047,
+      "primeiro_texto_s": 0.8062,
+      "total_s": 16.1498,
+      "eventos": 611,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.318,
+      "headers_litellm": {},
+      "primeiros_eventos": [
+        {
+          "t": 0.0048,
+          "event": "message_start",
+          "data": "{\"type\": \"message_start\", \"message\": {\"id\": \"msg_cb668fdb3cf1430985016d1a\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-fake-large\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 19, \"output_tokens\": 1}}}"
+        },
+        {
+          "t": 0.0049,
+          "event": "content_block_start",
+          "data": "{\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}"
+        },
+        {
+          "t": 0.8062,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"Olá!\"}}"
+        },
+        {
+          "t": 0.8314,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \" Sin\"}}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 16.1242,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"nto.\"}}"
+        },
+        {
+          "t": 16.1496,
+          "event": "content_block_stop",
+          "data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+        },
+        {
+          "t": 16.1496,
+          "event": "message_delta",
+          "data": "{\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 606}}"
+        },
+        {
+          "t": 16.1496,
+          "event": "message_stop",
+          "data": "{\"type\": \"message_stop\"}"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:34:16.570+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16145
+        }
+      ]
+    },
+    {
+      "rotulo": "openai normal",
+      "falhas": [],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.005,
+      "primeiro_texto_s": 0.8072,
+      "total_s": 16.1559,
+      "eventos": 610,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.3232,
+      "headers_litellm": {},
+      "primeiros_eventos": [
+        {
+          "t": 0.8071,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-6658c72bbad449c293cc62e0\", \"object\": \"chat.completion.chunk\", \"created\": 1795862073, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 0.8072,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-6658c72bbad449c293cc62e0\", \"object\": \"chat.completion.chunk\", \"created\": 1795862073, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"Olá!\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 0.8323,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-6658c72bbad449c293cc62e0\", \"object\": \"chat.completion.chunk\", \"created\": 1795862073, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Sin\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 0.8586,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-6658c72bbad449c293cc62e0\", \"object\": \"chat.completion.chunk\", \"created\": 1795862073, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"to m\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 16.1304,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-6658c72bbad449c293cc62e0\", \"object\": \"chat.completion.chunk\", \"created\": 1795862073, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"nto.\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 16.1556,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-6658c72bbad449c293cc62e0\", \"object\": \"chat.completion.chunk\", \"created\": 1795862073, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}], \"usage\": null}"
+        },
+        {
+          "t": 16.1557,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-6658c72bbad449c293cc62e0\", \"object\": \"chat.completion.chunk\", \"created\": 1795862073, \"model\": \"gpt-fake-large\", \"choices\": [], \"usage\": {\"prompt_tokens\": 19, \"completion_tokens\": 606, \"total_tokens\": 625}}"
+        },
+        {
+          "t": 16.1557,
+          "event": "message",
+          "data": "[DONE]"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:34:33.726+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16151
+        }
+      ]
+    },
+    {
+      "rotulo": "anthropic midstream_error",
+      "falhas": [
+        [
+          "claude-fake-large",
+          "midstream_error"
+        ]
+      ],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.0048,
+      "primeiro_texto_s": 0.8062,
+      "total_s": 4.6277,
+      "eventos": 154,
+      "eventos_com_texto": 151,
+      "espalhamento_s": 3.7958,
+      "headers_litellm": {},
+      "primeiros_eventos": [
+        {
+          "t": 0.0049,
+          "event": "message_start",
+          "data": "{\"type\": \"message_start\", \"message\": {\"id\": \"msg_3efd91a09f49437ca405e5a3\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-fake-large\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 19, \"output_tokens\": 1}}}"
+        },
+        {
+          "t": 0.0049,
+          "event": "content_block_start",
+          "data": "{\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}"
+        },
+        {
+          "t": 0.8062,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"Olá!\"}}"
+        },
+        {
+          "t": 0.832,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \" Sin\"}}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 4.5513,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \" o p\"}}"
+        },
+        {
+          "t": 4.5766,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"onto\"}}"
+        },
+        {
+          "t": 4.602,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \" 2: \"}}"
+        },
+        {
+          "t": 4.6275,
+          "event": "error",
+          "data": "{\"type\": \"error\", \"error\": {\"type\": \"api_error\", \"message\": \"Falha simulada no meio do stream.\"}}"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:34:50.887+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 4623
+        }
+      ]
+    },
+    {
+      "rotulo": "openai midstream_error",
+      "falhas": [
+        [
+          "gpt-fake-large",
+          "midstream_error"
+        ]
+      ],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.0044,
+      "primeiro_texto_s": 0.8048,
+      "total_s": 4.6383,
+      "eventos": 153,
+      "eventos_com_texto": 151,
+      "espalhamento_s": 3.8081,
+      "headers_litellm": {},
+      "primeiros_eventos": [
+        {
+          "t": 0.8048,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-f21ca65d751b47d3a06f008e\", \"object\": \"chat.completion.chunk\", \"created\": 1795862096, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 0.8048,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-f21ca65d751b47d3a06f008e\", \"object\": \"chat.completion.chunk\", \"created\": 1795862096, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"Olá!\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 0.83,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-f21ca65d751b47d3a06f008e\", \"object\": \"chat.completion.chunk\", \"created\": 1795862096, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Sin\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 0.8563,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-f21ca65d751b47d3a06f008e\", \"object\": \"chat.completion.chunk\", \"created\": 1795862096, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"to m\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 4.5624,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-f21ca65d751b47d3a06f008e\", \"object\": \"chat.completion.chunk\", \"created\": 1795862096, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" o p\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 4.5877,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-f21ca65d751b47d3a06f008e\", \"object\": \"chat.completion.chunk\", \"created\": 1795862096, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"onto\"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 4.6129,
+          "event": "message",
+          "data": "{\"id\": \"chatcmpl-f21ca65d751b47d3a06f008e\", \"object\": \"chat.completion.chunk\", \"created\": 1795862096, \"model\": \"gpt-fake-large\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 2: \"}, \"logprobs\": null, \"finish_reason\": null}], \"usage\": null}"
+        },
+        {
+          "t": 4.6381,
+          "event": "message",
+          "data": "{\"error\": {\"message\": \"Falha simulada no meio do stream.\", \"type\": \"server_error\", \"param\": null, \"code\": null}}"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:34:56.521+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 4634
+        }
+      ]
+    },
+    {
+      "rotulo": "anthropic error_500",
+      "falhas": [
+        [
+          "claude-fake-large",
+          "error_500"
+        ]
+      ],
+      "status": 500,
+      "content_type": "application/json",
+      "headers_s": 0.0048,
+      "primeiro_texto_s": null,
+      "total_s": 0.0049,
+      "eventos": 0,
+      "eventos_com_texto": 0,
+      "espalhamento_s": null,
+      "headers_litellm": {},
+      "primeiros_eventos": [],
+      "ultimos_eventos": [],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:35:02.165+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "rotulo": "anthropic mini normal",
+      "falhas": [],
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.005,
+      "primeiro_texto_s": 0.306,
+      "total_s": 2.2392,
+      "eventos": 272,
+      "eventos_com_texto": 267,
+      "espalhamento_s": 1.9258,
+      "headers_litellm": {},
+      "primeiros_eventos": [
+        {
+          "t": 0.006,
+          "event": "message_start",
+          "data": "{\"type\": \"message_start\", \"message\": {\"id\": \"msg_a3a3db3bf832475595a5b17f\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-fake-mini\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 19, \"output_tokens\": 1}}}"
+        },
+        {
+          "t": 0.006,
+          "event": "content_block_start",
+          "data": "{\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}"
+        },
+        {
+          "t": 0.306,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"Olá!\"}}"
+        },
+        {
+          "t": 0.3132,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \" Sin\"}}"
+        }
+      ],
+      "ultimos_eventos": [
+        {
+          "t": 2.2318,
+          "event": "content_block_delta",
+          "data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"o.\"}}"
+        },
+        {
+          "t": 2.239,
+          "event": "content_block_stop",
+          "data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+        },
+        {
+          "t": 2.239,
+          "event": "message_delta",
+          "data": "{\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 267}}"
+        },
+        {
+          "t": 2.239,
+          "event": "message_stop",
+          "data": "{\"type\": \"message_stop\"}"
+        }
+      ],
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:35:03.174+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-mini",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 267,
+          "duration_ms": 2234
+        }
+      ]
+    }
+  ]
+}

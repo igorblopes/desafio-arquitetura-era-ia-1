@@ -1,0 +1,115 @@
+{
+  "gerado_em": "2026-11-28T11:02:20.029+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "streams simultâneos pela borda, modo normal",
+  "linhas": [
+    {
+      "simultaneos": 1,
+      "primeiro_trecho": {
+        "n": 1,
+        "min": 0.8259,
+        "max": 0.8259,
+        "media": 0.8259,
+        "mediana": 0.8259
+      },
+      "total": {
+        "n": 1,
+        "min": 16.134,
+        "max": 16.134,
+        "media": 16.134,
+        "mediana": 16.134
+      },
+      "terminais": {
+        "end": 1,
+        "error": 0,
+        "null": 0
+      },
+      "status": [
+        200
+      ],
+      "chamadas_provider": 1
+    },
+    {
+      "simultaneos": 5,
+      "primeiro_trecho": {
+        "n": 5,
+        "min": 0.8207,
+        "max": 0.8407,
+        "media": 0.8363,
+        "mediana": 0.8403
+      },
+      "total": {
+        "n": 5,
+        "min": 16.2615,
+        "max": 16.3255,
+        "media": 16.3042,
+        "mediana": 16.3115
+      },
+      "terminais": {
+        "end": 5,
+        "error": 0,
+        "null": 0
+      },
+      "status": [
+        200
+      ],
+      "chamadas_provider": 5
+    },
+    {
+      "simultaneos": 20,
+      "primeiro_trecho": {
+        "n": 20,
+        "min": 0.8277,
+        "max": 1.0085,
+        "media": 0.9602,
+        "mediana": 0.9976,
+        "p95": 1.0046
+      },
+      "total": {
+        "n": 20,
+        "min": 16.441,
+        "max": 16.8067,
+        "media": 16.7026,
+        "mediana": 16.7985,
+        "p95": 16.8057
+      },
+      "terminais": {
+        "end": 20,
+        "error": 0,
+        "null": 0
+      },
+      "status": [
+        200
+      ],
+      "chamadas_provider": 20
+    },
+    {
+      "simultaneos": 45,
+      "primeiro_trecho": {
+        "n": 45,
+        "min": 0.8729,
+        "max": 1.8443,
+        "media": 1.0693,
+        "mediana": 1.014,
+        "p95": 1.8317
+      },
+      "total": {
+        "n": 45,
+        "min": 16.4599,
+        "max": 17.6614,
+        "media": 17.0071,
+        "mediana": 17.1023,
+        "p95": 17.6488
+      },
+      "terminais": {
+        "end": 45,
+        "error": 0,
+        "null": 0
+      },
+      "status": [
+        200
+      ],
+      "chamadas_provider": 45
+    }
+  ]
+}

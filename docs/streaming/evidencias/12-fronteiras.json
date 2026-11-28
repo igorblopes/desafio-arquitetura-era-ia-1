@@ -1,0 +1,84 @@
+{
+  "gerado_em": "2026-11-28T10:48:49.446+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "1º conteúdo e espalhamento em cada fronteira",
+  "fronteiras": [
+    {
+      "fronteira": "Provider",
+      "primeiro_conteudo_s": 0.8057,
+      "total_s": 16.1433,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.3122
+    },
+    {
+      "fronteira": "AI Gateway",
+      "primeiro_conteudo_s": 0.8144,
+      "total_s": 16.1953,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.3321
+    },
+    {
+      "fronteira": "Gateway Adapter (em processo)",
+      "primeiro_conteudo_s": 0.8332,
+      "total_s": 16.1896,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.3179,
+      "caracteres": 2424,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:47:57.958+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16148
+        }
+      ]
+    },
+    {
+      "fronteira": "Aplicação (app:8080, sem a borda)",
+      "headers_s": 0.8253,
+      "primeiro_conteudo_s": 0.8254,
+      "total_s": 16.1778,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.3132,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:48:15.147+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16143
+        }
+      ]
+    },
+    {
+      "fronteira": "Borda (localhost:8000)",
+      "headers_s": 0.817,
+      "primeiro_conteudo_s": 0.8171,
+      "total_s": 16.1267,
+      "eventos_com_texto": 606,
+      "espalhamento_s": 15.2705,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:48:32.325+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16100
+        }
+      ]
+    }
+  ]
+}

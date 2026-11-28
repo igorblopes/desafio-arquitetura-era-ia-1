@@ -1,0 +1,54 @@
+{
+ "descricao": "cliente fecha a conexão DIRETO com o gateway depois de 20 chunks (sem app nem borda)",
+ "fechou_aos_s": 1.295,
+ "snapshots": [
+  {
+   "s_apos_fechar": 1,
+   "chamadas": [
+    {
+     "model": "claude-fake-large",
+     "stream": true,
+     "status": 200,
+     "output_tokens": null,
+     "duration_ms": 1287
+    }
+   ]
+  },
+  {
+   "s_apos_fechar": 3,
+   "chamadas": [
+    {
+     "model": "claude-fake-large",
+     "stream": true,
+     "status": 200,
+     "output_tokens": null,
+     "duration_ms": 1287
+    }
+   ]
+  },
+  {
+   "s_apos_fechar": 6,
+   "chamadas": [
+    {
+     "model": "claude-fake-large",
+     "stream": true,
+     "status": 200,
+     "output_tokens": null,
+     "duration_ms": 1287
+    }
+   ]
+  },
+  {
+   "s_apos_fechar": 16,
+   "chamadas": [
+    {
+     "model": "claude-fake-large",
+     "stream": true,
+     "status": 200,
+     "output_tokens": null,
+     "duration_ms": 1287
+    }
+   ]
+  }
+ ]
+}

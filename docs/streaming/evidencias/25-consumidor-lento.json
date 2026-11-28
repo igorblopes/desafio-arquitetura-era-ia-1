@@ -1,0 +1,73 @@
+{
+  "gerado_em": "2026-11-28T11:01:07.953+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "status": 200,
+  "content_type": "text/event-stream; charset=utf-8",
+  "headers_s": 0.8261,
+  "primeiro_trecho_s": 0.8262,
+  "terminal": "end",
+  "terminal_s": 61.5718,
+  "terminal_data": {
+    "ticket_id": "TK-00042"
+  },
+  "fechamento_s": 61.6721,
+  "comentarios": 0,
+  "corpo_erro": null,
+  "eventos_apos_terminal": 0,
+  "x_accel_buffering": null,
+  "n_chunks": 606,
+  "total_s": 61.6721,
+  "proporcao": 0.0134,
+  "intervalo_entre_chunks_s": {
+    "min": 0.1001,
+    "max": 0.1014,
+    "media": 0.1002
+  },
+  "espalhamento_s": 60.6453,
+  "chamadas": [
+    {
+      "ts": "2026-11-28T11:00:05.299+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "suggest",
+      "stream": true,
+      "status": 200,
+      "input_tokens": 19,
+      "output_tokens": 606,
+      "duration_ms": 16099
+    }
+  ],
+  "primeiros_chunks": [
+    {
+      "t": 0.8262,
+      "texto": "Olá!"
+    },
+    {
+      "t": 0.9264,
+      "texto": " Sin"
+    },
+    {
+      "t": 1.0265,
+      "texto": "to m"
+    }
+  ],
+  "ultimos_chunks": [
+    {
+      "t": 61.2711,
+      "texto": "aten"
+    },
+    {
+      "t": 61.3712,
+      "texto": "dime"
+    },
+    {
+      "t": 61.4715,
+      "texto": "nto."
+    }
+  ],
+  "eventos_por_tipo": {
+    "message": 606,
+    "end": 1
+  },
+  "caracteres": 2424
+}

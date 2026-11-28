@@ -189,3 +189,17 @@ As pendências marcadas para o Passo 12 foram resolvidas ([ADR 0010](0010-gatewa
 - **Grupos internos:** a chave `helpdesk-app` lista só as 4 capacidades; pedir `*-equivalent` ou `*-degraded` direto dá `403 key_model_access_denied`. O fallback interno continua funcionando (`enforce_fallback_model_access` no padrão, falso).
 - **Custo:** preços declarados por destino; num fallback a chave paga o modelo que respondeu (primário `500` na F1: US$ 0,000222 do `claude-fake-large`, não 0,0001575; dois large fora: US$ 0,00000945 do mini). Tentativas que falharam com `500` custam 0.
 - **RPM:** uma requisição com 4 tentativas físicas conta 1 no limite da chave.
+
+## Revisão no Passo 14 (2026-11-28)
+
+A política de destinos não mudou (F2: `claude-fake-large` → `gpt-fake-large` → `claude-fake-mini`, aprovado), mas com a F2 em streaming ([ADR 0011](0011-execution-modes.md)) ela passa a ter uma fronteira: **o 1º trecho de texto entregue**.
+
+| Momento da falha | Retry e fallback | O que o atendente recebe | Evidência (`docs/streaming/evidencias/`) |
+|---|---|---|---|
+| Antes do 1º trecho | como antes: primário 1× em `500`/`503`, equivalente, mini; o destino alternativo também é chamado em streaming | o texto do destino que respondeu (mesmo texto no equivalente), `event: end`; ou `503` JSON se a cadeia acabar | `14-fallback-500`, `15-timeout`, `17-larges-500`, `18-tudo-500`, `19-tudo-timeout` |
+| Depois do 1º trecho | **nenhum**: nem repetição nem troca de destino | o texto parcial + `event: error` (`"A geração foi interrompida"`), sem `end` | `16-midstream`, `20-primario-500-equivalente-midstream` |
+
+- **Por que não recuperar depois do 1º trecho:** uma nova geração recomeçaria do início (o atendente veria "Olá! Sinto muito..." duas vezes), poderia vir de outro modelo com outro texto (mistura e contradição), pagaria a geração de novo e entregaria como "completa" uma sugestão costurada. Continuar a geração exatamente de onde parou não é garantido por nenhum provider.
+- **O gateway confirma a regra:** o LiteLLM `v1.102.1` só faz fallback de fluxo quando nenhum conteúdo foi gerado (`MidStreamFallbackError` com `is_pre_first_chunk` ou sem conteúdo); depois disso, repassa o erro. Medido: `midstream_error` no primário → 1 chamada, nenhuma ao equivalente; equivalente em `midstream_error` depois do fallback → o mini não é chamado.
+- **Limitação aceita resolvida:** a F2 com o primário travado, antes `503` aos 25 s, agora recupera no equivalente com o 1º trecho aos 4,83 s (`stream_timeout: 4`, ADR 0005).
+- **O mini também faz streaming:** 267 trechos em 1,9 s, texto menor (1.066 caracteres) e utilizável, como no Passo 11.

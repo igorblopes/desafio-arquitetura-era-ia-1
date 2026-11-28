@@ -1,0 +1,322 @@
+{
+  "gerado_em": "2026-11-28T10:50:32.136+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "primário claude-fake-large em error_500",
+  "falhas": [
+    [
+      "claude-fake-large",
+      "error_500"
+    ]
+  ],
+  "execucoes": [
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 3.8292,
+      "primeiro_trecho_s": 3.8294,
+      "terminal": "end",
+      "terminal_s": 19.1448,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 19.1452,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 19.1452,
+      "proporcao": 0.2,
+      "intervalo_entre_chunks_s": {
+        "min": 0.022,
+        "max": 0.0286,
+        "media": 0.0253
+      },
+      "espalhamento_s": 15.2767,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:49:33.099+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:49:34.348+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:49:36.105+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16106
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 3.8294,
+          "texto": "Olá!"
+        },
+        {
+          "t": 3.8521,
+          "texto": " Sin"
+        },
+        {
+          "t": 3.8775,
+          "texto": "to m"
+        },
+        {
+          "t": 3.9027,
+          "texto": "uito"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 19.0301,
+          "texto": " de "
+        },
+        {
+          "t": 19.0555,
+          "texto": "aten"
+        },
+        {
+          "t": 19.0806,
+          "texto": "dime"
+        },
+        {
+          "t": 19.1061,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424,
+      "chunks_total": 606,
+      "texto_final": "i uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento."
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 3.6561,
+      "primeiro_trecho_s": 3.6562,
+      "terminal": "end",
+      "terminal_s": 18.96,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 18.9603,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 18.9603,
+      "proporcao": 0.1928,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0227,
+        "max": 0.0262,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2653,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:49:53.247+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:49:54.339+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:49:56.086+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16094
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 3.6562,
+          "texto": "Olá!"
+        },
+        {
+          "t": 3.6789,
+          "texto": " Sin"
+        },
+        {
+          "t": 3.7046,
+          "texto": "to m"
+        },
+        {
+          "t": 3.7297,
+          "texto": "uito"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 18.8457,
+          "texto": " de "
+        },
+        {
+          "t": 18.8708,
+          "texto": "aten"
+        },
+        {
+          "t": 18.8959,
+          "texto": "dime"
+        },
+        {
+          "t": 18.9215,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424,
+      "chunks_total": 606,
+      "texto_final": "i uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento."
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 2.6174,
+      "primeiro_trecho_s": 2.6175,
+      "terminal": "end",
+      "terminal_s": 17.9246,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 17.925,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 17.925,
+      "proporcao": 0.146,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0225,
+        "max": 0.0272,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2682,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:50:13.214+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:50:13.886+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:50:15.015+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16098
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 2.6175,
+          "texto": "Olá!"
+        },
+        {
+          "t": 2.64,
+          "texto": " Sin"
+        },
+        {
+          "t": 2.6652,
+          "texto": "to m"
+        },
+        {
+          "t": 2.6905,
+          "texto": "uito"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 17.8102,
+          "texto": " de "
+        },
+        {
+          "t": 17.8351,
+          "texto": "aten"
+        },
+        {
+          "t": 17.8605,
+          "texto": "dime"
+        },
+        {
+          "t": 17.8857,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424,
+      "chunks_total": 606,
+      "texto_final": "i uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento."
+    }
+  ]
+}

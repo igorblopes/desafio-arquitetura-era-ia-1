@@ -1,0 +1,53 @@
+== 2026-11-28T11:10:42Z chaves efêmeras (master key só neste roteiro de operador; a app nunca a recebe)
+budget: alias test-streaming-budget max_budget 0.0004 | rate: alias test-streaming-rate rpm_limit 3
+== esgotar orçamento direto no gateway (F1, pausa de 1 s entre chamadas)
+chamada 1: 200
+chamada 2: 200
+chamada 3: 200
+chamada 4: 429
+== esgotar RPM direto no gateway (3 chamadas)
+chamada 1: 200
+chamada 2: 200
+chamada 3: 200
+== primário da F2 em error_500 durante as recusas: nem o fallback pode contornar a política
+== app recriada com a chave do cenário budget
+-- curl -N pela borda
+HTTP/1.1 503 Service Unavailable
+Server: nginx/1.27.5
+Content-Type: application/json
+Content-Length: 100
+Connection: keep-alive
+
+{"detail":"O orçamento de uso de IA deste serviço está esgotado.","code":"model_budget_exceeded"}
+
+budget 503 application/json {"detail":"O orçamento de uso de IA deste serviço está esgotado.","code":"model_budget_exceeded"} eventos: 0 total_s: 0.01 chamadas novas ao provider: 0
+== app recriada com a chave do cenário rate
+-- curl -N pela borda
+HTTP/1.1 503 Service Unavailable
+Server: nginx/1.27.5
+Content-Type: application/json
+Content-Length: 118
+Connection: keep-alive
+retry-after: 60
+
+{"detail":"O limite de uso de IA deste serviço foi atingido. Tente novamente em instantes.","code":"model_throttled"}
+
+rate 503 application/json {"detail":"O limite de uso de IA deste serviço foi atingido. Tente novamente em instantes.","code":"model_throttled"} eventos: 0 total_s: 0.0132 chamadas novas ao provider: 0
+== app recriada com a chave do cenário credencial-invalida
+-- curl -N pela borda
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.27.5
+Content-Type: application/json
+Content-Length: 75
+Connection: keep-alive
+
+{"detail":"A requisição ao modelo foi recusada.","code":"model_rejected"}
+
+credencial-invalida 502 application/json {"detail":"A requisição ao modelo foi recusada.","code":"model_rejected"} eventos: 0 total_s: 0.0195 chamadas novas ao provider: 0
+== logs da app (motivo traduzido, sem chave)
+app-1  | WARNING:  modelo indisponível: capacidade=reply-suggestion motivo=rejected erro=AuthenticationError status=401 tipo=token_not_found_in_db depois_do_1o_trecho=False
+app-1  | WARNING:  modelo indisponível: capacidade=reply-suggestion motivo=rejected erro=AuthenticationError status=401 tipo=token_not_found_in_db depois_do_1o_trecho=False
+== restaurar a app com a chave normal do helpdesk (.env)
+F1 HTTP 200 1.112261s
+== apagar chaves efêmeras
+apagadas: 2

@@ -9,11 +9,13 @@ import pytest
 
 # feature -> (chamadas, mínimo e máximo de segundos)
 #   F1: 3 + 3 + 2 (gpt L, claude L, gpt mini); F4: 3 + 3.
-#   F2: o deadline da app (25 s) corta a cadeia; F3: 12 + 12 = 24 s, o gateway desiste antes.
+#   F2: desde o Passo 14 é um fluxo: o gateway corta cada destino pelo silêncio antes do
+#       1º trecho (stream_timeout 4 + 4 + 2 s), sem cadeia órfã; antes eram 25 s e 2 chamadas.
+#   F3: 12 + 12 = 24 s, o gateway desiste antes.
 EXPECTED = {
     "F1": (3, 7.5, 10.0),
     "F4": (2, 5.5, 8.0),
-    "F2": (2, 24.5, 27.0),
+    "F2": (3, 9.5, 12.5),
     "F3": (2, 23.5, 26.0),
 }
 
@@ -29,10 +31,6 @@ def test_hung_provider_returns_explicit_error_in_time(stack, feature):
     assert response.json()["code"] == "model_timeout"  # JSON da app, não o HTML do nginx
     assert minimum <= seconds <= maximum
     assert len(stack.calls(feature)) == calls
-    if feature == "F2":
-        # a app desistiu, mas o gateway ainda chama o mini (cadeia órfã): espera terminar
-        stack.wait_calls(feature, 3, limit=25)
-        assert len(stack.calls(feature)) == 3
 
 
 @pytest.mark.parametrize("feature,calls", [("F1", 3), ("F4", 2)])

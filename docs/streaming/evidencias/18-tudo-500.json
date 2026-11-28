@@ -1,0 +1,167 @@
+{
+  "gerado_em": "2026-11-28T10:53:13.510+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "os quatro modelos em error_500",
+  "falhas": [
+    [
+      "claude-fake-large",
+      "error_500"
+    ],
+    [
+      "gpt-fake-large",
+      "error_500"
+    ],
+    [
+      "claude-fake-mini",
+      "error_500"
+    ],
+    [
+      "gpt-fake-mini",
+      "error_500"
+    ]
+  ],
+  "execucoes": [
+    {
+      "status": 503,
+      "content_type": "application/json",
+      "headers_s": 2.3626,
+      "primeiro_trecho_s": null,
+      "terminal": null,
+      "terminal_s": null,
+      "terminal_data": null,
+      "fechamento_s": 2.3626,
+      "comentarios": 0,
+      "corpo_erro": "{\"detail\":\"O modelo está indisponível.\",\"code\":\"model_unavailable\"}",
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 0,
+      "total_s": 2.3626,
+      "proporcao": null,
+      "intervalo_entre_chunks_s": null,
+      "espalhamento_s": null,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:53:07.059+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:53:07.976+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:53:09.369+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:53:09.380+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-mini",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        }
+      ],
+      "primeiros_chunks": [],
+      "ultimos_chunks": [],
+      "eventos_por_tipo": {},
+      "caracteres": 0,
+      "chunks_total": 0,
+      "texto_final": ""
+    },
+    {
+      "status": 503,
+      "content_type": "application/json",
+      "headers_s": 2.0842,
+      "primeiro_trecho_s": null,
+      "terminal": null,
+      "terminal_s": null,
+      "terminal_data": null,
+      "fechamento_s": 2.0843,
+      "comentarios": 0,
+      "corpo_erro": "{\"detail\":\"O modelo está indisponível.\",\"code\":\"model_unavailable\"}",
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 0,
+      "total_s": 2.0843,
+      "proporcao": null,
+      "intervalo_entre_chunks_s": null,
+      "espalhamento_s": null,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:53:10.430+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:53:11.417+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:53:12.466+00:00",
+          "provider": "openai",
+          "model": "gpt-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        },
+        {
+          "ts": "2026-11-28T10:53:12.477+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-mini",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 0
+        }
+      ],
+      "primeiros_chunks": [],
+      "ultimos_chunks": [],
+      "eventos_por_tipo": {},
+      "caracteres": 0,
+      "chunks_total": 0,
+      "texto_final": ""
+    }
+  ]
+}

@@ -1,13 +1,15 @@
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+from starlette.background import BackgroundTask
 
-from . import classification, extraction, report, suggestion
+from . import classification, extraction, report, sse, suggestion
 from .adapters.gateway import GatewayLanguageModel
 from .ports import LanguageModelError
-from .schemas import (Classification, OrderData, PeriodInput, ReplySuggestion, TicketInput,
-                      TopicsReport)
+from .schemas import Classification, OrderData, PeriodInput, TicketInput, TopicsReport
 
-# Composition Root: uma única instância do adapter, criada no carregamento do módulo.
+# Composition Root: uma única instância do adapter, criada no carregamento do módulo. Ela
+# cumpre os dois contratos (LanguageModel e StreamingLanguageModel); cada feature recebe
+# só o contrato de que precisa.
 language_model = GatewayLanguageModel()
 
 app = FastAPI(title="Helpdesk")
@@ -44,9 +46,29 @@ def classify_ticket(ticket: TicketInput) -> Classification:
     return classification.classify(ticket, language_model)
 
 
-@app.post("/tickets/reply-suggestion")
-def suggest_reply(ticket: TicketInput) -> ReplySuggestion:
-    return suggestion.suggest(ticket, language_model)
+# Cabeçalhos do fluxo SSE. X-Accel-Buffering: no pede ao nginx da borda (que não podemos
+# alterar e usa proxy_buffering ligado, o padrão) para repassar cada evento sem acumular;
+# Cache-Control: no-cache impede que um intermediário guarde ou junte a resposta.
+SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+
+
+@app.post("/tickets/reply-suggestion", response_class=StreamingResponse,
+          responses={200: {"content": {"text/event-stream": {}},
+                           "description": "Eventos SSE: data {chunk}; event end; event error"}})
+def suggest_reply(ticket: TicketInput) -> StreamingResponse:
+    chunks = suggestion.suggest(ticket, language_model)
+    # Espera o 1º trecho ANTES de começar a resposta. Até aqui nada foi enviado ao cliente:
+    # recusa de governança, indisponibilidade de todos os destinos ou prazo esgotado sobem
+    # como LanguageModelError e viram o mesmo JSON de erro (503/502) das outras features,
+    # em vez de um 200 sem texto. Retry e fallback, se houver, já aconteceram no gateway.
+    first = next(chunks, None)
+    events = sse.reply_events(ticket.ticket_id, first, chunks)
+    # Se o atendente desconectar, o Starlette cancela o envio mas não fecha o generator
+    # síncrono, que segue preso (e com ele a conexão com o gateway) até o coletor de lixo.
+    # A tarefa de fundo roda depois do fim OU da desconexão e fecha o generator na hora:
+    # o `finally` dele fecha o fluxo do adapter e o gateway para de gerar.
+    return StreamingResponse(events, media_type="text/event-stream", headers=SSE_HEADERS,
+                             background=BackgroundTask(events.close))
 
 
 @app.post("/tickets/extraction")

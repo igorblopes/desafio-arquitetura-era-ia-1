@@ -1,0 +1,1228 @@
+$ curl -s -X POST http://localhost:8090/admin/reset
+$ curl -N -sS -i -X POST http://localhost:8000/tickets/reply-suggestion -H "Content-Type: application/json" --data-binary @tk42.json
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Sat, 28 Nov 2026 10:41:45 GMT
+Content-Type: text/event-stream; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+cache-control: no-cache
+
+data: {"chunk": "Olá!"}
+
+data: {"chunk": " Sin"}
+
+data: {"chunk": "to m"}
+
+data: {"chunk": "uito"}
+
+data: {"chunk": " pel"}
+
+data: {"chunk": "o tr"}
+
+data: {"chunk": "anst"}
+
+data: {"chunk": "orno"}
+
+data: {"chunk": " com"}
+
+data: {"chunk": " a e"}
+
+data: {"chunk": "ntre"}
+
+data: {"chunk": "ga d"}
+
+data: {"chunk": "o se"}
+
+data: {"chunk": "u pe"}
+
+data: {"chunk": "dido"}
+
+data: {"chunk": ".\n\nC"}
+
+data: {"chunk": "aso "}
+
+data: {"chunk": "o pe"}
+
+data: {"chunk": "dido"}
+
+data: {"chunk": " sej"}
+
+data: {"chunk": "a co"}
+
+data: {"chunk": "nsid"}
+
+data: {"chunk": "erad"}
+
+data: {"chunk": "o ex"}
+
+data: {"chunk": "trav"}
+
+data: {"chunk": "iado"}
+
+data: {"chunk": ", fa"}
+
+data: {"chunk": "zemo"}
+
+data: {"chunk": "s o "}
+
+data: {"chunk": "reen"}
+
+data: {"chunk": "vio "}
+
+data: {"chunk": "sem "}
+
+data: {"chunk": "nenh"}
+
+data: {"chunk": "um c"}
+
+data: {"chunk": "usto"}
+
+data: {"chunk": " adi"}
+
+data: {"chunk": "cion"}
+
+data: {"chunk": "al.\n"}
+
+data: {"chunk": "\nSe "}
+
+data: {"chunk": "pref"}
+
+data: {"chunk": "erir"}
+
+data: {"chunk": ", ta"}
+
+data: {"chunk": "mbém"}
+
+data: {"chunk": " é p"}
+
+data: {"chunk": "ossí"}
+
+data: {"chunk": "vel "}
+
+data: {"chunk": "soli"}
+
+data: {"chunk": "cita"}
+
+data: {"chunk": "r o "}
+
+data: {"chunk": "canc"}
+
+data: {"chunk": "elam"}
+
+data: {"chunk": "ento"}
+
+data: {"chunk": " com"}
+
+data: {"chunk": " ree"}
+
+data: {"chunk": "mbol"}
+
+data: {"chunk": "so i"}
+
+data: {"chunk": "nteg"}
+
+data: {"chunk": "ral."}
+
+data: {"chunk": "\n\nJá"}
+
+data: {"chunk": " abr"}
+
+data: {"chunk": "i um"}
+
+data: {"chunk": "a so"}
+
+data: {"chunk": "lici"}
+
+data: {"chunk": "taçã"}
+
+data: {"chunk": "o de"}
+
+data: {"chunk": " ver"}
+
+data: {"chunk": "ific"}
+
+data: {"chunk": "ação"}
+
+data: {"chunk": " jun"}
+
+data: {"chunk": "to à"}
+
+data: {"chunk": " tra"}
+
+data: {"chunk": "nspo"}
+
+data: {"chunk": "rtad"}
+
+data: {"chunk": "ora "}
+
+data: {"chunk": "resp"}
+
+data: {"chunk": "onsá"}
+
+data: {"chunk": "vel "}
+
+data: {"chunk": "pelo"}
+
+data: {"chunk": " env"}
+
+data: {"chunk": "io.\n"}
+
+data: {"chunk": "\nO p"}
+
+data: {"chunk": "razo"}
+
+data: {"chunk": " de "}
+
+data: {"chunk": "reto"}
+
+data: {"chunk": "rno "}
+
+data: {"chunk": "da t"}
+
+data: {"chunk": "rans"}
+
+data: {"chunk": "port"}
+
+data: {"chunk": "ador"}
+
+data: {"chunk": "a co"}
+
+data: {"chunk": "stum"}
+
+data: {"chunk": "a se"}
+
+data: {"chunk": "r de"}
+
+data: {"chunk": " até"}
+
+data: {"chunk": " doi"}
+
+data: {"chunk": "s di"}
+
+data: {"chunk": "as ú"}
+
+data: {"chunk": "teis"}
+
+data: {"chunk": ".\n\nA"}
+
+data: {"chunk": "ssim"}
+
+data: {"chunk": " que"}
+
+data: {"chunk": " tiv"}
+
+data: {"chunk": "ermo"}
+
+data: {"chunk": "s a "}
+
+data: {"chunk": "posi"}
+
+data: {"chunk": "ção "}
+
+data: {"chunk": "atua"}
+
+data: {"chunk": "liza"}
+
+data: {"chunk": "da, "}
+
+data: {"chunk": "você"}
+
+data: {"chunk": " rec"}
+
+data: {"chunk": "ebe "}
+
+data: {"chunk": "um a"}
+
+data: {"chunk": "viso"}
+
+data: {"chunk": " por"}
+
+data: {"chunk": " e-m"}
+
+data: {"chunk": "ail."}
+
+data: {"chunk": "\n\nRe"}
+
+data: {"chunk": "forç"}
+
+data: {"chunk": "ando"}
+
+data: {"chunk": " o p"}
+
+data: {"chunk": "onto"}
+
+data: {"chunk": " 1: "}
+
+data: {"chunk": "caso"}
+
+data: {"chunk": " o p"}
+
+data: {"chunk": "edid"}
+
+data: {"chunk": "o se"}
+
+data: {"chunk": "ja c"}
+
+data: {"chunk": "onsi"}
+
+data: {"chunk": "dera"}
+
+data: {"chunk": "do e"}
+
+data: {"chunk": "xtra"}
+
+data: {"chunk": "viad"}
+
+data: {"chunk": "o, f"}
+
+data: {"chunk": "azem"}
+
+data: {"chunk": "os o"}
+
+data: {"chunk": " ree"}
+
+data: {"chunk": "nvio"}
+
+data: {"chunk": " sem"}
+
+data: {"chunk": " nen"}
+
+data: {"chunk": "hum "}
+
+data: {"chunk": "cust"}
+
+data: {"chunk": "o ad"}
+
+data: {"chunk": "icio"}
+
+data: {"chunk": "nal."}
+
+data: {"chunk": "\n\nRe"}
+
+data: {"chunk": "forç"}
+
+data: {"chunk": "ando"}
+
+data: {"chunk": " o p"}
+
+data: {"chunk": "onto"}
+
+data: {"chunk": " 2: "}
+
+data: {"chunk": "se p"}
+
+data: {"chunk": "refe"}
+
+data: {"chunk": "rir,"}
+
+data: {"chunk": " tam"}
+
+data: {"chunk": "bém "}
+
+data: {"chunk": "é po"}
+
+data: {"chunk": "ssív"}
+
+data: {"chunk": "el s"}
+
+data: {"chunk": "olic"}
+
+data: {"chunk": "itar"}
+
+data: {"chunk": " o c"}
+
+data: {"chunk": "ance"}
+
+data: {"chunk": "lame"}
+
+data: {"chunk": "nto "}
+
+data: {"chunk": "com "}
+
+data: {"chunk": "reem"}
+
+data: {"chunk": "bols"}
+
+data: {"chunk": "o in"}
+
+data: {"chunk": "tegr"}
+
+data: {"chunk": "al.\n"}
+
+data: {"chunk": "\nRef"}
+
+data: {"chunk": "orça"}
+
+data: {"chunk": "ndo "}
+
+data: {"chunk": "o po"}
+
+data: {"chunk": "nto "}
+
+data: {"chunk": "3: j"}
+
+data: {"chunk": "á ab"}
+
+data: {"chunk": "ri u"}
+
+data: {"chunk": "ma s"}
+
+data: {"chunk": "olic"}
+
+data: {"chunk": "itaç"}
+
+data: {"chunk": "ão d"}
+
+data: {"chunk": "e ve"}
+
+data: {"chunk": "rifi"}
+
+data: {"chunk": "caçã"}
+
+data: {"chunk": "o ju"}
+
+data: {"chunk": "nto "}
+
+data: {"chunk": "à tr"}
+
+data: {"chunk": "ansp"}
+
+data: {"chunk": "orta"}
+
+data: {"chunk": "dora"}
+
+data: {"chunk": " res"}
+
+data: {"chunk": "pons"}
+
+data: {"chunk": "ável"}
+
+data: {"chunk": " pel"}
+
+data: {"chunk": "o en"}
+
+data: {"chunk": "vio."}
+
+data: {"chunk": "\n\nRe"}
+
+data: {"chunk": "forç"}
+
+data: {"chunk": "ando"}
+
+data: {"chunk": " o p"}
+
+data: {"chunk": "onto"}
+
+data: {"chunk": " 4: "}
+
+data: {"chunk": "o pr"}
+
+data: {"chunk": "azo "}
+
+data: {"chunk": "de r"}
+
+data: {"chunk": "etor"}
+
+data: {"chunk": "no d"}
+
+data: {"chunk": "a tr"}
+
+data: {"chunk": "ansp"}
+
+data: {"chunk": "orta"}
+
+data: {"chunk": "dora"}
+
+data: {"chunk": " cos"}
+
+data: {"chunk": "tuma"}
+
+data: {"chunk": " ser"}
+
+data: {"chunk": " de "}
+
+data: {"chunk": "até "}
+
+data: {"chunk": "dois"}
+
+data: {"chunk": " dia"}
+
+data: {"chunk": "s út"}
+
+data: {"chunk": "eis."}
+
+data: {"chunk": "\n\nRe"}
+
+data: {"chunk": "forç"}
+
+data: {"chunk": "ando"}
+
+data: {"chunk": " o p"}
+
+data: {"chunk": "onto"}
+
+data: {"chunk": " 5: "}
+
+data: {"chunk": "assi"}
+
+data: {"chunk": "m qu"}
+
+data: {"chunk": "e ti"}
+
+data: {"chunk": "verm"}
+
+data: {"chunk": "os a"}
+
+data: {"chunk": " pos"}
+
+data: {"chunk": "ição"}
+
+data: {"chunk": " atu"}
+
+data: {"chunk": "aliz"}
+
+data: {"chunk": "ada,"}
+
+data: {"chunk": " voc"}
+
+data: {"chunk": "ê re"}
+
+data: {"chunk": "cebe"}
+
+data: {"chunk": " um "}
+
+data: {"chunk": "avis"}
+
+data: {"chunk": "o po"}
+
+data: {"chunk": "r e-"}
+
+data: {"chunk": "mail"}
+
+data: {"chunk": ".\n\nR"}
+
+data: {"chunk": "efor"}
+
+data: {"chunk": "çand"}
+
+data: {"chunk": "o o "}
+
+data: {"chunk": "pont"}
+
+data: {"chunk": "o 1:"}
+
+data: {"chunk": " cas"}
+
+data: {"chunk": "o o "}
+
+data: {"chunk": "pedi"}
+
+data: {"chunk": "do s"}
+
+data: {"chunk": "eja "}
+
+data: {"chunk": "cons"}
+
+data: {"chunk": "ider"}
+
+data: {"chunk": "ado "}
+
+data: {"chunk": "extr"}
+
+data: {"chunk": "avia"}
+
+data: {"chunk": "do, "}
+
+data: {"chunk": "faze"}
+
+data: {"chunk": "mos "}
+
+data: {"chunk": "o re"}
+
+data: {"chunk": "envi"}
+
+data: {"chunk": "o se"}
+
+data: {"chunk": "m ne"}
+
+data: {"chunk": "nhum"}
+
+data: {"chunk": " cus"}
+
+data: {"chunk": "to a"}
+
+data: {"chunk": "dici"}
+
+data: {"chunk": "onal"}
+
+data: {"chunk": ".\n\nR"}
+
+data: {"chunk": "efor"}
+
+data: {"chunk": "çand"}
+
+data: {"chunk": "o o "}
+
+data: {"chunk": "pont"}
+
+data: {"chunk": "o 2:"}
+
+data: {"chunk": " se "}
+
+data: {"chunk": "pref"}
+
+data: {"chunk": "erir"}
+
+data: {"chunk": ", ta"}
+
+data: {"chunk": "mbém"}
+
+data: {"chunk": " é p"}
+
+data: {"chunk": "ossí"}
+
+data: {"chunk": "vel "}
+
+data: {"chunk": "soli"}
+
+data: {"chunk": "cita"}
+
+data: {"chunk": "r o "}
+
+data: {"chunk": "canc"}
+
+data: {"chunk": "elam"}
+
+data: {"chunk": "ento"}
+
+data: {"chunk": " com"}
+
+data: {"chunk": " ree"}
+
+data: {"chunk": "mbol"}
+
+data: {"chunk": "so i"}
+
+data: {"chunk": "nteg"}
+
+data: {"chunk": "ral."}
+
+data: {"chunk": "\n\nRe"}
+
+data: {"chunk": "forç"}
+
+data: {"chunk": "ando"}
+
+data: {"chunk": " o p"}
+
+data: {"chunk": "onto"}
+
+data: {"chunk": " 3: "}
+
+data: {"chunk": "já a"}
+
+data: {"chunk": "bri "}
+
+data: {"chunk": "uma "}
+
+data: {"chunk": "soli"}
+
+data: {"chunk": "cita"}
+
+data: {"chunk": "ção "}
+
+data: {"chunk": "de v"}
+
+data: {"chunk": "erif"}
+
+data: {"chunk": "icaç"}
+
+data: {"chunk": "ão j"}
+
+data: {"chunk": "unto"}
+
+data: {"chunk": " à t"}
+
+data: {"chunk": "rans"}
+
+data: {"chunk": "port"}
+
+data: {"chunk": "ador"}
+
+data: {"chunk": "a re"}
+
+data: {"chunk": "spon"}
+
+data: {"chunk": "sáve"}
+
+data: {"chunk": "l pe"}
+
+data: {"chunk": "lo e"}
+
+data: {"chunk": "nvio"}
+
+data: {"chunk": ".\n\nR"}
+
+data: {"chunk": "efor"}
+
+data: {"chunk": "çand"}
+
+data: {"chunk": "o o "}
+
+data: {"chunk": "pont"}
+
+data: {"chunk": "o 4:"}
+
+data: {"chunk": " o p"}
+
+data: {"chunk": "razo"}
+
+data: {"chunk": " de "}
+
+data: {"chunk": "reto"}
+
+data: {"chunk": "rno "}
+
+data: {"chunk": "da t"}
+
+data: {"chunk": "rans"}
+
+data: {"chunk": "port"}
+
+data: {"chunk": "ador"}
+
+data: {"chunk": "a co"}
+
+data: {"chunk": "stum"}
+
+data: {"chunk": "a se"}
+
+data: {"chunk": "r de"}
+
+data: {"chunk": " até"}
+
+data: {"chunk": " doi"}
+
+data: {"chunk": "s di"}
+
+data: {"chunk": "as ú"}
+
+data: {"chunk": "teis"}
+
+data: {"chunk": ".\n\nR"}
+
+data: {"chunk": "efor"}
+
+data: {"chunk": "çand"}
+
+data: {"chunk": "o o "}
+
+data: {"chunk": "pont"}
+
+data: {"chunk": "o 5:"}
+
+data: {"chunk": " ass"}
+
+data: {"chunk": "im q"}
+
+data: {"chunk": "ue t"}
+
+data: {"chunk": "iver"}
+
+data: {"chunk": "mos "}
+
+data: {"chunk": "a po"}
+
+data: {"chunk": "siçã"}
+
+data: {"chunk": "o at"}
+
+data: {"chunk": "uali"}
+
+data: {"chunk": "zada"}
+
+data: {"chunk": ", vo"}
+
+data: {"chunk": "cê r"}
+
+data: {"chunk": "eceb"}
+
+data: {"chunk": "e um"}
+
+data: {"chunk": " avi"}
+
+data: {"chunk": "so p"}
+
+data: {"chunk": "or e"}
+
+data: {"chunk": "-mai"}
+
+data: {"chunk": "l.\n\n"}
+
+data: {"chunk": "Refo"}
+
+data: {"chunk": "rçan"}
+
+data: {"chunk": "do o"}
+
+data: {"chunk": " pon"}
+
+data: {"chunk": "to 1"}
+
+data: {"chunk": ": ca"}
+
+data: {"chunk": "so o"}
+
+data: {"chunk": " ped"}
+
+data: {"chunk": "ido "}
+
+data: {"chunk": "seja"}
+
+data: {"chunk": " con"}
+
+data: {"chunk": "side"}
+
+data: {"chunk": "rado"}
+
+data: {"chunk": " ext"}
+
+data: {"chunk": "ravi"}
+
+data: {"chunk": "ado,"}
+
+data: {"chunk": " faz"}
+
+data: {"chunk": "emos"}
+
+data: {"chunk": " o r"}
+
+data: {"chunk": "eenv"}
+
+data: {"chunk": "io s"}
+
+data: {"chunk": "em n"}
+
+data: {"chunk": "enhu"}
+
+data: {"chunk": "m cu"}
+
+data: {"chunk": "sto "}
+
+data: {"chunk": "adic"}
+
+data: {"chunk": "iona"}
+
+data: {"chunk": "l.\n\n"}
+
+data: {"chunk": "Refo"}
+
+data: {"chunk": "rçan"}
+
+data: {"chunk": "do o"}
+
+data: {"chunk": " pon"}
+
+data: {"chunk": "to 2"}
+
+data: {"chunk": ": se"}
+
+data: {"chunk": " pre"}
+
+data: {"chunk": "feri"}
+
+data: {"chunk": "r, t"}
+
+data: {"chunk": "ambé"}
+
+data: {"chunk": "m é "}
+
+data: {"chunk": "poss"}
+
+data: {"chunk": "ível"}
+
+data: {"chunk": " sol"}
+
+data: {"chunk": "icit"}
+
+data: {"chunk": "ar o"}
+
+data: {"chunk": " can"}
+
+data: {"chunk": "cela"}
+
+data: {"chunk": "ment"}
+
+data: {"chunk": "o co"}
+
+data: {"chunk": "m re"}
+
+data: {"chunk": "embo"}
+
+data: {"chunk": "lso "}
+
+data: {"chunk": "inte"}
+
+data: {"chunk": "gral"}
+
+data: {"chunk": ".\n\nR"}
+
+data: {"chunk": "efor"}
+
+data: {"chunk": "çand"}
+
+data: {"chunk": "o o "}
+
+data: {"chunk": "pont"}
+
+data: {"chunk": "o 3:"}
+
+data: {"chunk": " já "}
+
+data: {"chunk": "abri"}
+
+data: {"chunk": " uma"}
+
+data: {"chunk": " sol"}
+
+data: {"chunk": "icit"}
+
+data: {"chunk": "ação"}
+
+data: {"chunk": " de "}
+
+data: {"chunk": "veri"}
+
+data: {"chunk": "fica"}
+
+data: {"chunk": "ção "}
+
+data: {"chunk": "junt"}
+
+data: {"chunk": "o à "}
+
+data: {"chunk": "tran"}
+
+data: {"chunk": "spor"}
+
+data: {"chunk": "tado"}
+
+data: {"chunk": "ra r"}
+
+data: {"chunk": "espo"}
+
+data: {"chunk": "nsáv"}
+
+data: {"chunk": "el p"}
+
+data: {"chunk": "elo "}
+
+data: {"chunk": "envi"}
+
+data: {"chunk": "o.\n\n"}
+
+data: {"chunk": "Refo"}
+
+data: {"chunk": "rçan"}
+
+data: {"chunk": "do o"}
+
+data: {"chunk": " pon"}
+
+data: {"chunk": "to 4"}
+
+data: {"chunk": ": o "}
+
+data: {"chunk": "praz"}
+
+data: {"chunk": "o de"}
+
+data: {"chunk": " ret"}
+
+data: {"chunk": "orno"}
+
+data: {"chunk": " da "}
+
+data: {"chunk": "tran"}
+
+data: {"chunk": "spor"}
+
+data: {"chunk": "tado"}
+
+data: {"chunk": "ra c"}
+
+data: {"chunk": "ostu"}
+
+data: {"chunk": "ma s"}
+
+data: {"chunk": "er d"}
+
+data: {"chunk": "e at"}
+
+data: {"chunk": "é do"}
+
+data: {"chunk": "is d"}
+
+data: {"chunk": "ias "}
+
+data: {"chunk": "útei"}
+
+data: {"chunk": "s.\n\n"}
+
+data: {"chunk": "Refo"}
+
+data: {"chunk": "rçan"}
+
+data: {"chunk": "do o"}
+
+data: {"chunk": " pon"}
+
+data: {"chunk": "to 5"}
+
+data: {"chunk": ": as"}
+
+data: {"chunk": "sim "}
+
+data: {"chunk": "que "}
+
+data: {"chunk": "tive"}
+
+data: {"chunk": "rmos"}
+
+data: {"chunk": " a p"}
+
+data: {"chunk": "osiç"}
+
+data: {"chunk": "ão a"}
+
+data: {"chunk": "tual"}
+
+data: {"chunk": "izad"}
+
+data: {"chunk": "a, v"}
+
+data: {"chunk": "ocê "}
+
+data: {"chunk": "rece"}
+
+data: {"chunk": "be u"}
+
+data: {"chunk": "m av"}
+
+data: {"chunk": "iso "}
+
+data: {"chunk": "por "}
+
+data: {"chunk": "e-ma"}
+
+data: {"chunk": "il.\n"}
+
+data: {"chunk": "\nRef"}
+
+data: {"chunk": "orça"}
+
+data: {"chunk": "ndo "}
+
+data: {"chunk": "o po"}
+
+data: {"chunk": "nto "}
+
+data: {"chunk": "1: c"}
+
+data: {"chunk": "aso "}
+
+data: {"chunk": "o pe"}
+
+data: {"chunk": "dido"}
+
+data: {"chunk": " sej"}
+
+data: {"chunk": "a co"}
+
+data: {"chunk": "nsid"}
+
+data: {"chunk": "erad"}
+
+data: {"chunk": "o ex"}
+
+data: {"chunk": "trav"}
+
+data: {"chunk": "iado"}
+
+data: {"chunk": ", fa"}
+
+data: {"chunk": "zemo"}
+
+data: {"chunk": "s o "}
+
+data: {"chunk": "reen"}
+
+data: {"chunk": "vio "}
+
+data: {"chunk": "sem "}
+
+data: {"chunk": "nenh"}
+
+data: {"chunk": "um c"}
+
+data: {"chunk": "usto"}
+
+data: {"chunk": " adi"}
+
+data: {"chunk": "cion"}
+
+data: {"chunk": "al.\n"}
+
+data: {"chunk": "\nRef"}
+
+data: {"chunk": "orça"}
+
+data: {"chunk": "ndo "}
+
+data: {"chunk": "o po"}
+
+data: {"chunk": "nto "}
+
+data: {"chunk": "2: s"}
+
+data: {"chunk": "e pr"}
+
+data: {"chunk": "efer"}
+
+data: {"chunk": "ir, "}
+
+data: {"chunk": "tamb"}
+
+data: {"chunk": "ém é"}
+
+data: {"chunk": " pos"}
+
+data: {"chunk": "síve"}
+
+data: {"chunk": "l so"}
+
+data: {"chunk": "lici"}
+
+data: {"chunk": "tar "}
+
+data: {"chunk": "o ca"}
+
+data: {"chunk": "ncel"}
+
+data: {"chunk": "amen"}
+
+data: {"chunk": "to c"}
+
+data: {"chunk": "om r"}
+
+data: {"chunk": "eemb"}
+
+data: {"chunk": "olso"}
+
+data: {"chunk": " int"}
+
+data: {"chunk": "egra"}
+
+data: {"chunk": "l.\n\n"}
+
+data: {"chunk": "Refo"}
+
+data: {"chunk": "rçan"}
+
+data: {"chunk": "do o"}
+
+data: {"chunk": " pon"}
+
+data: {"chunk": "to 3"}
+
+data: {"chunk": ": já"}
+
+data: {"chunk": " abr"}
+
+data: {"chunk": "i um"}
+
+data: {"chunk": "a so"}
+
+data: {"chunk": "lici"}
+
+data: {"chunk": "taçã"}
+
+data: {"chunk": "o de"}
+
+data: {"chunk": " ver"}
+
+data: {"chunk": "ific"}
+
+data: {"chunk": "ação"}
+
+data: {"chunk": " jun"}
+
+data: {"chunk": "to à"}
+
+data: {"chunk": " tra"}
+
+data: {"chunk": "nspo"}
+
+data: {"chunk": "rtad"}
+
+data: {"chunk": "ora "}
+
+data: {"chunk": "resp"}
+
+data: {"chunk": "onsá"}
+
+data: {"chunk": "vel "}
+
+data: {"chunk": "pelo"}
+
+data: {"chunk": " env"}
+
+data: {"chunk": "io.\n"}
+
+data: {"chunk": "\nFic"}
+
+data: {"chunk": "o à "}
+
+data: {"chunk": "disp"}
+
+data: {"chunk": "osiç"}
+
+data: {"chunk": "ão p"}
+
+data: {"chunk": "ara "}
+
+data: {"chunk": "qual"}
+
+data: {"chunk": "quer"}
+
+data: {"chunk": " out"}
+
+data: {"chunk": "ra d"}
+
+data: {"chunk": "úvid"}
+
+data: {"chunk": "a. U"}
+
+data: {"chunk": "m ab"}
+
+data: {"chunk": "raço"}
+
+data: {"chunk": ", eq"}
+
+data: {"chunk": "uipe"}
+
+data: {"chunk": " de "}
+
+data: {"chunk": "aten"}
+
+data: {"chunk": "dime"}
+
+data: {"chunk": "nto."}
+
+event: end
+data: {"ticket_id": "TK-00042"}
+
+
+$ curl -s "http://localhost:8090/admin/calls?last=5"
+[{"id":"f69b7f90be6f","ts":"2026-11-28T10:41:45.010+00:00","provider":"anthropic","model":"claude-fake-large","task":"suggest","stream":true,"status":200,"input_tokens":19,"output_tokens":606,"duration_ms":16138}]

@@ -1,0 +1,14 @@
+{
+  "gerado_em": "2026-11-28T11:10:59.911+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "rotulo": "budget",
+  "status": 503,
+  "content_type": "application/json",
+  "corpo": "{\"detail\":\"O orçamento de uso de IA deste serviço está esgotado.\",\"code\":\"model_budget_exceeded\"}",
+  "headers_s": 0.01,
+  "total_s": 0.01,
+  "eventos": [],
+  "chamadas_antes": 7,
+  "chamadas_depois": 7,
+  "chamadas_novas": []
+}

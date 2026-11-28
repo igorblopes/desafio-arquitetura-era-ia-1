@@ -1,0 +1,189 @@
+{
+  "gerado_em": "2026-11-28T10:33:49.898+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "F2 síncrona (commit a7650bc), resposta JSON inteira; 2 entradas da caracterização x 3",
+  "resumo": {
+    "ttfb": {
+      "n": 6,
+      "min": 15.9653,
+      "max": 16.0439,
+      "media": 16.0085,
+      "mediana": 16.0176
+    },
+    "total": {
+      "n": 6,
+      "min": 15.9654,
+      "max": 16.044,
+      "media": 16.0086,
+      "mediana": 16.0177
+    }
+  },
+  "corpo_exemplo": {
+    "ticket_id": "TK-00042",
+    "suggestion": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido.\n\nCaso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nSe preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nJá abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nO prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nAssim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento."
+  },
+  "execucoes": [
+    {
+      "entrada": "reply_suggestion_TK-00042",
+      "execucao": 1,
+      "status": 200,
+      "content_type": "application/json",
+      "ttfb_s": 15.9944,
+      "total_s": 15.9945,
+      "primeiro_conteudo_s": 15.9945,
+      "caracteres": 2424,
+      "igual_ao_golden": true,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:32:07.850+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": false,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 15951
+        }
+      ],
+      "custo_esperado": [
+        0.009147
+      ]
+    },
+    {
+      "entrada": "reply_suggestion_TK-00042",
+      "execucao": 2,
+      "status": 200,
+      "content_type": "application/json",
+      "ttfb_s": 15.9657,
+      "total_s": 15.9658,
+      "primeiro_conteudo_s": 15.9658,
+      "caracteres": 2424,
+      "igual_ao_golden": true,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:32:24.824+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": false,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 15951
+        }
+      ],
+      "custo_esperado": [
+        0.009147
+      ]
+    },
+    {
+      "entrada": "reply_suggestion_TK-00042",
+      "execucao": 3,
+      "status": 200,
+      "content_type": "application/json",
+      "ttfb_s": 15.9653,
+      "total_s": 15.9654,
+      "primeiro_conteudo_s": 15.9654,
+      "caracteres": 2424,
+      "igual_ao_golden": true,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:32:41.793+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": false,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 15950
+        }
+      ],
+      "custo_esperado": [
+        0.009147
+      ]
+    },
+    {
+      "entrada": "reply_suggestion_TK-00100",
+      "execucao": 1,
+      "status": 200,
+      "content_type": "application/json",
+      "ttfb_s": 16.041,
+      "total_s": 16.0411,
+      "primeiro_conteudo_s": 16.0411,
+      "caracteres": 2435,
+      "igual_ao_golden": true,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:32:58.766+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": false,
+          "status": 200,
+          "input_tokens": 16,
+          "output_tokens": 609,
+          "duration_ms": 16026
+        }
+      ],
+      "custo_esperado": [
+        0.009183
+      ]
+    },
+    {
+      "entrada": "reply_suggestion_TK-00100",
+      "execucao": 2,
+      "status": 200,
+      "content_type": "application/json",
+      "ttfb_s": 16.0439,
+      "total_s": 16.044,
+      "primeiro_conteudo_s": 16.044,
+      "caracteres": 2435,
+      "igual_ao_golden": true,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:33:15.814+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": false,
+          "status": 200,
+          "input_tokens": 16,
+          "output_tokens": 609,
+          "duration_ms": 16026
+        }
+      ],
+      "custo_esperado": [
+        0.009183
+      ]
+    },
+    {
+      "entrada": "reply_suggestion_TK-00100",
+      "execucao": 3,
+      "status": 200,
+      "content_type": "application/json",
+      "ttfb_s": 16.0408,
+      "total_s": 16.0409,
+      "primeiro_conteudo_s": 16.0409,
+      "caracteres": 2435,
+      "igual_ao_golden": true,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:33:32.859+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": false,
+          "status": 200,
+          "input_tokens": 16,
+          "output_tokens": 609,
+          "duration_ms": 16026
+        }
+      ],
+      "custo_esperado": [
+        0.009183
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "gerado_em": "2026-11-28T10:52:53.750+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "primário claude-fake-large em midstream_error",
+  "falhas": [
+    [
+      "claude-fake-large",
+      "midstream_error"
+    ]
+  ],
+  "execucoes": [
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8177,
+      "primeiro_trecho_s": 0.8178,
+      "terminal": "error",
+      "terminal_s": 4.6453,
+      "terminal_data": {
+        "ticket_id": "TK-00042",
+        "message": "A geração foi interrompida"
+      },
+      "fechamento_s": 4.6456,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 151,
+      "total_s": 4.6456,
+      "proporcao": 0.176,
+      "intervalo_entre_chunks_s": {
+        "min": 0.023,
+        "max": 0.0264,
+        "media": 0.0252
+      },
+      "espalhamento_s": 3.7867,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:52:36.811+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 4616
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8178,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8408,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8661,
+          "texto": "to m"
+        },
+        {
+          "t": 0.8911,
+          "texto": "uito"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 4.5287,
+          "texto": "ando"
+        },
+        {
+          "t": 4.5538,
+          "texto": " o p"
+        },
+        {
+          "t": 4.579,
+          "texto": "onto"
+        },
+        {
+          "t": 4.6045,
+          "texto": " 2: "
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 151,
+        "error": 1
+      },
+      "caracteres": 604,
+      "chunks_total": 151,
+      "texto_final": "ebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: "
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8163,
+      "primeiro_trecho_s": 0.8164,
+      "terminal": "error",
+      "terminal_s": 4.641,
+      "terminal_data": {
+        "ticket_id": "TK-00042",
+        "message": "A geração foi interrompida"
+      },
+      "fechamento_s": 4.6414,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 151,
+      "total_s": 4.6414,
+      "proporcao": 0.1759,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0231,
+        "max": 0.0258,
+        "media": 0.0252
+      },
+      "espalhamento_s": 3.7835,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:52:42.463+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 4613
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8164,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8395,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8646,
+          "texto": "to m"
+        },
+        {
+          "t": 0.8899,
+          "texto": "uito"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 4.5244,
+          "texto": "ando"
+        },
+        {
+          "t": 4.5495,
+          "texto": " o p"
+        },
+        {
+          "t": 4.5747,
+          "texto": "onto"
+        },
+        {
+          "t": 4.5999,
+          "texto": " 2: "
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 151,
+        "error": 1
+      },
+      "caracteres": 604,
+      "chunks_total": 151,
+      "texto_final": "ebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: "
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8161,
+      "primeiro_trecho_s": 0.8162,
+      "terminal": "error",
+      "terminal_s": 4.6418,
+      "terminal_data": {
+        "ticket_id": "TK-00042",
+        "message": "A geração foi interrompida"
+      },
+      "fechamento_s": 4.6422,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 151,
+      "total_s": 4.6422,
+      "proporcao": 0.1758,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0231,
+        "max": 0.0258,
+        "media": 0.0252
+      },
+      "espalhamento_s": 3.7848,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:52:48.113+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 500,
+          "input_tokens": 19,
+          "output_tokens": null,
+          "duration_ms": 4614
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8162,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8393,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8647,
+          "texto": "to m"
+        },
+        {
+          "t": 0.8896,
+          "texto": "uito"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 4.5249,
+          "texto": "ando"
+        },
+        {
+          "t": 4.5504,
+          "texto": " o p"
+        },
+        {
+          "t": 4.5757,
+          "texto": "onto"
+        },
+        {
+          "t": 4.601,
+          "texto": " 2: "
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 151,
+        "error": 1
+      },
+      "caracteres": 604,
+      "chunks_total": 151,
+      "texto_final": "ebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: "
+    }
+  ]
+}

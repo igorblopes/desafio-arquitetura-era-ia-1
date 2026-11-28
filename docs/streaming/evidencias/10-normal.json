@@ -1,0 +1,5860 @@
+{
+  "gerado_em": "2026-11-28T10:47:18.164+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "descricao": "F2 em modo normal pela borda; 10 x TK-00042 + 3 x TK-00100",
+  "resumo": {
+    "headers": {
+      "n": 13,
+      "min": 0.8151,
+      "max": 0.8439,
+      "media": 0.8208,
+      "mediana": 0.8176
+    },
+    "primeiro_trecho": {
+      "n": 13,
+      "min": 0.8152,
+      "max": 0.844,
+      "media": 0.8209,
+      "mediana": 0.8177
+    },
+    "total": {
+      "n": 13,
+      "min": 16.1134,
+      "max": 16.2078,
+      "media": 16.1445,
+      "mediana": 16.1297
+    },
+    "proporcao": {
+      "n": 13,
+      "min": 0.0504,
+      "max": 0.0523,
+      "media": 0.0508,
+      "mediana": 0.0507
+    },
+    "aprovado_1_5s": true,
+    "aprovado_metade": true,
+    "terminais": [
+      "end"
+    ]
+  },
+  "execucao_detalhada": {
+    "status": 200,
+    "content_type": "text/event-stream; charset=utf-8",
+    "headers_s": 0.8439,
+    "primeiro_trecho_s": 0.844,
+    "terminal": "end",
+    "terminal_s": 16.148,
+    "terminal_data": {
+      "ticket_id": "TK-00042"
+    },
+    "fechamento_s": 16.1482,
+    "eventos": [
+      {
+        "t": 0.844,
+        "evento": "message"
+      },
+      {
+        "t": 0.8654,
+        "evento": "message"
+      },
+      {
+        "t": 0.8907,
+        "evento": "message"
+      },
+      {
+        "t": 0.916,
+        "evento": "message"
+      },
+      {
+        "t": 0.9413,
+        "evento": "message"
+      },
+      {
+        "t": 0.9665,
+        "evento": "message"
+      },
+      {
+        "t": 0.9919,
+        "evento": "message"
+      },
+      {
+        "t": 1.017,
+        "evento": "message"
+      },
+      {
+        "t": 1.0421,
+        "evento": "message"
+      },
+      {
+        "t": 1.0671,
+        "evento": "message"
+      },
+      {
+        "t": 1.0925,
+        "evento": "message"
+      },
+      {
+        "t": 1.1179,
+        "evento": "message"
+      },
+      {
+        "t": 1.1431,
+        "evento": "message"
+      },
+      {
+        "t": 1.1684,
+        "evento": "message"
+      },
+      {
+        "t": 1.1936,
+        "evento": "message"
+      },
+      {
+        "t": 1.2187,
+        "evento": "message"
+      },
+      {
+        "t": 1.244,
+        "evento": "message"
+      },
+      {
+        "t": 1.2692,
+        "evento": "message"
+      },
+      {
+        "t": 1.2947,
+        "evento": "message"
+      },
+      {
+        "t": 1.3199,
+        "evento": "message"
+      },
+      {
+        "t": 1.3448,
+        "evento": "message"
+      },
+      {
+        "t": 1.3703,
+        "evento": "message"
+      },
+      {
+        "t": 1.3954,
+        "evento": "message"
+      },
+      {
+        "t": 1.4209,
+        "evento": "message"
+      },
+      {
+        "t": 1.4459,
+        "evento": "message"
+      },
+      {
+        "t": 1.471,
+        "evento": "message"
+      },
+      {
+        "t": 1.4964,
+        "evento": "message"
+      },
+      {
+        "t": 1.5216,
+        "evento": "message"
+      },
+      {
+        "t": 1.5467,
+        "evento": "message"
+      },
+      {
+        "t": 1.5722,
+        "evento": "message"
+      },
+      {
+        "t": 1.5974,
+        "evento": "message"
+      },
+      {
+        "t": 1.6227,
+        "evento": "message"
+      },
+      {
+        "t": 1.6477,
+        "evento": "message"
+      },
+      {
+        "t": 1.6728,
+        "evento": "message"
+      },
+      {
+        "t": 1.6981,
+        "evento": "message"
+      },
+      {
+        "t": 1.7237,
+        "evento": "message"
+      },
+      {
+        "t": 1.7489,
+        "evento": "message"
+      },
+      {
+        "t": 1.7739,
+        "evento": "message"
+      },
+      {
+        "t": 1.7992,
+        "evento": "message"
+      },
+      {
+        "t": 1.8246,
+        "evento": "message"
+      },
+      {
+        "t": 1.8497,
+        "evento": "message"
+      },
+      {
+        "t": 1.8747,
+        "evento": "message"
+      },
+      {
+        "t": 1.9002,
+        "evento": "message"
+      },
+      {
+        "t": 1.9254,
+        "evento": "message"
+      },
+      {
+        "t": 1.9507,
+        "evento": "message"
+      },
+      {
+        "t": 1.9762,
+        "evento": "message"
+      },
+      {
+        "t": 2.0013,
+        "evento": "message"
+      },
+      {
+        "t": 2.0262,
+        "evento": "message"
+      },
+      {
+        "t": 2.0519,
+        "evento": "message"
+      },
+      {
+        "t": 2.077,
+        "evento": "message"
+      },
+      {
+        "t": 2.1021,
+        "evento": "message"
+      },
+      {
+        "t": 2.1275,
+        "evento": "message"
+      },
+      {
+        "t": 2.1527,
+        "evento": "message"
+      },
+      {
+        "t": 2.1779,
+        "evento": "message"
+      },
+      {
+        "t": 2.2031,
+        "evento": "message"
+      },
+      {
+        "t": 2.2286,
+        "evento": "message"
+      },
+      {
+        "t": 2.2537,
+        "evento": "message"
+      },
+      {
+        "t": 2.2788,
+        "evento": "message"
+      },
+      {
+        "t": 2.3042,
+        "evento": "message"
+      },
+      {
+        "t": 2.3297,
+        "evento": "message"
+      },
+      {
+        "t": 2.3546,
+        "evento": "message"
+      },
+      {
+        "t": 2.38,
+        "evento": "message"
+      },
+      {
+        "t": 2.4052,
+        "evento": "message"
+      },
+      {
+        "t": 2.4303,
+        "evento": "message"
+      },
+      {
+        "t": 2.4557,
+        "evento": "message"
+      },
+      {
+        "t": 2.481,
+        "evento": "message"
+      },
+      {
+        "t": 2.5062,
+        "evento": "message"
+      },
+      {
+        "t": 2.5314,
+        "evento": "message"
+      },
+      {
+        "t": 2.5565,
+        "evento": "message"
+      },
+      {
+        "t": 2.5817,
+        "evento": "message"
+      },
+      {
+        "t": 2.6071,
+        "evento": "message"
+      },
+      {
+        "t": 2.6325,
+        "evento": "message"
+      },
+      {
+        "t": 2.6576,
+        "evento": "message"
+      },
+      {
+        "t": 2.6826,
+        "evento": "message"
+      },
+      {
+        "t": 2.708,
+        "evento": "message"
+      },
+      {
+        "t": 2.7334,
+        "evento": "message"
+      },
+      {
+        "t": 2.7584,
+        "evento": "message"
+      },
+      {
+        "t": 2.7838,
+        "evento": "message"
+      },
+      {
+        "t": 2.8092,
+        "evento": "message"
+      },
+      {
+        "t": 2.8342,
+        "evento": "message"
+      },
+      {
+        "t": 2.8596,
+        "evento": "message"
+      },
+      {
+        "t": 2.8849,
+        "evento": "message"
+      },
+      {
+        "t": 2.9101,
+        "evento": "message"
+      },
+      {
+        "t": 2.9353,
+        "evento": "message"
+      },
+      {
+        "t": 2.9607,
+        "evento": "message"
+      },
+      {
+        "t": 2.9859,
+        "evento": "message"
+      },
+      {
+        "t": 3.0112,
+        "evento": "message"
+      },
+      {
+        "t": 3.0363,
+        "evento": "message"
+      },
+      {
+        "t": 3.0616,
+        "evento": "message"
+      },
+      {
+        "t": 3.0868,
+        "evento": "message"
+      },
+      {
+        "t": 3.1124,
+        "evento": "message"
+      },
+      {
+        "t": 3.1375,
+        "evento": "message"
+      },
+      {
+        "t": 3.1627,
+        "evento": "message"
+      },
+      {
+        "t": 3.1878,
+        "evento": "message"
+      },
+      {
+        "t": 3.2134,
+        "evento": "message"
+      },
+      {
+        "t": 3.2383,
+        "evento": "message"
+      },
+      {
+        "t": 3.2637,
+        "evento": "message"
+      },
+      {
+        "t": 3.2888,
+        "evento": "message"
+      },
+      {
+        "t": 3.3145,
+        "evento": "message"
+      },
+      {
+        "t": 3.3395,
+        "evento": "message"
+      },
+      {
+        "t": 3.3647,
+        "evento": "message"
+      },
+      {
+        "t": 3.39,
+        "evento": "message"
+      },
+      {
+        "t": 3.4151,
+        "evento": "message"
+      },
+      {
+        "t": 3.4404,
+        "evento": "message"
+      },
+      {
+        "t": 3.4657,
+        "evento": "message"
+      },
+      {
+        "t": 3.4909,
+        "evento": "message"
+      },
+      {
+        "t": 3.5164,
+        "evento": "message"
+      },
+      {
+        "t": 3.5413,
+        "evento": "message"
+      },
+      {
+        "t": 3.5666,
+        "evento": "message"
+      },
+      {
+        "t": 3.592,
+        "evento": "message"
+      },
+      {
+        "t": 3.6173,
+        "evento": "message"
+      },
+      {
+        "t": 3.6422,
+        "evento": "message"
+      },
+      {
+        "t": 3.6676,
+        "evento": "message"
+      },
+      {
+        "t": 3.6926,
+        "evento": "message"
+      },
+      {
+        "t": 3.718,
+        "evento": "message"
+      },
+      {
+        "t": 3.7434,
+        "evento": "message"
+      },
+      {
+        "t": 3.7683,
+        "evento": "message"
+      },
+      {
+        "t": 3.7938,
+        "evento": "message"
+      },
+      {
+        "t": 3.819,
+        "evento": "message"
+      },
+      {
+        "t": 3.8444,
+        "evento": "message"
+      },
+      {
+        "t": 3.8697,
+        "evento": "message"
+      },
+      {
+        "t": 3.8946,
+        "evento": "message"
+      },
+      {
+        "t": 3.9202,
+        "evento": "message"
+      },
+      {
+        "t": 3.9453,
+        "evento": "message"
+      },
+      {
+        "t": 3.9706,
+        "evento": "message"
+      },
+      {
+        "t": 3.9958,
+        "evento": "message"
+      },
+      {
+        "t": 4.0212,
+        "evento": "message"
+      },
+      {
+        "t": 4.0462,
+        "evento": "message"
+      },
+      {
+        "t": 4.0713,
+        "evento": "message"
+      },
+      {
+        "t": 4.0966,
+        "evento": "message"
+      },
+      {
+        "t": 4.1218,
+        "evento": "message"
+      },
+      {
+        "t": 4.1472,
+        "evento": "message"
+      },
+      {
+        "t": 4.1725,
+        "evento": "message"
+      },
+      {
+        "t": 4.1976,
+        "evento": "message"
+      },
+      {
+        "t": 4.223,
+        "evento": "message"
+      },
+      {
+        "t": 4.2482,
+        "evento": "message"
+      },
+      {
+        "t": 4.2735,
+        "evento": "message"
+      },
+      {
+        "t": 4.2986,
+        "evento": "message"
+      },
+      {
+        "t": 4.324,
+        "evento": "message"
+      },
+      {
+        "t": 4.3494,
+        "evento": "message"
+      },
+      {
+        "t": 4.3743,
+        "evento": "message"
+      },
+      {
+        "t": 4.3998,
+        "evento": "message"
+      },
+      {
+        "t": 4.4248,
+        "evento": "message"
+      },
+      {
+        "t": 4.4501,
+        "evento": "message"
+      },
+      {
+        "t": 4.4752,
+        "evento": "message"
+      },
+      {
+        "t": 4.5006,
+        "evento": "message"
+      },
+      {
+        "t": 4.5257,
+        "evento": "message"
+      },
+      {
+        "t": 4.5508,
+        "evento": "message"
+      },
+      {
+        "t": 4.5763,
+        "evento": "message"
+      },
+      {
+        "t": 4.6014,
+        "evento": "message"
+      },
+      {
+        "t": 4.6268,
+        "evento": "message"
+      },
+      {
+        "t": 4.652,
+        "evento": "message"
+      },
+      {
+        "t": 4.677,
+        "evento": "message"
+      },
+      {
+        "t": 4.7022,
+        "evento": "message"
+      },
+      {
+        "t": 4.7277,
+        "evento": "message"
+      },
+      {
+        "t": 4.7528,
+        "evento": "message"
+      },
+      {
+        "t": 4.778,
+        "evento": "message"
+      },
+      {
+        "t": 4.8034,
+        "evento": "message"
+      },
+      {
+        "t": 4.8288,
+        "evento": "message"
+      },
+      {
+        "t": 4.8539,
+        "evento": "message"
+      },
+      {
+        "t": 4.8792,
+        "evento": "message"
+      },
+      {
+        "t": 4.9042,
+        "evento": "message"
+      },
+      {
+        "t": 4.9299,
+        "evento": "message"
+      },
+      {
+        "t": 4.9547,
+        "evento": "message"
+      },
+      {
+        "t": 4.9801,
+        "evento": "message"
+      },
+      {
+        "t": 5.0057,
+        "evento": "message"
+      },
+      {
+        "t": 5.0306,
+        "evento": "message"
+      },
+      {
+        "t": 5.0561,
+        "evento": "message"
+      },
+      {
+        "t": 5.0809,
+        "evento": "message"
+      },
+      {
+        "t": 5.1063,
+        "evento": "message"
+      },
+      {
+        "t": 5.1312,
+        "evento": "message"
+      },
+      {
+        "t": 5.1566,
+        "evento": "message"
+      },
+      {
+        "t": 5.1818,
+        "evento": "message"
+      },
+      {
+        "t": 5.2069,
+        "evento": "message"
+      },
+      {
+        "t": 5.2324,
+        "evento": "message"
+      },
+      {
+        "t": 5.2574,
+        "evento": "message"
+      },
+      {
+        "t": 5.2828,
+        "evento": "message"
+      },
+      {
+        "t": 5.3076,
+        "evento": "message"
+      },
+      {
+        "t": 5.3328,
+        "evento": "message"
+      },
+      {
+        "t": 5.358,
+        "evento": "message"
+      },
+      {
+        "t": 5.3834,
+        "evento": "message"
+      },
+      {
+        "t": 5.4084,
+        "evento": "message"
+      },
+      {
+        "t": 5.4338,
+        "evento": "message"
+      },
+      {
+        "t": 5.4587,
+        "evento": "message"
+      },
+      {
+        "t": 5.4839,
+        "evento": "message"
+      },
+      {
+        "t": 5.5091,
+        "evento": "message"
+      },
+      {
+        "t": 5.5342,
+        "evento": "message"
+      },
+      {
+        "t": 5.5596,
+        "evento": "message"
+      },
+      {
+        "t": 5.585,
+        "evento": "message"
+      },
+      {
+        "t": 5.6101,
+        "evento": "message"
+      },
+      {
+        "t": 5.6353,
+        "evento": "message"
+      },
+      {
+        "t": 5.6605,
+        "evento": "message"
+      },
+      {
+        "t": 5.6856,
+        "evento": "message"
+      },
+      {
+        "t": 5.7107,
+        "evento": "message"
+      },
+      {
+        "t": 5.7363,
+        "evento": "message"
+      },
+      {
+        "t": 5.7612,
+        "evento": "message"
+      },
+      {
+        "t": 5.7865,
+        "evento": "message"
+      },
+      {
+        "t": 5.8117,
+        "evento": "message"
+      },
+      {
+        "t": 5.8369,
+        "evento": "message"
+      },
+      {
+        "t": 5.862,
+        "evento": "message"
+      },
+      {
+        "t": 5.8871,
+        "evento": "message"
+      },
+      {
+        "t": 5.9127,
+        "evento": "message"
+      },
+      {
+        "t": 5.9378,
+        "evento": "message"
+      },
+      {
+        "t": 5.9629,
+        "evento": "message"
+      },
+      {
+        "t": 5.9879,
+        "evento": "message"
+      },
+      {
+        "t": 6.0133,
+        "evento": "message"
+      },
+      {
+        "t": 6.0385,
+        "evento": "message"
+      },
+      {
+        "t": 6.0637,
+        "evento": "message"
+      },
+      {
+        "t": 6.0887,
+        "evento": "message"
+      },
+      {
+        "t": 6.1138,
+        "evento": "message"
+      },
+      {
+        "t": 6.1393,
+        "evento": "message"
+      },
+      {
+        "t": 6.1644,
+        "evento": "message"
+      },
+      {
+        "t": 6.1897,
+        "evento": "message"
+      },
+      {
+        "t": 6.2151,
+        "evento": "message"
+      },
+      {
+        "t": 6.2403,
+        "evento": "message"
+      },
+      {
+        "t": 6.2656,
+        "evento": "message"
+      },
+      {
+        "t": 6.2906,
+        "evento": "message"
+      },
+      {
+        "t": 6.3156,
+        "evento": "message"
+      },
+      {
+        "t": 6.3409,
+        "evento": "message"
+      },
+      {
+        "t": 6.3662,
+        "evento": "message"
+      },
+      {
+        "t": 6.3915,
+        "evento": "message"
+      },
+      {
+        "t": 6.4167,
+        "evento": "message"
+      },
+      {
+        "t": 6.4417,
+        "evento": "message"
+      },
+      {
+        "t": 6.4668,
+        "evento": "message"
+      },
+      {
+        "t": 6.4923,
+        "evento": "message"
+      },
+      {
+        "t": 6.5176,
+        "evento": "message"
+      },
+      {
+        "t": 6.5426,
+        "evento": "message"
+      },
+      {
+        "t": 6.5677,
+        "evento": "message"
+      },
+      {
+        "t": 6.5929,
+        "evento": "message"
+      },
+      {
+        "t": 6.6183,
+        "evento": "message"
+      },
+      {
+        "t": 6.6433,
+        "evento": "message"
+      },
+      {
+        "t": 6.6685,
+        "evento": "message"
+      },
+      {
+        "t": 6.694,
+        "evento": "message"
+      },
+      {
+        "t": 6.7191,
+        "evento": "message"
+      },
+      {
+        "t": 6.7444,
+        "evento": "message"
+      },
+      {
+        "t": 6.7696,
+        "evento": "message"
+      },
+      {
+        "t": 6.7945,
+        "evento": "message"
+      },
+      {
+        "t": 6.8199,
+        "evento": "message"
+      },
+      {
+        "t": 6.8452,
+        "evento": "message"
+      },
+      {
+        "t": 6.8701,
+        "evento": "message"
+      },
+      {
+        "t": 6.8955,
+        "evento": "message"
+      },
+      {
+        "t": 6.9209,
+        "evento": "message"
+      },
+      {
+        "t": 6.946,
+        "evento": "message"
+      },
+      {
+        "t": 6.971,
+        "evento": "message"
+      },
+      {
+        "t": 6.9962,
+        "evento": "message"
+      },
+      {
+        "t": 7.0218,
+        "evento": "message"
+      },
+      {
+        "t": 7.0475,
+        "evento": "message"
+      },
+      {
+        "t": 7.0728,
+        "evento": "message"
+      },
+      {
+        "t": 7.0977,
+        "evento": "message"
+      },
+      {
+        "t": 7.123,
+        "evento": "message"
+      },
+      {
+        "t": 7.1484,
+        "evento": "message"
+      },
+      {
+        "t": 7.1736,
+        "evento": "message"
+      },
+      {
+        "t": 7.1989,
+        "evento": "message"
+      },
+      {
+        "t": 7.2243,
+        "evento": "message"
+      },
+      {
+        "t": 7.2493,
+        "evento": "message"
+      },
+      {
+        "t": 7.2746,
+        "evento": "message"
+      },
+      {
+        "t": 7.2998,
+        "evento": "message"
+      },
+      {
+        "t": 7.3252,
+        "evento": "message"
+      },
+      {
+        "t": 7.3504,
+        "evento": "message"
+      },
+      {
+        "t": 7.3757,
+        "evento": "message"
+      },
+      {
+        "t": 7.4008,
+        "evento": "message"
+      },
+      {
+        "t": 7.426,
+        "evento": "message"
+      },
+      {
+        "t": 7.451,
+        "evento": "message"
+      },
+      {
+        "t": 7.4765,
+        "evento": "message"
+      },
+      {
+        "t": 7.5017,
+        "evento": "message"
+      },
+      {
+        "t": 7.5268,
+        "evento": "message"
+      },
+      {
+        "t": 7.5522,
+        "evento": "message"
+      },
+      {
+        "t": 7.5774,
+        "evento": "message"
+      },
+      {
+        "t": 7.6024,
+        "evento": "message"
+      },
+      {
+        "t": 7.6279,
+        "evento": "message"
+      },
+      {
+        "t": 7.6531,
+        "evento": "message"
+      },
+      {
+        "t": 7.6783,
+        "evento": "message"
+      },
+      {
+        "t": 7.7034,
+        "evento": "message"
+      },
+      {
+        "t": 7.7287,
+        "evento": "message"
+      },
+      {
+        "t": 7.7536,
+        "evento": "message"
+      },
+      {
+        "t": 7.7789,
+        "evento": "message"
+      },
+      {
+        "t": 7.8044,
+        "evento": "message"
+      },
+      {
+        "t": 7.8297,
+        "evento": "message"
+      },
+      {
+        "t": 7.8547,
+        "evento": "message"
+      },
+      {
+        "t": 7.8798,
+        "evento": "message"
+      },
+      {
+        "t": 7.9053,
+        "evento": "message"
+      },
+      {
+        "t": 7.9304,
+        "evento": "message"
+      },
+      {
+        "t": 7.9558,
+        "evento": "message"
+      },
+      {
+        "t": 7.9811,
+        "evento": "message"
+      },
+      {
+        "t": 8.0059,
+        "evento": "message"
+      },
+      {
+        "t": 8.0314,
+        "evento": "message"
+      },
+      {
+        "t": 8.0568,
+        "evento": "message"
+      },
+      {
+        "t": 8.0817,
+        "evento": "message"
+      },
+      {
+        "t": 8.1071,
+        "evento": "message"
+      },
+      {
+        "t": 8.1322,
+        "evento": "message"
+      },
+      {
+        "t": 8.1575,
+        "evento": "message"
+      },
+      {
+        "t": 8.1829,
+        "evento": "message"
+      },
+      {
+        "t": 8.2079,
+        "evento": "message"
+      },
+      {
+        "t": 8.2332,
+        "evento": "message"
+      },
+      {
+        "t": 8.2586,
+        "evento": "message"
+      },
+      {
+        "t": 8.2838,
+        "evento": "message"
+      },
+      {
+        "t": 8.3091,
+        "evento": "message"
+      },
+      {
+        "t": 8.3342,
+        "evento": "message"
+      },
+      {
+        "t": 8.3597,
+        "evento": "message"
+      },
+      {
+        "t": 8.3848,
+        "evento": "message"
+      },
+      {
+        "t": 8.4099,
+        "evento": "message"
+      },
+      {
+        "t": 8.4352,
+        "evento": "message"
+      },
+      {
+        "t": 8.4606,
+        "evento": "message"
+      },
+      {
+        "t": 8.4859,
+        "evento": "message"
+      },
+      {
+        "t": 8.5109,
+        "evento": "message"
+      },
+      {
+        "t": 8.5362,
+        "evento": "message"
+      },
+      {
+        "t": 8.5614,
+        "evento": "message"
+      },
+      {
+        "t": 8.5865,
+        "evento": "message"
+      },
+      {
+        "t": 8.6119,
+        "evento": "message"
+      },
+      {
+        "t": 8.6371,
+        "evento": "message"
+      },
+      {
+        "t": 8.662,
+        "evento": "message"
+      },
+      {
+        "t": 8.6875,
+        "evento": "message"
+      },
+      {
+        "t": 8.7126,
+        "evento": "message"
+      },
+      {
+        "t": 8.7381,
+        "evento": "message"
+      },
+      {
+        "t": 8.763,
+        "evento": "message"
+      },
+      {
+        "t": 8.7882,
+        "evento": "message"
+      },
+      {
+        "t": 8.8136,
+        "evento": "message"
+      },
+      {
+        "t": 8.8389,
+        "evento": "message"
+      },
+      {
+        "t": 8.8642,
+        "evento": "message"
+      },
+      {
+        "t": 8.8894,
+        "evento": "message"
+      },
+      {
+        "t": 8.9143,
+        "evento": "message"
+      },
+      {
+        "t": 8.9399,
+        "evento": "message"
+      },
+      {
+        "t": 8.9649,
+        "evento": "message"
+      },
+      {
+        "t": 8.9902,
+        "evento": "message"
+      },
+      {
+        "t": 9.0153,
+        "evento": "message"
+      },
+      {
+        "t": 9.0407,
+        "evento": "message"
+      },
+      {
+        "t": 9.066,
+        "evento": "message"
+      },
+      {
+        "t": 9.0909,
+        "evento": "message"
+      },
+      {
+        "t": 9.1163,
+        "evento": "message"
+      },
+      {
+        "t": 9.1417,
+        "evento": "message"
+      },
+      {
+        "t": 9.167,
+        "evento": "message"
+      },
+      {
+        "t": 9.1918,
+        "evento": "message"
+      },
+      {
+        "t": 9.2174,
+        "evento": "message"
+      },
+      {
+        "t": 9.2426,
+        "evento": "message"
+      },
+      {
+        "t": 9.2677,
+        "evento": "message"
+      },
+      {
+        "t": 9.2929,
+        "evento": "message"
+      },
+      {
+        "t": 9.3183,
+        "evento": "message"
+      },
+      {
+        "t": 9.3435,
+        "evento": "message"
+      },
+      {
+        "t": 9.3687,
+        "evento": "message"
+      },
+      {
+        "t": 9.394,
+        "evento": "message"
+      },
+      {
+        "t": 9.4191,
+        "evento": "message"
+      },
+      {
+        "t": 9.4445,
+        "evento": "message"
+      },
+      {
+        "t": 9.4698,
+        "evento": "message"
+      },
+      {
+        "t": 9.4947,
+        "evento": "message"
+      },
+      {
+        "t": 9.5201,
+        "evento": "message"
+      },
+      {
+        "t": 9.5453,
+        "evento": "message"
+      },
+      {
+        "t": 9.5706,
+        "evento": "message"
+      },
+      {
+        "t": 9.5958,
+        "evento": "message"
+      },
+      {
+        "t": 9.6209,
+        "evento": "message"
+      },
+      {
+        "t": 9.6467,
+        "evento": "message"
+      },
+      {
+        "t": 9.6712,
+        "evento": "message"
+      },
+      {
+        "t": 9.6965,
+        "evento": "message"
+      },
+      {
+        "t": 9.7216,
+        "evento": "message"
+      },
+      {
+        "t": 9.7472,
+        "evento": "message"
+      },
+      {
+        "t": 9.7722,
+        "evento": "message"
+      },
+      {
+        "t": 9.7975,
+        "evento": "message"
+      },
+      {
+        "t": 9.8227,
+        "evento": "message"
+      },
+      {
+        "t": 9.848,
+        "evento": "message"
+      },
+      {
+        "t": 9.8734,
+        "evento": "message"
+      },
+      {
+        "t": 9.8983,
+        "evento": "message"
+      },
+      {
+        "t": 9.9235,
+        "evento": "message"
+      },
+      {
+        "t": 9.9491,
+        "evento": "message"
+      },
+      {
+        "t": 9.9741,
+        "evento": "message"
+      },
+      {
+        "t": 9.9994,
+        "evento": "message"
+      },
+      {
+        "t": 10.0247,
+        "evento": "message"
+      },
+      {
+        "t": 10.0499,
+        "evento": "message"
+      },
+      {
+        "t": 10.0751,
+        "evento": "message"
+      },
+      {
+        "t": 10.1003,
+        "evento": "message"
+      },
+      {
+        "t": 10.1256,
+        "evento": "message"
+      },
+      {
+        "t": 10.1507,
+        "evento": "message"
+      },
+      {
+        "t": 10.176,
+        "evento": "message"
+      },
+      {
+        "t": 10.2009,
+        "evento": "message"
+      },
+      {
+        "t": 10.2261,
+        "evento": "message"
+      },
+      {
+        "t": 10.2516,
+        "evento": "message"
+      },
+      {
+        "t": 10.2768,
+        "evento": "message"
+      },
+      {
+        "t": 10.302,
+        "evento": "message"
+      },
+      {
+        "t": 10.3273,
+        "evento": "message"
+      },
+      {
+        "t": 10.3525,
+        "evento": "message"
+      },
+      {
+        "t": 10.3777,
+        "evento": "message"
+      },
+      {
+        "t": 10.4028,
+        "evento": "message"
+      },
+      {
+        "t": 10.428,
+        "evento": "message"
+      },
+      {
+        "t": 10.4535,
+        "evento": "message"
+      },
+      {
+        "t": 10.4785,
+        "evento": "message"
+      },
+      {
+        "t": 10.5037,
+        "evento": "message"
+      },
+      {
+        "t": 10.5291,
+        "evento": "message"
+      },
+      {
+        "t": 10.5542,
+        "evento": "message"
+      },
+      {
+        "t": 10.5795,
+        "evento": "message"
+      },
+      {
+        "t": 10.6049,
+        "evento": "message"
+      },
+      {
+        "t": 10.6301,
+        "evento": "message"
+      },
+      {
+        "t": 10.6551,
+        "evento": "message"
+      },
+      {
+        "t": 10.6805,
+        "evento": "message"
+      },
+      {
+        "t": 10.7057,
+        "evento": "message"
+      },
+      {
+        "t": 10.7307,
+        "evento": "message"
+      },
+      {
+        "t": 10.7561,
+        "evento": "message"
+      },
+      {
+        "t": 10.7814,
+        "evento": "message"
+      },
+      {
+        "t": 10.8066,
+        "evento": "message"
+      },
+      {
+        "t": 10.8316,
+        "evento": "message"
+      },
+      {
+        "t": 10.8569,
+        "evento": "message"
+      },
+      {
+        "t": 10.8821,
+        "evento": "message"
+      },
+      {
+        "t": 10.9073,
+        "evento": "message"
+      },
+      {
+        "t": 10.9326,
+        "evento": "message"
+      },
+      {
+        "t": 10.9579,
+        "evento": "message"
+      },
+      {
+        "t": 10.983,
+        "evento": "message"
+      },
+      {
+        "t": 11.0081,
+        "evento": "message"
+      },
+      {
+        "t": 11.0335,
+        "evento": "message"
+      },
+      {
+        "t": 11.0588,
+        "evento": "message"
+      },
+      {
+        "t": 11.0839,
+        "evento": "message"
+      },
+      {
+        "t": 11.1091,
+        "evento": "message"
+      },
+      {
+        "t": 11.1343,
+        "evento": "message"
+      },
+      {
+        "t": 11.1598,
+        "evento": "message"
+      },
+      {
+        "t": 11.185,
+        "evento": "message"
+      },
+      {
+        "t": 11.2102,
+        "evento": "message"
+      },
+      {
+        "t": 11.2353,
+        "evento": "message"
+      },
+      {
+        "t": 11.2607,
+        "evento": "message"
+      },
+      {
+        "t": 11.2859,
+        "evento": "message"
+      },
+      {
+        "t": 11.311,
+        "evento": "message"
+      },
+      {
+        "t": 11.3363,
+        "evento": "message"
+      },
+      {
+        "t": 11.3615,
+        "evento": "message"
+      },
+      {
+        "t": 11.3867,
+        "evento": "message"
+      },
+      {
+        "t": 11.4119,
+        "evento": "message"
+      },
+      {
+        "t": 11.437,
+        "evento": "message"
+      },
+      {
+        "t": 11.4622,
+        "evento": "message"
+      },
+      {
+        "t": 11.4876,
+        "evento": "message"
+      },
+      {
+        "t": 11.5127,
+        "evento": "message"
+      },
+      {
+        "t": 11.5381,
+        "evento": "message"
+      },
+      {
+        "t": 11.5632,
+        "evento": "message"
+      },
+      {
+        "t": 11.5885,
+        "evento": "message"
+      },
+      {
+        "t": 11.614,
+        "evento": "message"
+      },
+      {
+        "t": 11.6391,
+        "evento": "message"
+      },
+      {
+        "t": 11.6643,
+        "evento": "message"
+      },
+      {
+        "t": 11.6895,
+        "evento": "message"
+      },
+      {
+        "t": 11.7146,
+        "evento": "message"
+      },
+      {
+        "t": 11.7402,
+        "evento": "message"
+      },
+      {
+        "t": 11.7653,
+        "evento": "message"
+      },
+      {
+        "t": 11.7906,
+        "evento": "message"
+      },
+      {
+        "t": 11.8156,
+        "evento": "message"
+      },
+      {
+        "t": 11.8408,
+        "evento": "message"
+      },
+      {
+        "t": 11.8662,
+        "evento": "message"
+      },
+      {
+        "t": 11.8915,
+        "evento": "message"
+      },
+      {
+        "t": 11.9167,
+        "evento": "message"
+      },
+      {
+        "t": 11.9418,
+        "evento": "message"
+      },
+      {
+        "t": 11.967,
+        "evento": "message"
+      },
+      {
+        "t": 11.9925,
+        "evento": "message"
+      },
+      {
+        "t": 12.0177,
+        "evento": "message"
+      },
+      {
+        "t": 12.0426,
+        "evento": "message"
+      },
+      {
+        "t": 12.068,
+        "evento": "message"
+      },
+      {
+        "t": 12.0935,
+        "evento": "message"
+      },
+      {
+        "t": 12.1193,
+        "evento": "message"
+      },
+      {
+        "t": 12.1445,
+        "evento": "message"
+      },
+      {
+        "t": 12.1699,
+        "evento": "message"
+      },
+      {
+        "t": 12.1951,
+        "evento": "message"
+      },
+      {
+        "t": 12.2205,
+        "evento": "message"
+      },
+      {
+        "t": 12.2456,
+        "evento": "message"
+      },
+      {
+        "t": 12.2716,
+        "evento": "message"
+      },
+      {
+        "t": 12.2966,
+        "evento": "message"
+      },
+      {
+        "t": 12.3216,
+        "evento": "message"
+      },
+      {
+        "t": 12.3467,
+        "evento": "message"
+      },
+      {
+        "t": 12.3719,
+        "evento": "message"
+      },
+      {
+        "t": 12.3971,
+        "evento": "message"
+      },
+      {
+        "t": 12.4223,
+        "evento": "message"
+      },
+      {
+        "t": 12.4476,
+        "evento": "message"
+      },
+      {
+        "t": 12.4729,
+        "evento": "message"
+      },
+      {
+        "t": 12.498,
+        "evento": "message"
+      },
+      {
+        "t": 12.5232,
+        "evento": "message"
+      },
+      {
+        "t": 12.5488,
+        "evento": "message"
+      },
+      {
+        "t": 12.5737,
+        "evento": "message"
+      },
+      {
+        "t": 12.5989,
+        "evento": "message"
+      },
+      {
+        "t": 12.6243,
+        "evento": "message"
+      },
+      {
+        "t": 12.6494,
+        "evento": "message"
+      },
+      {
+        "t": 12.6748,
+        "evento": "message"
+      },
+      {
+        "t": 12.7,
+        "evento": "message"
+      },
+      {
+        "t": 12.7253,
+        "evento": "message"
+      },
+      {
+        "t": 12.7504,
+        "evento": "message"
+      },
+      {
+        "t": 12.7758,
+        "evento": "message"
+      },
+      {
+        "t": 12.8012,
+        "evento": "message"
+      },
+      {
+        "t": 12.826,
+        "evento": "message"
+      },
+      {
+        "t": 12.8515,
+        "evento": "message"
+      },
+      {
+        "t": 12.8768,
+        "evento": "message"
+      },
+      {
+        "t": 12.9019,
+        "evento": "message"
+      },
+      {
+        "t": 12.9271,
+        "evento": "message"
+      },
+      {
+        "t": 12.9523,
+        "evento": "message"
+      },
+      {
+        "t": 12.9778,
+        "evento": "message"
+      },
+      {
+        "t": 13.0029,
+        "evento": "message"
+      },
+      {
+        "t": 13.0281,
+        "evento": "message"
+      },
+      {
+        "t": 13.0536,
+        "evento": "message"
+      },
+      {
+        "t": 13.0785,
+        "evento": "message"
+      },
+      {
+        "t": 13.1037,
+        "evento": "message"
+      },
+      {
+        "t": 13.1293,
+        "evento": "message"
+      },
+      {
+        "t": 13.1543,
+        "evento": "message"
+      },
+      {
+        "t": 13.1796,
+        "evento": "message"
+      },
+      {
+        "t": 13.205,
+        "evento": "message"
+      },
+      {
+        "t": 13.23,
+        "evento": "message"
+      },
+      {
+        "t": 13.2553,
+        "evento": "message"
+      },
+      {
+        "t": 13.2807,
+        "evento": "message"
+      },
+      {
+        "t": 13.3058,
+        "evento": "message"
+      },
+      {
+        "t": 13.3311,
+        "evento": "message"
+      },
+      {
+        "t": 13.3566,
+        "evento": "message"
+      },
+      {
+        "t": 13.3817,
+        "evento": "message"
+      },
+      {
+        "t": 13.4069,
+        "evento": "message"
+      },
+      {
+        "t": 13.432,
+        "evento": "message"
+      },
+      {
+        "t": 13.4574,
+        "evento": "message"
+      },
+      {
+        "t": 13.4827,
+        "evento": "message"
+      },
+      {
+        "t": 13.5081,
+        "evento": "message"
+      },
+      {
+        "t": 13.5334,
+        "evento": "message"
+      },
+      {
+        "t": 13.5586,
+        "evento": "message"
+      },
+      {
+        "t": 13.5838,
+        "evento": "message"
+      },
+      {
+        "t": 13.6093,
+        "evento": "message"
+      },
+      {
+        "t": 13.6344,
+        "evento": "message"
+      },
+      {
+        "t": 13.6595,
+        "evento": "message"
+      },
+      {
+        "t": 13.685,
+        "evento": "message"
+      },
+      {
+        "t": 13.7101,
+        "evento": "message"
+      },
+      {
+        "t": 13.7351,
+        "evento": "message"
+      },
+      {
+        "t": 13.7603,
+        "evento": "message"
+      },
+      {
+        "t": 13.7856,
+        "evento": "message"
+      },
+      {
+        "t": 13.8108,
+        "evento": "message"
+      },
+      {
+        "t": 13.8362,
+        "evento": "message"
+      },
+      {
+        "t": 13.8613,
+        "evento": "message"
+      },
+      {
+        "t": 13.8868,
+        "evento": "message"
+      },
+      {
+        "t": 13.912,
+        "evento": "message"
+      },
+      {
+        "t": 13.9371,
+        "evento": "message"
+      },
+      {
+        "t": 13.9626,
+        "evento": "message"
+      },
+      {
+        "t": 13.9877,
+        "evento": "message"
+      },
+      {
+        "t": 14.013,
+        "evento": "message"
+      },
+      {
+        "t": 14.0405,
+        "evento": "message"
+      },
+      {
+        "t": 14.0637,
+        "evento": "message"
+      },
+      {
+        "t": 14.089,
+        "evento": "message"
+      },
+      {
+        "t": 14.1143,
+        "evento": "message"
+      },
+      {
+        "t": 14.1393,
+        "evento": "message"
+      },
+      {
+        "t": 14.1648,
+        "evento": "message"
+      },
+      {
+        "t": 14.1902,
+        "evento": "message"
+      },
+      {
+        "t": 14.2152,
+        "evento": "message"
+      },
+      {
+        "t": 14.2405,
+        "evento": "message"
+      },
+      {
+        "t": 14.2657,
+        "evento": "message"
+      },
+      {
+        "t": 14.2912,
+        "evento": "message"
+      },
+      {
+        "t": 14.3163,
+        "evento": "message"
+      },
+      {
+        "t": 14.3415,
+        "evento": "message"
+      },
+      {
+        "t": 14.3668,
+        "evento": "message"
+      },
+      {
+        "t": 14.3921,
+        "evento": "message"
+      },
+      {
+        "t": 14.4175,
+        "evento": "message"
+      },
+      {
+        "t": 14.4425,
+        "evento": "message"
+      },
+      {
+        "t": 14.4677,
+        "evento": "message"
+      },
+      {
+        "t": 14.4928,
+        "evento": "message"
+      },
+      {
+        "t": 14.5181,
+        "evento": "message"
+      },
+      {
+        "t": 14.5436,
+        "evento": "message"
+      },
+      {
+        "t": 14.5687,
+        "evento": "message"
+      },
+      {
+        "t": 14.594,
+        "evento": "message"
+      },
+      {
+        "t": 14.6192,
+        "evento": "message"
+      },
+      {
+        "t": 14.6445,
+        "evento": "message"
+      },
+      {
+        "t": 14.6696,
+        "evento": "message"
+      },
+      {
+        "t": 14.695,
+        "evento": "message"
+      },
+      {
+        "t": 14.7204,
+        "evento": "message"
+      },
+      {
+        "t": 14.7454,
+        "evento": "message"
+      },
+      {
+        "t": 14.7708,
+        "evento": "message"
+      },
+      {
+        "t": 14.7962,
+        "evento": "message"
+      },
+      {
+        "t": 14.8214,
+        "evento": "message"
+      },
+      {
+        "t": 14.8463,
+        "evento": "message"
+      },
+      {
+        "t": 14.8715,
+        "evento": "message"
+      },
+      {
+        "t": 14.897,
+        "evento": "message"
+      },
+      {
+        "t": 14.9224,
+        "evento": "message"
+      },
+      {
+        "t": 14.9477,
+        "evento": "message"
+      },
+      {
+        "t": 14.9727,
+        "evento": "message"
+      },
+      {
+        "t": 14.9981,
+        "evento": "message"
+      },
+      {
+        "t": 15.0234,
+        "evento": "message"
+      },
+      {
+        "t": 15.0485,
+        "evento": "message"
+      },
+      {
+        "t": 15.0738,
+        "evento": "message"
+      },
+      {
+        "t": 15.099,
+        "evento": "message"
+      },
+      {
+        "t": 15.1243,
+        "evento": "message"
+      },
+      {
+        "t": 15.1495,
+        "evento": "message"
+      },
+      {
+        "t": 15.1747,
+        "evento": "message"
+      },
+      {
+        "t": 15.2001,
+        "evento": "message"
+      },
+      {
+        "t": 15.2253,
+        "evento": "message"
+      },
+      {
+        "t": 15.2503,
+        "evento": "message"
+      },
+      {
+        "t": 15.2758,
+        "evento": "message"
+      },
+      {
+        "t": 15.3012,
+        "evento": "message"
+      },
+      {
+        "t": 15.3262,
+        "evento": "message"
+      },
+      {
+        "t": 15.3515,
+        "evento": "message"
+      },
+      {
+        "t": 15.3767,
+        "evento": "message"
+      },
+      {
+        "t": 15.402,
+        "evento": "message"
+      },
+      {
+        "t": 15.4274,
+        "evento": "message"
+      },
+      {
+        "t": 15.4524,
+        "evento": "message"
+      },
+      {
+        "t": 15.4778,
+        "evento": "message"
+      },
+      {
+        "t": 15.5029,
+        "evento": "message"
+      },
+      {
+        "t": 15.5285,
+        "evento": "message"
+      },
+      {
+        "t": 15.5537,
+        "evento": "message"
+      },
+      {
+        "t": 15.5788,
+        "evento": "message"
+      },
+      {
+        "t": 15.6043,
+        "evento": "message"
+      },
+      {
+        "t": 15.6296,
+        "evento": "message"
+      },
+      {
+        "t": 15.6548,
+        "evento": "message"
+      },
+      {
+        "t": 15.68,
+        "evento": "message"
+      },
+      {
+        "t": 15.7053,
+        "evento": "message"
+      },
+      {
+        "t": 15.7307,
+        "evento": "message"
+      },
+      {
+        "t": 15.7556,
+        "evento": "message"
+      },
+      {
+        "t": 15.7807,
+        "evento": "message"
+      },
+      {
+        "t": 15.806,
+        "evento": "message"
+      },
+      {
+        "t": 15.8314,
+        "evento": "message"
+      },
+      {
+        "t": 15.8567,
+        "evento": "message"
+      },
+      {
+        "t": 15.882,
+        "evento": "message"
+      },
+      {
+        "t": 15.9074,
+        "evento": "message"
+      },
+      {
+        "t": 15.9326,
+        "evento": "message"
+      },
+      {
+        "t": 15.9578,
+        "evento": "message"
+      },
+      {
+        "t": 15.9828,
+        "evento": "message"
+      },
+      {
+        "t": 16.0084,
+        "evento": "message"
+      },
+      {
+        "t": 16.0336,
+        "evento": "message"
+      },
+      {
+        "t": 16.0586,
+        "evento": "message"
+      },
+      {
+        "t": 16.0838,
+        "evento": "message"
+      },
+      {
+        "t": 16.1093,
+        "evento": "message"
+      },
+      {
+        "t": 16.148,
+        "evento": "end"
+      }
+    ],
+    "comentarios": 0,
+    "chunks": [
+      {
+        "t": 0.844,
+        "texto": "Olá!"
+      },
+      {
+        "t": 0.8654,
+        "texto": " Sin"
+      },
+      {
+        "t": 0.8907,
+        "texto": "to m"
+      },
+      {
+        "t": 0.916,
+        "texto": "uito"
+      },
+      {
+        "t": 0.9413,
+        "texto": " pel"
+      },
+      {
+        "t": 0.9665,
+        "texto": "o tr"
+      },
+      {
+        "t": 0.9919,
+        "texto": "anst"
+      },
+      {
+        "t": 1.017,
+        "texto": "orno"
+      },
+      {
+        "t": 1.0421,
+        "texto": " com"
+      },
+      {
+        "t": 1.0671,
+        "texto": " a e"
+      },
+      {
+        "t": 1.0925,
+        "texto": "ntre"
+      },
+      {
+        "t": 1.1179,
+        "texto": "ga d"
+      },
+      {
+        "t": 1.1431,
+        "texto": "o se"
+      },
+      {
+        "t": 1.1684,
+        "texto": "u pe"
+      },
+      {
+        "t": 1.1936,
+        "texto": "dido"
+      },
+      {
+        "t": 1.2187,
+        "texto": ".\n\nC"
+      },
+      {
+        "t": 1.244,
+        "texto": "aso "
+      },
+      {
+        "t": 1.2692,
+        "texto": "o pe"
+      },
+      {
+        "t": 1.2947,
+        "texto": "dido"
+      },
+      {
+        "t": 1.3199,
+        "texto": " sej"
+      },
+      {
+        "t": 1.3448,
+        "texto": "a co"
+      },
+      {
+        "t": 1.3703,
+        "texto": "nsid"
+      },
+      {
+        "t": 1.3954,
+        "texto": "erad"
+      },
+      {
+        "t": 1.4209,
+        "texto": "o ex"
+      },
+      {
+        "t": 1.4459,
+        "texto": "trav"
+      },
+      {
+        "t": 1.471,
+        "texto": "iado"
+      },
+      {
+        "t": 1.4964,
+        "texto": ", fa"
+      },
+      {
+        "t": 1.5216,
+        "texto": "zemo"
+      },
+      {
+        "t": 1.5467,
+        "texto": "s o "
+      },
+      {
+        "t": 1.5722,
+        "texto": "reen"
+      },
+      {
+        "t": 1.5974,
+        "texto": "vio "
+      },
+      {
+        "t": 1.6227,
+        "texto": "sem "
+      },
+      {
+        "t": 1.6477,
+        "texto": "nenh"
+      },
+      {
+        "t": 1.6728,
+        "texto": "um c"
+      },
+      {
+        "t": 1.6981,
+        "texto": "usto"
+      },
+      {
+        "t": 1.7237,
+        "texto": " adi"
+      },
+      {
+        "t": 1.7489,
+        "texto": "cion"
+      },
+      {
+        "t": 1.7739,
+        "texto": "al.\n"
+      },
+      {
+        "t": 1.7992,
+        "texto": "\nSe "
+      },
+      {
+        "t": 1.8246,
+        "texto": "pref"
+      },
+      {
+        "t": 1.8497,
+        "texto": "erir"
+      },
+      {
+        "t": 1.8747,
+        "texto": ", ta"
+      },
+      {
+        "t": 1.9002,
+        "texto": "mbém"
+      },
+      {
+        "t": 1.9254,
+        "texto": " é p"
+      },
+      {
+        "t": 1.9507,
+        "texto": "ossí"
+      },
+      {
+        "t": 1.9762,
+        "texto": "vel "
+      },
+      {
+        "t": 2.0013,
+        "texto": "soli"
+      },
+      {
+        "t": 2.0262,
+        "texto": "cita"
+      },
+      {
+        "t": 2.0519,
+        "texto": "r o "
+      },
+      {
+        "t": 2.077,
+        "texto": "canc"
+      },
+      {
+        "t": 2.1021,
+        "texto": "elam"
+      },
+      {
+        "t": 2.1275,
+        "texto": "ento"
+      },
+      {
+        "t": 2.1527,
+        "texto": " com"
+      },
+      {
+        "t": 2.1779,
+        "texto": " ree"
+      },
+      {
+        "t": 2.2031,
+        "texto": "mbol"
+      },
+      {
+        "t": 2.2286,
+        "texto": "so i"
+      },
+      {
+        "t": 2.2537,
+        "texto": "nteg"
+      },
+      {
+        "t": 2.2788,
+        "texto": "ral."
+      },
+      {
+        "t": 2.3042,
+        "texto": "\n\nJá"
+      },
+      {
+        "t": 2.3297,
+        "texto": " abr"
+      },
+      {
+        "t": 2.3546,
+        "texto": "i um"
+      },
+      {
+        "t": 2.38,
+        "texto": "a so"
+      },
+      {
+        "t": 2.4052,
+        "texto": "lici"
+      },
+      {
+        "t": 2.4303,
+        "texto": "taçã"
+      },
+      {
+        "t": 2.4557,
+        "texto": "o de"
+      },
+      {
+        "t": 2.481,
+        "texto": " ver"
+      },
+      {
+        "t": 2.5062,
+        "texto": "ific"
+      },
+      {
+        "t": 2.5314,
+        "texto": "ação"
+      },
+      {
+        "t": 2.5565,
+        "texto": " jun"
+      },
+      {
+        "t": 2.5817,
+        "texto": "to à"
+      },
+      {
+        "t": 2.6071,
+        "texto": " tra"
+      },
+      {
+        "t": 2.6325,
+        "texto": "nspo"
+      },
+      {
+        "t": 2.6576,
+        "texto": "rtad"
+      },
+      {
+        "t": 2.6826,
+        "texto": "ora "
+      },
+      {
+        "t": 2.708,
+        "texto": "resp"
+      },
+      {
+        "t": 2.7334,
+        "texto": "onsá"
+      },
+      {
+        "t": 2.7584,
+        "texto": "vel "
+      },
+      {
+        "t": 2.7838,
+        "texto": "pelo"
+      },
+      {
+        "t": 2.8092,
+        "texto": " env"
+      },
+      {
+        "t": 2.8342,
+        "texto": "io.\n"
+      },
+      {
+        "t": 2.8596,
+        "texto": "\nO p"
+      },
+      {
+        "t": 2.8849,
+        "texto": "razo"
+      },
+      {
+        "t": 2.9101,
+        "texto": " de "
+      },
+      {
+        "t": 2.9353,
+        "texto": "reto"
+      },
+      {
+        "t": 2.9607,
+        "texto": "rno "
+      },
+      {
+        "t": 2.9859,
+        "texto": "da t"
+      },
+      {
+        "t": 3.0112,
+        "texto": "rans"
+      },
+      {
+        "t": 3.0363,
+        "texto": "port"
+      },
+      {
+        "t": 3.0616,
+        "texto": "ador"
+      },
+      {
+        "t": 3.0868,
+        "texto": "a co"
+      },
+      {
+        "t": 3.1124,
+        "texto": "stum"
+      },
+      {
+        "t": 3.1375,
+        "texto": "a se"
+      },
+      {
+        "t": 3.1627,
+        "texto": "r de"
+      },
+      {
+        "t": 3.1878,
+        "texto": " até"
+      },
+      {
+        "t": 3.2134,
+        "texto": " doi"
+      },
+      {
+        "t": 3.2383,
+        "texto": "s di"
+      },
+      {
+        "t": 3.2637,
+        "texto": "as ú"
+      },
+      {
+        "t": 3.2888,
+        "texto": "teis"
+      },
+      {
+        "t": 3.3145,
+        "texto": ".\n\nA"
+      },
+      {
+        "t": 3.3395,
+        "texto": "ssim"
+      },
+      {
+        "t": 3.3647,
+        "texto": " que"
+      },
+      {
+        "t": 3.39,
+        "texto": " tiv"
+      },
+      {
+        "t": 3.4151,
+        "texto": "ermo"
+      },
+      {
+        "t": 3.4404,
+        "texto": "s a "
+      },
+      {
+        "t": 3.4657,
+        "texto": "posi"
+      },
+      {
+        "t": 3.4909,
+        "texto": "ção "
+      },
+      {
+        "t": 3.5164,
+        "texto": "atua"
+      },
+      {
+        "t": 3.5413,
+        "texto": "liza"
+      },
+      {
+        "t": 3.5666,
+        "texto": "da, "
+      },
+      {
+        "t": 3.592,
+        "texto": "você"
+      },
+      {
+        "t": 3.6173,
+        "texto": " rec"
+      },
+      {
+        "t": 3.6422,
+        "texto": "ebe "
+      },
+      {
+        "t": 3.6676,
+        "texto": "um a"
+      },
+      {
+        "t": 3.6926,
+        "texto": "viso"
+      },
+      {
+        "t": 3.718,
+        "texto": " por"
+      },
+      {
+        "t": 3.7434,
+        "texto": " e-m"
+      },
+      {
+        "t": 3.7683,
+        "texto": "ail."
+      },
+      {
+        "t": 3.7938,
+        "texto": "\n\nRe"
+      },
+      {
+        "t": 3.819,
+        "texto": "forç"
+      },
+      {
+        "t": 3.8444,
+        "texto": "ando"
+      },
+      {
+        "t": 3.8697,
+        "texto": " o p"
+      },
+      {
+        "t": 3.8946,
+        "texto": "onto"
+      },
+      {
+        "t": 3.9202,
+        "texto": " 1: "
+      },
+      {
+        "t": 3.9453,
+        "texto": "caso"
+      },
+      {
+        "t": 3.9706,
+        "texto": " o p"
+      },
+      {
+        "t": 3.9958,
+        "texto": "edid"
+      },
+      {
+        "t": 4.0212,
+        "texto": "o se"
+      },
+      {
+        "t": 4.0462,
+        "texto": "ja c"
+      },
+      {
+        "t": 4.0713,
+        "texto": "onsi"
+      },
+      {
+        "t": 4.0966,
+        "texto": "dera"
+      },
+      {
+        "t": 4.1218,
+        "texto": "do e"
+      },
+      {
+        "t": 4.1472,
+        "texto": "xtra"
+      },
+      {
+        "t": 4.1725,
+        "texto": "viad"
+      },
+      {
+        "t": 4.1976,
+        "texto": "o, f"
+      },
+      {
+        "t": 4.223,
+        "texto": "azem"
+      },
+      {
+        "t": 4.2482,
+        "texto": "os o"
+      },
+      {
+        "t": 4.2735,
+        "texto": " ree"
+      },
+      {
+        "t": 4.2986,
+        "texto": "nvio"
+      },
+      {
+        "t": 4.324,
+        "texto": " sem"
+      },
+      {
+        "t": 4.3494,
+        "texto": " nen"
+      },
+      {
+        "t": 4.3743,
+        "texto": "hum "
+      },
+      {
+        "t": 4.3998,
+        "texto": "cust"
+      },
+      {
+        "t": 4.4248,
+        "texto": "o ad"
+      },
+      {
+        "t": 4.4501,
+        "texto": "icio"
+      },
+      {
+        "t": 4.4752,
+        "texto": "nal."
+      },
+      {
+        "t": 4.5006,
+        "texto": "\n\nRe"
+      },
+      {
+        "t": 4.5257,
+        "texto": "forç"
+      },
+      {
+        "t": 4.5508,
+        "texto": "ando"
+      },
+      {
+        "t": 4.5763,
+        "texto": " o p"
+      },
+      {
+        "t": 4.6014,
+        "texto": "onto"
+      },
+      {
+        "t": 4.6268,
+        "texto": " 2: "
+      },
+      {
+        "t": 4.652,
+        "texto": "se p"
+      },
+      {
+        "t": 4.677,
+        "texto": "refe"
+      },
+      {
+        "t": 4.7022,
+        "texto": "rir,"
+      },
+      {
+        "t": 4.7277,
+        "texto": " tam"
+      },
+      {
+        "t": 4.7528,
+        "texto": "bém "
+      },
+      {
+        "t": 4.778,
+        "texto": "é po"
+      },
+      {
+        "t": 4.8034,
+        "texto": "ssív"
+      },
+      {
+        "t": 4.8288,
+        "texto": "el s"
+      },
+      {
+        "t": 4.8539,
+        "texto": "olic"
+      },
+      {
+        "t": 4.8792,
+        "texto": "itar"
+      },
+      {
+        "t": 4.9042,
+        "texto": " o c"
+      },
+      {
+        "t": 4.9299,
+        "texto": "ance"
+      },
+      {
+        "t": 4.9547,
+        "texto": "lame"
+      },
+      {
+        "t": 4.9801,
+        "texto": "nto "
+      },
+      {
+        "t": 5.0057,
+        "texto": "com "
+      },
+      {
+        "t": 5.0306,
+        "texto": "reem"
+      },
+      {
+        "t": 5.0561,
+        "texto": "bols"
+      },
+      {
+        "t": 5.0809,
+        "texto": "o in"
+      },
+      {
+        "t": 5.1063,
+        "texto": "tegr"
+      },
+      {
+        "t": 5.1312,
+        "texto": "al.\n"
+      },
+      {
+        "t": 5.1566,
+        "texto": "\nRef"
+      },
+      {
+        "t": 5.1818,
+        "texto": "orça"
+      },
+      {
+        "t": 5.2069,
+        "texto": "ndo "
+      },
+      {
+        "t": 5.2324,
+        "texto": "o po"
+      },
+      {
+        "t": 5.2574,
+        "texto": "nto "
+      },
+      {
+        "t": 5.2828,
+        "texto": "3: j"
+      },
+      {
+        "t": 5.3076,
+        "texto": "á ab"
+      },
+      {
+        "t": 5.3328,
+        "texto": "ri u"
+      },
+      {
+        "t": 5.358,
+        "texto": "ma s"
+      },
+      {
+        "t": 5.3834,
+        "texto": "olic"
+      },
+      {
+        "t": 5.4084,
+        "texto": "itaç"
+      },
+      {
+        "t": 5.4338,
+        "texto": "ão d"
+      },
+      {
+        "t": 5.4587,
+        "texto": "e ve"
+      },
+      {
+        "t": 5.4839,
+        "texto": "rifi"
+      },
+      {
+        "t": 5.5091,
+        "texto": "caçã"
+      },
+      {
+        "t": 5.5342,
+        "texto": "o ju"
+      },
+      {
+        "t": 5.5596,
+        "texto": "nto "
+      },
+      {
+        "t": 5.585,
+        "texto": "à tr"
+      },
+      {
+        "t": 5.6101,
+        "texto": "ansp"
+      },
+      {
+        "t": 5.6353,
+        "texto": "orta"
+      },
+      {
+        "t": 5.6605,
+        "texto": "dora"
+      },
+      {
+        "t": 5.6856,
+        "texto": " res"
+      },
+      {
+        "t": 5.7107,
+        "texto": "pons"
+      },
+      {
+        "t": 5.7363,
+        "texto": "ável"
+      },
+      {
+        "t": 5.7612,
+        "texto": " pel"
+      },
+      {
+        "t": 5.7865,
+        "texto": "o en"
+      },
+      {
+        "t": 5.8117,
+        "texto": "vio."
+      },
+      {
+        "t": 5.8369,
+        "texto": "\n\nRe"
+      },
+      {
+        "t": 5.862,
+        "texto": "forç"
+      },
+      {
+        "t": 5.8871,
+        "texto": "ando"
+      },
+      {
+        "t": 5.9127,
+        "texto": " o p"
+      },
+      {
+        "t": 5.9378,
+        "texto": "onto"
+      },
+      {
+        "t": 5.9629,
+        "texto": " 4: "
+      },
+      {
+        "t": 5.9879,
+        "texto": "o pr"
+      },
+      {
+        "t": 6.0133,
+        "texto": "azo "
+      },
+      {
+        "t": 6.0385,
+        "texto": "de r"
+      },
+      {
+        "t": 6.0637,
+        "texto": "etor"
+      },
+      {
+        "t": 6.0887,
+        "texto": "no d"
+      },
+      {
+        "t": 6.1138,
+        "texto": "a tr"
+      },
+      {
+        "t": 6.1393,
+        "texto": "ansp"
+      },
+      {
+        "t": 6.1644,
+        "texto": "orta"
+      },
+      {
+        "t": 6.1897,
+        "texto": "dora"
+      },
+      {
+        "t": 6.2151,
+        "texto": " cos"
+      },
+      {
+        "t": 6.2403,
+        "texto": "tuma"
+      },
+      {
+        "t": 6.2656,
+        "texto": " ser"
+      },
+      {
+        "t": 6.2906,
+        "texto": " de "
+      },
+      {
+        "t": 6.3156,
+        "texto": "até "
+      },
+      {
+        "t": 6.3409,
+        "texto": "dois"
+      },
+      {
+        "t": 6.3662,
+        "texto": " dia"
+      },
+      {
+        "t": 6.3915,
+        "texto": "s út"
+      },
+      {
+        "t": 6.4167,
+        "texto": "eis."
+      },
+      {
+        "t": 6.4417,
+        "texto": "\n\nRe"
+      },
+      {
+        "t": 6.4668,
+        "texto": "forç"
+      },
+      {
+        "t": 6.4923,
+        "texto": "ando"
+      },
+      {
+        "t": 6.5176,
+        "texto": " o p"
+      },
+      {
+        "t": 6.5426,
+        "texto": "onto"
+      },
+      {
+        "t": 6.5677,
+        "texto": " 5: "
+      },
+      {
+        "t": 6.5929,
+        "texto": "assi"
+      },
+      {
+        "t": 6.6183,
+        "texto": "m qu"
+      },
+      {
+        "t": 6.6433,
+        "texto": "e ti"
+      },
+      {
+        "t": 6.6685,
+        "texto": "verm"
+      },
+      {
+        "t": 6.694,
+        "texto": "os a"
+      },
+      {
+        "t": 6.7191,
+        "texto": " pos"
+      },
+      {
+        "t": 6.7444,
+        "texto": "ição"
+      },
+      {
+        "t": 6.7696,
+        "texto": " atu"
+      },
+      {
+        "t": 6.7945,
+        "texto": "aliz"
+      },
+      {
+        "t": 6.8199,
+        "texto": "ada,"
+      },
+      {
+        "t": 6.8452,
+        "texto": " voc"
+      },
+      {
+        "t": 6.8701,
+        "texto": "ê re"
+      },
+      {
+        "t": 6.8955,
+        "texto": "cebe"
+      },
+      {
+        "t": 6.9209,
+        "texto": " um "
+      },
+      {
+        "t": 6.946,
+        "texto": "avis"
+      },
+      {
+        "t": 6.971,
+        "texto": "o po"
+      },
+      {
+        "t": 6.9962,
+        "texto": "r e-"
+      },
+      {
+        "t": 7.0218,
+        "texto": "mail"
+      },
+      {
+        "t": 7.0475,
+        "texto": ".\n\nR"
+      },
+      {
+        "t": 7.0728,
+        "texto": "efor"
+      },
+      {
+        "t": 7.0977,
+        "texto": "çand"
+      },
+      {
+        "t": 7.123,
+        "texto": "o o "
+      },
+      {
+        "t": 7.1484,
+        "texto": "pont"
+      },
+      {
+        "t": 7.1736,
+        "texto": "o 1:"
+      },
+      {
+        "t": 7.1989,
+        "texto": " cas"
+      },
+      {
+        "t": 7.2243,
+        "texto": "o o "
+      },
+      {
+        "t": 7.2493,
+        "texto": "pedi"
+      },
+      {
+        "t": 7.2746,
+        "texto": "do s"
+      },
+      {
+        "t": 7.2998,
+        "texto": "eja "
+      },
+      {
+        "t": 7.3252,
+        "texto": "cons"
+      },
+      {
+        "t": 7.3504,
+        "texto": "ider"
+      },
+      {
+        "t": 7.3757,
+        "texto": "ado "
+      },
+      {
+        "t": 7.4008,
+        "texto": "extr"
+      },
+      {
+        "t": 7.426,
+        "texto": "avia"
+      },
+      {
+        "t": 7.451,
+        "texto": "do, "
+      },
+      {
+        "t": 7.4765,
+        "texto": "faze"
+      },
+      {
+        "t": 7.5017,
+        "texto": "mos "
+      },
+      {
+        "t": 7.5268,
+        "texto": "o re"
+      },
+      {
+        "t": 7.5522,
+        "texto": "envi"
+      },
+      {
+        "t": 7.5774,
+        "texto": "o se"
+      },
+      {
+        "t": 7.6024,
+        "texto": "m ne"
+      },
+      {
+        "t": 7.6279,
+        "texto": "nhum"
+      },
+      {
+        "t": 7.6531,
+        "texto": " cus"
+      },
+      {
+        "t": 7.6783,
+        "texto": "to a"
+      },
+      {
+        "t": 7.7034,
+        "texto": "dici"
+      },
+      {
+        "t": 7.7287,
+        "texto": "onal"
+      },
+      {
+        "t": 7.7536,
+        "texto": ".\n\nR"
+      },
+      {
+        "t": 7.7789,
+        "texto": "efor"
+      },
+      {
+        "t": 7.8044,
+        "texto": "çand"
+      },
+      {
+        "t": 7.8297,
+        "texto": "o o "
+      },
+      {
+        "t": 7.8547,
+        "texto": "pont"
+      },
+      {
+        "t": 7.8798,
+        "texto": "o 2:"
+      },
+      {
+        "t": 7.9053,
+        "texto": " se "
+      },
+      {
+        "t": 7.9304,
+        "texto": "pref"
+      },
+      {
+        "t": 7.9558,
+        "texto": "erir"
+      },
+      {
+        "t": 7.9811,
+        "texto": ", ta"
+      },
+      {
+        "t": 8.0059,
+        "texto": "mbém"
+      },
+      {
+        "t": 8.0314,
+        "texto": " é p"
+      },
+      {
+        "t": 8.0568,
+        "texto": "ossí"
+      },
+      {
+        "t": 8.0817,
+        "texto": "vel "
+      },
+      {
+        "t": 8.1071,
+        "texto": "soli"
+      },
+      {
+        "t": 8.1322,
+        "texto": "cita"
+      },
+      {
+        "t": 8.1575,
+        "texto": "r o "
+      },
+      {
+        "t": 8.1829,
+        "texto": "canc"
+      },
+      {
+        "t": 8.2079,
+        "texto": "elam"
+      },
+      {
+        "t": 8.2332,
+        "texto": "ento"
+      },
+      {
+        "t": 8.2586,
+        "texto": " com"
+      },
+      {
+        "t": 8.2838,
+        "texto": " ree"
+      },
+      {
+        "t": 8.3091,
+        "texto": "mbol"
+      },
+      {
+        "t": 8.3342,
+        "texto": "so i"
+      },
+      {
+        "t": 8.3597,
+        "texto": "nteg"
+      },
+      {
+        "t": 8.3848,
+        "texto": "ral."
+      },
+      {
+        "t": 8.4099,
+        "texto": "\n\nRe"
+      },
+      {
+        "t": 8.4352,
+        "texto": "forç"
+      },
+      {
+        "t": 8.4606,
+        "texto": "ando"
+      },
+      {
+        "t": 8.4859,
+        "texto": " o p"
+      },
+      {
+        "t": 8.5109,
+        "texto": "onto"
+      },
+      {
+        "t": 8.5362,
+        "texto": " 3: "
+      },
+      {
+        "t": 8.5614,
+        "texto": "já a"
+      },
+      {
+        "t": 8.5865,
+        "texto": "bri "
+      },
+      {
+        "t": 8.6119,
+        "texto": "uma "
+      },
+      {
+        "t": 8.6371,
+        "texto": "soli"
+      },
+      {
+        "t": 8.662,
+        "texto": "cita"
+      },
+      {
+        "t": 8.6875,
+        "texto": "ção "
+      },
+      {
+        "t": 8.7126,
+        "texto": "de v"
+      },
+      {
+        "t": 8.7381,
+        "texto": "erif"
+      },
+      {
+        "t": 8.763,
+        "texto": "icaç"
+      },
+      {
+        "t": 8.7882,
+        "texto": "ão j"
+      },
+      {
+        "t": 8.8136,
+        "texto": "unto"
+      },
+      {
+        "t": 8.8389,
+        "texto": " à t"
+      },
+      {
+        "t": 8.8642,
+        "texto": "rans"
+      },
+      {
+        "t": 8.8894,
+        "texto": "port"
+      },
+      {
+        "t": 8.9143,
+        "texto": "ador"
+      },
+      {
+        "t": 8.9399,
+        "texto": "a re"
+      },
+      {
+        "t": 8.9649,
+        "texto": "spon"
+      },
+      {
+        "t": 8.9902,
+        "texto": "sáve"
+      },
+      {
+        "t": 9.0153,
+        "texto": "l pe"
+      },
+      {
+        "t": 9.0407,
+        "texto": "lo e"
+      },
+      {
+        "t": 9.066,
+        "texto": "nvio"
+      },
+      {
+        "t": 9.0909,
+        "texto": ".\n\nR"
+      },
+      {
+        "t": 9.1163,
+        "texto": "efor"
+      },
+      {
+        "t": 9.1417,
+        "texto": "çand"
+      },
+      {
+        "t": 9.167,
+        "texto": "o o "
+      },
+      {
+        "t": 9.1918,
+        "texto": "pont"
+      },
+      {
+        "t": 9.2174,
+        "texto": "o 4:"
+      },
+      {
+        "t": 9.2426,
+        "texto": " o p"
+      },
+      {
+        "t": 9.2677,
+        "texto": "razo"
+      },
+      {
+        "t": 9.2929,
+        "texto": " de "
+      },
+      {
+        "t": 9.3183,
+        "texto": "reto"
+      },
+      {
+        "t": 9.3435,
+        "texto": "rno "
+      },
+      {
+        "t": 9.3687,
+        "texto": "da t"
+      },
+      {
+        "t": 9.394,
+        "texto": "rans"
+      },
+      {
+        "t": 9.4191,
+        "texto": "port"
+      },
+      {
+        "t": 9.4445,
+        "texto": "ador"
+      },
+      {
+        "t": 9.4698,
+        "texto": "a co"
+      },
+      {
+        "t": 9.4947,
+        "texto": "stum"
+      },
+      {
+        "t": 9.5201,
+        "texto": "a se"
+      },
+      {
+        "t": 9.5453,
+        "texto": "r de"
+      },
+      {
+        "t": 9.5706,
+        "texto": " até"
+      },
+      {
+        "t": 9.5958,
+        "texto": " doi"
+      },
+      {
+        "t": 9.6209,
+        "texto": "s di"
+      },
+      {
+        "t": 9.6467,
+        "texto": "as ú"
+      },
+      {
+        "t": 9.6712,
+        "texto": "teis"
+      },
+      {
+        "t": 9.6965,
+        "texto": ".\n\nR"
+      },
+      {
+        "t": 9.7216,
+        "texto": "efor"
+      },
+      {
+        "t": 9.7472,
+        "texto": "çand"
+      },
+      {
+        "t": 9.7722,
+        "texto": "o o "
+      },
+      {
+        "t": 9.7975,
+        "texto": "pont"
+      },
+      {
+        "t": 9.8227,
+        "texto": "o 5:"
+      },
+      {
+        "t": 9.848,
+        "texto": " ass"
+      },
+      {
+        "t": 9.8734,
+        "texto": "im q"
+      },
+      {
+        "t": 9.8983,
+        "texto": "ue t"
+      },
+      {
+        "t": 9.9235,
+        "texto": "iver"
+      },
+      {
+        "t": 9.9491,
+        "texto": "mos "
+      },
+      {
+        "t": 9.9741,
+        "texto": "a po"
+      },
+      {
+        "t": 9.9994,
+        "texto": "siçã"
+      },
+      {
+        "t": 10.0247,
+        "texto": "o at"
+      },
+      {
+        "t": 10.0499,
+        "texto": "uali"
+      },
+      {
+        "t": 10.0751,
+        "texto": "zada"
+      },
+      {
+        "t": 10.1003,
+        "texto": ", vo"
+      },
+      {
+        "t": 10.1256,
+        "texto": "cê r"
+      },
+      {
+        "t": 10.1507,
+        "texto": "eceb"
+      },
+      {
+        "t": 10.176,
+        "texto": "e um"
+      },
+      {
+        "t": 10.2009,
+        "texto": " avi"
+      },
+      {
+        "t": 10.2261,
+        "texto": "so p"
+      },
+      {
+        "t": 10.2516,
+        "texto": "or e"
+      },
+      {
+        "t": 10.2768,
+        "texto": "-mai"
+      },
+      {
+        "t": 10.302,
+        "texto": "l.\n\n"
+      },
+      {
+        "t": 10.3273,
+        "texto": "Refo"
+      },
+      {
+        "t": 10.3525,
+        "texto": "rçan"
+      },
+      {
+        "t": 10.3777,
+        "texto": "do o"
+      },
+      {
+        "t": 10.4028,
+        "texto": " pon"
+      },
+      {
+        "t": 10.428,
+        "texto": "to 1"
+      },
+      {
+        "t": 10.4535,
+        "texto": ": ca"
+      },
+      {
+        "t": 10.4785,
+        "texto": "so o"
+      },
+      {
+        "t": 10.5037,
+        "texto": " ped"
+      },
+      {
+        "t": 10.5291,
+        "texto": "ido "
+      },
+      {
+        "t": 10.5542,
+        "texto": "seja"
+      },
+      {
+        "t": 10.5795,
+        "texto": " con"
+      },
+      {
+        "t": 10.6049,
+        "texto": "side"
+      },
+      {
+        "t": 10.6301,
+        "texto": "rado"
+      },
+      {
+        "t": 10.6551,
+        "texto": " ext"
+      },
+      {
+        "t": 10.6805,
+        "texto": "ravi"
+      },
+      {
+        "t": 10.7057,
+        "texto": "ado,"
+      },
+      {
+        "t": 10.7307,
+        "texto": " faz"
+      },
+      {
+        "t": 10.7561,
+        "texto": "emos"
+      },
+      {
+        "t": 10.7814,
+        "texto": " o r"
+      },
+      {
+        "t": 10.8066,
+        "texto": "eenv"
+      },
+      {
+        "t": 10.8316,
+        "texto": "io s"
+      },
+      {
+        "t": 10.8569,
+        "texto": "em n"
+      },
+      {
+        "t": 10.8821,
+        "texto": "enhu"
+      },
+      {
+        "t": 10.9073,
+        "texto": "m cu"
+      },
+      {
+        "t": 10.9326,
+        "texto": "sto "
+      },
+      {
+        "t": 10.9579,
+        "texto": "adic"
+      },
+      {
+        "t": 10.983,
+        "texto": "iona"
+      },
+      {
+        "t": 11.0081,
+        "texto": "l.\n\n"
+      },
+      {
+        "t": 11.0335,
+        "texto": "Refo"
+      },
+      {
+        "t": 11.0588,
+        "texto": "rçan"
+      },
+      {
+        "t": 11.0839,
+        "texto": "do o"
+      },
+      {
+        "t": 11.1091,
+        "texto": " pon"
+      },
+      {
+        "t": 11.1343,
+        "texto": "to 2"
+      },
+      {
+        "t": 11.1598,
+        "texto": ": se"
+      },
+      {
+        "t": 11.185,
+        "texto": " pre"
+      },
+      {
+        "t": 11.2102,
+        "texto": "feri"
+      },
+      {
+        "t": 11.2353,
+        "texto": "r, t"
+      },
+      {
+        "t": 11.2607,
+        "texto": "ambé"
+      },
+      {
+        "t": 11.2859,
+        "texto": "m é "
+      },
+      {
+        "t": 11.311,
+        "texto": "poss"
+      },
+      {
+        "t": 11.3363,
+        "texto": "ível"
+      },
+      {
+        "t": 11.3615,
+        "texto": " sol"
+      },
+      {
+        "t": 11.3867,
+        "texto": "icit"
+      },
+      {
+        "t": 11.4119,
+        "texto": "ar o"
+      },
+      {
+        "t": 11.437,
+        "texto": " can"
+      },
+      {
+        "t": 11.4622,
+        "texto": "cela"
+      },
+      {
+        "t": 11.4876,
+        "texto": "ment"
+      },
+      {
+        "t": 11.5127,
+        "texto": "o co"
+      },
+      {
+        "t": 11.5381,
+        "texto": "m re"
+      },
+      {
+        "t": 11.5632,
+        "texto": "embo"
+      },
+      {
+        "t": 11.5885,
+        "texto": "lso "
+      },
+      {
+        "t": 11.614,
+        "texto": "inte"
+      },
+      {
+        "t": 11.6391,
+        "texto": "gral"
+      },
+      {
+        "t": 11.6643,
+        "texto": ".\n\nR"
+      },
+      {
+        "t": 11.6895,
+        "texto": "efor"
+      },
+      {
+        "t": 11.7146,
+        "texto": "çand"
+      },
+      {
+        "t": 11.7402,
+        "texto": "o o "
+      },
+      {
+        "t": 11.7653,
+        "texto": "pont"
+      },
+      {
+        "t": 11.7906,
+        "texto": "o 3:"
+      },
+      {
+        "t": 11.8156,
+        "texto": " já "
+      },
+      {
+        "t": 11.8408,
+        "texto": "abri"
+      },
+      {
+        "t": 11.8662,
+        "texto": " uma"
+      },
+      {
+        "t": 11.8915,
+        "texto": " sol"
+      },
+      {
+        "t": 11.9167,
+        "texto": "icit"
+      },
+      {
+        "t": 11.9418,
+        "texto": "ação"
+      },
+      {
+        "t": 11.967,
+        "texto": " de "
+      },
+      {
+        "t": 11.9925,
+        "texto": "veri"
+      },
+      {
+        "t": 12.0177,
+        "texto": "fica"
+      },
+      {
+        "t": 12.0426,
+        "texto": "ção "
+      },
+      {
+        "t": 12.068,
+        "texto": "junt"
+      },
+      {
+        "t": 12.0935,
+        "texto": "o à "
+      },
+      {
+        "t": 12.1193,
+        "texto": "tran"
+      },
+      {
+        "t": 12.1445,
+        "texto": "spor"
+      },
+      {
+        "t": 12.1699,
+        "texto": "tado"
+      },
+      {
+        "t": 12.1951,
+        "texto": "ra r"
+      },
+      {
+        "t": 12.2205,
+        "texto": "espo"
+      },
+      {
+        "t": 12.2456,
+        "texto": "nsáv"
+      },
+      {
+        "t": 12.2716,
+        "texto": "el p"
+      },
+      {
+        "t": 12.2966,
+        "texto": "elo "
+      },
+      {
+        "t": 12.3216,
+        "texto": "envi"
+      },
+      {
+        "t": 12.3467,
+        "texto": "o.\n\n"
+      },
+      {
+        "t": 12.3719,
+        "texto": "Refo"
+      },
+      {
+        "t": 12.3971,
+        "texto": "rçan"
+      },
+      {
+        "t": 12.4223,
+        "texto": "do o"
+      },
+      {
+        "t": 12.4476,
+        "texto": " pon"
+      },
+      {
+        "t": 12.4729,
+        "texto": "to 4"
+      },
+      {
+        "t": 12.498,
+        "texto": ": o "
+      },
+      {
+        "t": 12.5232,
+        "texto": "praz"
+      },
+      {
+        "t": 12.5488,
+        "texto": "o de"
+      },
+      {
+        "t": 12.5737,
+        "texto": " ret"
+      },
+      {
+        "t": 12.5989,
+        "texto": "orno"
+      },
+      {
+        "t": 12.6243,
+        "texto": " da "
+      },
+      {
+        "t": 12.6494,
+        "texto": "tran"
+      },
+      {
+        "t": 12.6748,
+        "texto": "spor"
+      },
+      {
+        "t": 12.7,
+        "texto": "tado"
+      },
+      {
+        "t": 12.7253,
+        "texto": "ra c"
+      },
+      {
+        "t": 12.7504,
+        "texto": "ostu"
+      },
+      {
+        "t": 12.7758,
+        "texto": "ma s"
+      },
+      {
+        "t": 12.8012,
+        "texto": "er d"
+      },
+      {
+        "t": 12.826,
+        "texto": "e at"
+      },
+      {
+        "t": 12.8515,
+        "texto": "é do"
+      },
+      {
+        "t": 12.8768,
+        "texto": "is d"
+      },
+      {
+        "t": 12.9019,
+        "texto": "ias "
+      },
+      {
+        "t": 12.9271,
+        "texto": "útei"
+      },
+      {
+        "t": 12.9523,
+        "texto": "s.\n\n"
+      },
+      {
+        "t": 12.9778,
+        "texto": "Refo"
+      },
+      {
+        "t": 13.0029,
+        "texto": "rçan"
+      },
+      {
+        "t": 13.0281,
+        "texto": "do o"
+      },
+      {
+        "t": 13.0536,
+        "texto": " pon"
+      },
+      {
+        "t": 13.0785,
+        "texto": "to 5"
+      },
+      {
+        "t": 13.1037,
+        "texto": ": as"
+      },
+      {
+        "t": 13.1293,
+        "texto": "sim "
+      },
+      {
+        "t": 13.1543,
+        "texto": "que "
+      },
+      {
+        "t": 13.1796,
+        "texto": "tive"
+      },
+      {
+        "t": 13.205,
+        "texto": "rmos"
+      },
+      {
+        "t": 13.23,
+        "texto": " a p"
+      },
+      {
+        "t": 13.2553,
+        "texto": "osiç"
+      },
+      {
+        "t": 13.2807,
+        "texto": "ão a"
+      },
+      {
+        "t": 13.3058,
+        "texto": "tual"
+      },
+      {
+        "t": 13.3311,
+        "texto": "izad"
+      },
+      {
+        "t": 13.3566,
+        "texto": "a, v"
+      },
+      {
+        "t": 13.3817,
+        "texto": "ocê "
+      },
+      {
+        "t": 13.4069,
+        "texto": "rece"
+      },
+      {
+        "t": 13.432,
+        "texto": "be u"
+      },
+      {
+        "t": 13.4574,
+        "texto": "m av"
+      },
+      {
+        "t": 13.4827,
+        "texto": "iso "
+      },
+      {
+        "t": 13.5081,
+        "texto": "por "
+      },
+      {
+        "t": 13.5334,
+        "texto": "e-ma"
+      },
+      {
+        "t": 13.5586,
+        "texto": "il.\n"
+      },
+      {
+        "t": 13.5838,
+        "texto": "\nRef"
+      },
+      {
+        "t": 13.6093,
+        "texto": "orça"
+      },
+      {
+        "t": 13.6344,
+        "texto": "ndo "
+      },
+      {
+        "t": 13.6595,
+        "texto": "o po"
+      },
+      {
+        "t": 13.685,
+        "texto": "nto "
+      },
+      {
+        "t": 13.7101,
+        "texto": "1: c"
+      },
+      {
+        "t": 13.7351,
+        "texto": "aso "
+      },
+      {
+        "t": 13.7603,
+        "texto": "o pe"
+      },
+      {
+        "t": 13.7856,
+        "texto": "dido"
+      },
+      {
+        "t": 13.8108,
+        "texto": " sej"
+      },
+      {
+        "t": 13.8362,
+        "texto": "a co"
+      },
+      {
+        "t": 13.8613,
+        "texto": "nsid"
+      },
+      {
+        "t": 13.8868,
+        "texto": "erad"
+      },
+      {
+        "t": 13.912,
+        "texto": "o ex"
+      },
+      {
+        "t": 13.9371,
+        "texto": "trav"
+      },
+      {
+        "t": 13.9626,
+        "texto": "iado"
+      },
+      {
+        "t": 13.9877,
+        "texto": ", fa"
+      },
+      {
+        "t": 14.013,
+        "texto": "zemo"
+      },
+      {
+        "t": 14.0405,
+        "texto": "s o "
+      },
+      {
+        "t": 14.0637,
+        "texto": "reen"
+      },
+      {
+        "t": 14.089,
+        "texto": "vio "
+      },
+      {
+        "t": 14.1143,
+        "texto": "sem "
+      },
+      {
+        "t": 14.1393,
+        "texto": "nenh"
+      },
+      {
+        "t": 14.1648,
+        "texto": "um c"
+      },
+      {
+        "t": 14.1902,
+        "texto": "usto"
+      },
+      {
+        "t": 14.2152,
+        "texto": " adi"
+      },
+      {
+        "t": 14.2405,
+        "texto": "cion"
+      },
+      {
+        "t": 14.2657,
+        "texto": "al.\n"
+      },
+      {
+        "t": 14.2912,
+        "texto": "\nRef"
+      },
+      {
+        "t": 14.3163,
+        "texto": "orça"
+      },
+      {
+        "t": 14.3415,
+        "texto": "ndo "
+      },
+      {
+        "t": 14.3668,
+        "texto": "o po"
+      },
+      {
+        "t": 14.3921,
+        "texto": "nto "
+      },
+      {
+        "t": 14.4175,
+        "texto": "2: s"
+      },
+      {
+        "t": 14.4425,
+        "texto": "e pr"
+      },
+      {
+        "t": 14.4677,
+        "texto": "efer"
+      },
+      {
+        "t": 14.4928,
+        "texto": "ir, "
+      },
+      {
+        "t": 14.5181,
+        "texto": "tamb"
+      },
+      {
+        "t": 14.5436,
+        "texto": "ém é"
+      },
+      {
+        "t": 14.5687,
+        "texto": " pos"
+      },
+      {
+        "t": 14.594,
+        "texto": "síve"
+      },
+      {
+        "t": 14.6192,
+        "texto": "l so"
+      },
+      {
+        "t": 14.6445,
+        "texto": "lici"
+      },
+      {
+        "t": 14.6696,
+        "texto": "tar "
+      },
+      {
+        "t": 14.695,
+        "texto": "o ca"
+      },
+      {
+        "t": 14.7204,
+        "texto": "ncel"
+      },
+      {
+        "t": 14.7454,
+        "texto": "amen"
+      },
+      {
+        "t": 14.7708,
+        "texto": "to c"
+      },
+      {
+        "t": 14.7962,
+        "texto": "om r"
+      },
+      {
+        "t": 14.8214,
+        "texto": "eemb"
+      },
+      {
+        "t": 14.8463,
+        "texto": "olso"
+      },
+      {
+        "t": 14.8715,
+        "texto": " int"
+      },
+      {
+        "t": 14.897,
+        "texto": "egra"
+      },
+      {
+        "t": 14.9224,
+        "texto": "l.\n\n"
+      },
+      {
+        "t": 14.9477,
+        "texto": "Refo"
+      },
+      {
+        "t": 14.9727,
+        "texto": "rçan"
+      },
+      {
+        "t": 14.9981,
+        "texto": "do o"
+      },
+      {
+        "t": 15.0234,
+        "texto": " pon"
+      },
+      {
+        "t": 15.0485,
+        "texto": "to 3"
+      },
+      {
+        "t": 15.0738,
+        "texto": ": já"
+      },
+      {
+        "t": 15.099,
+        "texto": " abr"
+      },
+      {
+        "t": 15.1243,
+        "texto": "i um"
+      },
+      {
+        "t": 15.1495,
+        "texto": "a so"
+      },
+      {
+        "t": 15.1747,
+        "texto": "lici"
+      },
+      {
+        "t": 15.2001,
+        "texto": "taçã"
+      },
+      {
+        "t": 15.2253,
+        "texto": "o de"
+      },
+      {
+        "t": 15.2503,
+        "texto": " ver"
+      },
+      {
+        "t": 15.2758,
+        "texto": "ific"
+      },
+      {
+        "t": 15.3012,
+        "texto": "ação"
+      },
+      {
+        "t": 15.3262,
+        "texto": " jun"
+      },
+      {
+        "t": 15.3515,
+        "texto": "to à"
+      },
+      {
+        "t": 15.3767,
+        "texto": " tra"
+      },
+      {
+        "t": 15.402,
+        "texto": "nspo"
+      },
+      {
+        "t": 15.4274,
+        "texto": "rtad"
+      },
+      {
+        "t": 15.4524,
+        "texto": "ora "
+      },
+      {
+        "t": 15.4778,
+        "texto": "resp"
+      },
+      {
+        "t": 15.5029,
+        "texto": "onsá"
+      },
+      {
+        "t": 15.5285,
+        "texto": "vel "
+      },
+      {
+        "t": 15.5537,
+        "texto": "pelo"
+      },
+      {
+        "t": 15.5788,
+        "texto": " env"
+      },
+      {
+        "t": 15.6043,
+        "texto": "io.\n"
+      },
+      {
+        "t": 15.6296,
+        "texto": "\nFic"
+      },
+      {
+        "t": 15.6548,
+        "texto": "o à "
+      },
+      {
+        "t": 15.68,
+        "texto": "disp"
+      },
+      {
+        "t": 15.7053,
+        "texto": "osiç"
+      },
+      {
+        "t": 15.7307,
+        "texto": "ão p"
+      },
+      {
+        "t": 15.7556,
+        "texto": "ara "
+      },
+      {
+        "t": 15.7807,
+        "texto": "qual"
+      },
+      {
+        "t": 15.806,
+        "texto": "quer"
+      },
+      {
+        "t": 15.8314,
+        "texto": " out"
+      },
+      {
+        "t": 15.8567,
+        "texto": "ra d"
+      },
+      {
+        "t": 15.882,
+        "texto": "úvid"
+      },
+      {
+        "t": 15.9074,
+        "texto": "a. U"
+      },
+      {
+        "t": 15.9326,
+        "texto": "m ab"
+      },
+      {
+        "t": 15.9578,
+        "texto": "raço"
+      },
+      {
+        "t": 15.9828,
+        "texto": ", eq"
+      },
+      {
+        "t": 16.0084,
+        "texto": "uipe"
+      },
+      {
+        "t": 16.0336,
+        "texto": " de "
+      },
+      {
+        "t": 16.0586,
+        "texto": "aten"
+      },
+      {
+        "t": 16.0838,
+        "texto": "dime"
+      },
+      {
+        "t": 16.1093,
+        "texto": "nto."
+      }
+    ],
+    "corpo_erro": null,
+    "eventos_apos_terminal": 0,
+    "x_accel_buffering": null,
+    "n_chunks": 606,
+    "texto": "Olá! Sinto muito pelo transtorno com a entrega do seu pedido.\n\nCaso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nSe preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nJá abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nO prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nAssim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nReforçando o ponto 4: o prazo de retorno da transportadora costuma ser de até dois dias úteis.\n\nReforçando o ponto 5: assim que tivermos a posição atualizada, você recebe um aviso por e-mail.\n\nReforçando o ponto 1: caso o pedido seja considerado extraviado, fazemos o reenvio sem nenhum custo adicional.\n\nReforçando o ponto 2: se preferir, também é possível solicitar o cancelamento com reembolso integral.\n\nReforçando o ponto 3: já abri uma solicitação de verificação junto à transportadora responsável pelo envio.\n\nFico à disposição para qualquer outra dúvida. Um abraço, equipe de atendimento.",
+    "total_s": 16.1482,
+    "proporcao": 0.0523,
+    "intervalo_entre_chunks_s": {
+      "min": 0.0214,
+      "max": 0.0275,
+      "media": 0.0252
+    },
+    "espalhamento_s": 15.2653,
+    "chamadas": [
+      {
+        "ts": "2026-11-28T10:43:35.216+00:00",
+        "provider": "anthropic",
+        "model": "claude-fake-large",
+        "task": "suggest",
+        "stream": true,
+        "status": 200,
+        "input_tokens": 19,
+        "output_tokens": 606,
+        "duration_ms": 16097
+      }
+    ]
+  },
+  "execucoes": [
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8439,
+      "primeiro_trecho_s": 0.844,
+      "terminal": "end",
+      "terminal_s": 16.148,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1482,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1482,
+      "proporcao": 0.0523,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0214,
+        "max": 0.0275,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2653,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:43:35.216+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16097
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.844,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8654,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8907,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0586,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0838,
+          "texto": "dime"
+        },
+        {
+          "t": 16.1093,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8151,
+      "primeiro_trecho_s": 0.8152,
+      "terminal": "end",
+      "terminal_s": 16.1294,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1297,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1297,
+      "proporcao": 0.0505,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0234,
+        "max": 0.0266,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2751,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:43:52.347+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16103
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8152,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8386,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.864,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0401,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0653,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0903,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8171,
+      "primeiro_trecho_s": 0.8172,
+      "terminal": "end",
+      "terminal_s": 16.1213,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1218,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1218,
+      "proporcao": 0.0507,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0228,
+        "max": 0.0272,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2652,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:44:09.486+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16094
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8172,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.84,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8654,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0316,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0572,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0824,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8187,
+      "primeiro_trecho_s": 0.8188,
+      "terminal": "end",
+      "terminal_s": 16.1294,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1297,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1297,
+      "proporcao": 0.0508,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0211,
+        "max": 0.0295,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2723,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:44:26.617+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16101
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8188,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8419,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8673,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0407,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0658,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0911,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.828,
+      "primeiro_trecho_s": 0.8281,
+      "terminal": "end",
+      "terminal_s": 16.1355,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1358,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1358,
+      "proporcao": 0.0513,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0225,
+        "max": 0.0263,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2682,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:44:43.762+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16098
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8281,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8506,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.876,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0462,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0713,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0963,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8176,
+      "primeiro_trecho_s": 0.8177,
+      "terminal": "end",
+      "terminal_s": 16.124,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1242,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1242,
+      "proporcao": 0.0507,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0226,
+        "max": 0.0282,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2679,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:45:00.896+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16098
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8177,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8405,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8656,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0354,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0605,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0856,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.817,
+      "primeiro_trecho_s": 0.8171,
+      "terminal": "end",
+      "terminal_s": 16.1149,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1152,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1152,
+      "proporcao": 0.0507,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0233,
+        "max": 0.0264,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.259,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:45:18.027+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16088
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8171,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8404,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8658,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0255,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0508,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0761,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8152,
+      "primeiro_trecho_s": 0.8153,
+      "terminal": "end",
+      "terminal_s": 16.1234,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1236,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1236,
+      "proporcao": 0.0506,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0228,
+        "max": 0.0278,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2704,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:45:35.150+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16098
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8153,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8388,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8642,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0347,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0599,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0857,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8208,
+      "primeiro_trecho_s": 0.8209,
+      "terminal": "end",
+      "terminal_s": 16.1273,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1275,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1275,
+      "proporcao": 0.0509,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0002,
+        "max": 0.4393,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2679,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:45:52.277+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16096
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8209,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8441,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8694,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0384,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0636,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0888,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8172,
+      "primeiro_trecho_s": 0.8173,
+      "terminal": "end",
+      "terminal_s": 16.1132,
+      "terminal_data": {
+        "ticket_id": "TK-00042"
+      },
+      "fechamento_s": 16.1134,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 606,
+      "total_s": 16.1134,
+      "proporcao": 0.0507,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0229,
+        "max": 0.0267,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.2572,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:46:09.410+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 19,
+          "output_tokens": 606,
+          "duration_ms": 16087
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8173,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8402,
+          "texto": " Sin"
+        },
+        {
+          "t": 0.8654,
+          "texto": "to m"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.0239,
+          "texto": "aten"
+        },
+        {
+          "t": 16.0491,
+          "texto": "dime"
+        },
+        {
+          "t": 16.0745,
+          "texto": "nto."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 606,
+        "end": 1
+      },
+      "caracteres": 2424
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8176,
+      "primeiro_trecho_s": 0.8177,
+      "terminal": "end",
+      "terminal_s": 16.2009,
+      "terminal_data": {
+        "ticket_id": "TK-00100"
+      },
+      "fechamento_s": 16.2013,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 609,
+      "total_s": 16.2013,
+      "proporcao": 0.0505,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0229,
+        "max": 0.0261,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.3447,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:46:26.542+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 16,
+          "output_tokens": 609,
+          "duration_ms": 16174
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8177,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8406,
+          "texto": " Ent"
+        },
+        {
+          "t": 0.866,
+          "texto": "endo"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.1119,
+          "texto": "tend"
+        },
+        {
+          "t": 16.1372,
+          "texto": "imen"
+        },
+        {
+          "t": 16.1624,
+          "texto": "to."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 609,
+        "end": 1
+      },
+      "caracteres": 2435
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8164,
+      "primeiro_trecho_s": 0.8165,
+      "terminal": "end",
+      "terminal_s": 16.2001,
+      "terminal_data": {
+        "ticket_id": "TK-00100"
+      },
+      "fechamento_s": 16.2004,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 609,
+      "total_s": 16.2004,
+      "proporcao": 0.0504,
+      "intervalo_entre_chunks_s": {
+        "min": 0.023,
+        "max": 0.0265,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.344,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:46:43.749+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 16,
+          "output_tokens": 609,
+          "duration_ms": 16173
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8165,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.8395,
+          "texto": " Ent"
+        },
+        {
+          "t": 0.8647,
+          "texto": "endo"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.1101,
+          "texto": "tend"
+        },
+        {
+          "t": 16.1355,
+          "texto": "imen"
+        },
+        {
+          "t": 16.1605,
+          "texto": "to."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 609,
+        "end": 1
+      },
+      "caracteres": 2435
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "headers_s": 0.8255,
+      "primeiro_trecho_s": 0.8256,
+      "terminal": "end",
+      "terminal_s": 16.2074,
+      "terminal_data": {
+        "ticket_id": "TK-00100"
+      },
+      "fechamento_s": 16.2078,
+      "comentarios": 0,
+      "corpo_erro": null,
+      "eventos_apos_terminal": 0,
+      "x_accel_buffering": null,
+      "n_chunks": 609,
+      "total_s": 16.2078,
+      "proporcao": 0.0509,
+      "intervalo_entre_chunks_s": {
+        "min": 0.0221,
+        "max": 0.0285,
+        "media": 0.0252
+      },
+      "espalhamento_s": 15.3427,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T10:47:00.969+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "suggest",
+          "stream": true,
+          "status": 200,
+          "input_tokens": 16,
+          "output_tokens": 609,
+          "duration_ms": 16171
+        }
+      ],
+      "primeiros_chunks": [
+        {
+          "t": 0.8256,
+          "texto": "Olá!"
+        },
+        {
+          "t": 0.849,
+          "texto": " Ent"
+        },
+        {
+          "t": 0.8742,
+          "texto": "endo"
+        }
+      ],
+      "ultimos_chunks": [
+        {
+          "t": 16.1176,
+          "texto": "tend"
+        },
+        {
+          "t": 16.143,
+          "texto": "imen"
+        },
+        {
+          "t": 16.1683,
+          "texto": "to."
+        }
+      ],
+      "eventos_por_tipo": {
+        "message": 609,
+        "end": 1
+      },
+      "caracteres": 2435
+    }
+  ]
+}

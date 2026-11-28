@@ -7,6 +7,10 @@ pytest-xdist) e cada teste começa e termina com o provider resetado.
 Cuidado com cadeias órfãs: quando a app desiste no prazo, o gateway continua a cadeia por
 conta própria (o LiteLLM não tem deadline por requisição). Por isso `calls(feature)` filtra
 pela tarefa da feature e os testes que criam órfãos esperam a cadeia terminar.
+
+Desde o Passo 14 a F2 responde em SSE: `run()` devolve, para ela, um `StreamedReply` cujo
+`json()` é o resultado lógico (trechos concatenados + ticket_id do `end`), comparável com o
+golden master como antes.
 """
 
 import json
@@ -96,7 +100,7 @@ class Stack:
         route, default, *_ = FEATURES[feature]
         start = time.monotonic()
         response = self.edge.post(route, json=body or default)
-        return response, time.monotonic() - start
+        return delivered(response), time.monotonic() - start
 
     def wait_chain_end(self, feature: str, expected_calls: int, limit: float) -> None:
         """Espera a cadeia órfã do gateway registrar `expected_calls` chamadas (ou o limite)."""
@@ -120,6 +124,42 @@ class Stack:
         self.fail(model, mode)
         request.join()
         return result[0]
+
+
+class StreamedReply:
+    """Resposta SSE da F2 (Passo 14) vista pelo resultado lógico, para os testes anteriores.
+
+    Desde o Passo 14 a F2 entrega `data: {"chunk": ...}` em ordem e um evento terminal
+    (`end` ou `error`). Os testes de resiliência e fallback continuam comparando o RESULTADO
+    de negócio: `json()` devolve {"ticket_id", "suggestion"} com os trechos concatenados,
+    e só existe se o fluxo terminou com `end`. Erros antes do 1º trecho continuam sendo
+    JSON com status de erro e não passam por aqui.
+    """
+
+    def __init__(self, response: httpx.Response) -> None:
+        self.response, self.status_code, self.headers = response, response.status_code, response.headers
+        self.text = response.text
+        self.chunks: list[str] = []
+        self.terminal: tuple[str, dict] | None = None
+        for block in filter(None, self.text.split("\n\n")):
+            fields = dict(line.split(": ", 1) for line in block.split("\n"))
+            data = json.loads(fields["data"])
+            assert self.terminal is None, "evento depois do terminal"
+            if "event" in fields:
+                self.terminal = (fields["event"], data)
+            else:
+                self.chunks.append(data["chunk"])
+
+    def json(self) -> dict:
+        assert self.terminal is not None and self.terminal[0] == "end", self.terminal
+        return {"ticket_id": self.terminal[1]["ticket_id"], "suggestion": "".join(self.chunks)}
+
+
+def delivered(response: httpx.Response):
+    """A resposta como o teste a compara: SSE da F2 vira StreamedReply; o resto, intacto."""
+    if response.headers.get("content-type", "").startswith("text/event-stream"):
+        return StreamedReply(response)
+    return response
 
 
 @pytest.fixture(scope="session")

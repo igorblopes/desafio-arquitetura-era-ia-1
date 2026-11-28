@@ -1,0 +1,14 @@
+{
+  "gerado_em": "2026-11-28T11:11:13.867+00:00",
+  "borda": "http://host.docker.internal:8000",
+  "rotulo": "credencial-invalida",
+  "status": 502,
+  "content_type": "application/json",
+  "corpo": "{\"detail\":\"A requisição ao modelo foi recusada.\",\"code\":\"model_rejected\"}",
+  "headers_s": 0.0194,
+  "total_s": 0.0195,
+  "eventos": [],
+  "chamadas_antes": 7,
+  "chamadas_depois": 7,
+  "chamadas_novas": []
+}

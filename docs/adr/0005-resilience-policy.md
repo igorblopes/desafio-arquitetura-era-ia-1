@@ -127,3 +127,20 @@ Com a governança do [ADR 0010](0010-gateway-governance.md), a classificação d
 - Ninguém repete recusa de governança: elas acontecem antes do router (onde moram retry e fallback) e a app continua com `max_retries=0`. Evidência: `/admin/calls` sem nenhuma chamada nova com o primário e a cadeia inteira em `500` (`docs/governanca/evidencias/04` e `07`).
 - O status sozinho não basta: o `429` do limitador do gateway e o `429` de um provider ao fim da cadeia têm o mesmo status e o mesmo `type`. O adapter decide pelo `type` e pelo início da mensagem (`tests/governance/test_governance_resilience.py`).
 - Contabilização das tentativas: tentativa que falhou sem `usage` custa 0 no gateway; o RPM conta a requisição lógica (1), não as tentativas físicas (até 4).
+
+## Revisão no Passo 14 (2026-11-28)
+
+Com a F2 em streaming ([ADR 0011](0011-execution-modes.md)), "quanto esperar" deixou de ser uma pergunta sobre a resposta inteira. Num fluxo, o tempo total depende do tamanho do texto (~16 s legítimos), e o que precisa de limite é o **silêncio**: o nginx da borda mede 30 s **sem bytes**, não a duração da resposta. O texto acima e as revisões anteriores continuam valendo para F1, F3 e F4.
+
+| Limite | Onde | Valor | Antes (síncrono) | Fundamento |
+|---|---|---|---|---|
+| Silêncio por tentativa | gateway, `stream_timeout` nos destinos da F2 | 4 s (`large`), 2 s (`mini`) | `timeout: 20` total por tentativa | 1º token normal 0,8 s / 0,3 s; entre tokens 25 ms. Sem `stream_timeout`, o LiteLLM usa o `timeout` (20 s) como limite de silêncio e o primário travado só migrava aos 20,8 s (`docs/streaming/evidencias/03a` x `03b`) |
+| Silêncio na app | `config.GATEWAY_STREAM_IDLE_SECONDS` (timeout de leitura do httpx) | 15 s | prazo global de 25 s | cobre a cadeia inteira antes do 1º trecho (4 + 4 + 2 s, ou 500, 500 com pausas + travamentos ≈ 12,5 s), abaixo dos 30 s da borda |
+| 1º trecho na app | `GATEWAY_STREAM_FIRST_CONTENT_SECONDS` | 15 s | — | não depende de o gateway segurar os cabeçalhos: bytes sem texto não estendem a espera |
+| Total na app | `GATEWAY_STREAM_TOTAL_SECONDS` | 60 s | — | `max_tokens` 2.000 a 40 tokens/s ≈ 51 s: nunca corta uma geração legítima, mas um fluxo que nunca termina é encerrado com `event: error` |
+| Retry | gateway | primário 1× em `500`/`503`, **só antes do 1º trecho** | igual | depois do 1º trecho o LiteLLM não repete nem troca de destino (lido em `router.py::_acompletion_streaming_iterator` e confirmado com `midstream_error`: 1 chamada) |
+
+- O requisito de 15 s do enunciado é das features síncronas sob travamento; não foi aplicado à duração de um fluxo legítimo. Com tudo travado, a F2 responde `503 model_timeout` em 10,06 s, antes de qualquer `200`.
+- Nenhum timeout é contado do início da resposta inteira: um corte assim interromperia uma geração saudável que ainda está entregando texto.
+- Sem heartbeat: o maior silêncio legítimo (~10 s, antes do 1º trecho) já cabe na borda, e um heartbeat esconderia o travamento que o limite de silêncio precisa detectar.
+- A cadeia órfã do Passo 11 deixou de existir na F2: o gateway termina a cadeia (10 s) antes do limite de silêncio da app (15 s).

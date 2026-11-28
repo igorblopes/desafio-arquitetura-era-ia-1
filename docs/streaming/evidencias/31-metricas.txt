@@ -1,0 +1,39 @@
+component                     ca  ce     i     a     d  classes  zona-de-dor
+adapters.gateway               1   2  0.67  0.00  0.33  0/1      -
+classification                 1   2  0.67  0.00  0.33  0/0      -
+config                         3   0  0.00  0.00  1.00  0/0      SIM
+extraction                     1   2  0.67  0.00  0.33  0/0      -
+main                           0   8  1.00  0.00  0.00  0/0      -
+ports                          7   0  0.00  0.67  0.33  2/3      -
+report                         1   4  0.80  0.00  0.20  0/0      -
+schemas                        5   0  0.00  0.00  1.00  0/6      SIM
+sse                            1   1  0.50  0.00  0.50  0/0      -
+suggestion                     1   2  0.67  0.00  0.33  0/0      -
+tickets                        1   1  0.50  0.00  0.50  0/0      -
+
+arestas (22):
+  adapters.gateway -> config
+  adapters.gateway -> ports
+  classification -> ports
+  classification -> schemas
+  extraction -> ports
+  extraction -> schemas
+  main -> adapters.gateway
+  main -> classification
+  main -> extraction
+  main -> ports
+  main -> report
+  main -> schemas
+  main -> sse
+  main -> suggestion
+  report -> config
+  report -> ports
+  report -> schemas
+  report -> tickets
+  sse -> ports
+  suggestion -> ports
+  suggestion -> schemas
+  tickets -> config
+soma Ca = 22, soma Ce = 22 (ok)
+
+CSV: docs/streaming/metricas/streaming-step-14.csv

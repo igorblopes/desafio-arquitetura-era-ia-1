@@ -7,9 +7,9 @@ Fork de trabalho do desafio **Arquitetura na Era da IA** (Full Cycle). O enuncia
 
 ## Visão geral
 
-O helpdesk tem quatro funcionalidades de IA, todas síncronas: classificação de tickets (F1), sugestão de resposta (F2), relatório de temas (F3) e extração de dados do pedido (F4). A aplicação é **desacoplada** dos providers (Passo 09, tag `v2-decoupled`), **resiliente** a falha de provider (timeout, retry e fallback, Passos 10 e 11) e **governada** no gateway (Passo 12): consome com uma chave virtual própria, com preço por modelo, orçamento e limite de requisições aplicados antes do provider:
+O helpdesk tem quatro funcionalidades de IA: classificação de tickets (F1) e extração de dados do pedido (F4), síncronas; sugestão de resposta (F2), entregue em **streaming SSE** desde o Passo 14; e relatório de temas (F3), ainda síncrono até o Passo 15. A aplicação é **desacoplada** dos providers (Passo 09, tag `v2-decoupled`), **resiliente** a falha de provider (timeout, retry e fallback, Passos 10 e 11) e **governada** no gateway (Passo 12): consome com uma chave virtual própria, com preço por modelo, orçamento e limite de requisições aplicados antes do provider:
 
-- cada feature pede uma **capacidade lógica** (`ticket-classification`, `reply-suggestion`, `topics-report`, `order-extraction`) por um contrato de uma operação, `ports.LanguageModel.complete(capability, prompt)`;
+- cada feature pede uma **capacidade lógica** (`ticket-classification`, `reply-suggestion`, `topics-report`, `order-extraction`) por um contrato pequeno: `ports.LanguageModel.complete(capability, prompt)` (texto inteiro, F1/F3/F4) ou `ports.StreamingLanguageModel.stream(capability, prompt)` (trechos em ordem, F2);
 - um único adapter (`app/helpdesk/adapters/gateway.py`) fala com o **AI Gateway** (LiteLLM Proxy, serviço `gateway`), e só `main.py` o conhece;
 - modelos físicos, chaves dos providers, `max_tokens` e preços ficam no gateway (`gateway/config.yaml`); o serviço `app` recebe só `GATEWAY_URL` e `GATEWAY_API_KEY`, que é a chave virtual `helpdesk-app` (nunca a master key).
 
@@ -33,7 +33,8 @@ flowchart LR
 |---|---|
 | contratos de sucesso da v1 preservados (32 testes, OpenAPI idêntico) | deadline da cadeia dentro do gateway (cadeia órfã, ver ADR 0006) |
 | todas as chamadas pelo gateway, com capacidades lógicas | alta disponibilidade do gateway e contadores compartilhados (Redis) |
-| troca de modelo só na configuração do gateway | streaming da sugestão (Passo 14) |
+| troca de modelo só na configuração do gateway | cancelamento da geração no provider quando o atendente desiste |
+| streaming SSE de ponta a ponta na F2, 1º trecho em 0,82 s ([ADR 0011](docs/adr/0011-execution-modes.md)) | |
 | credenciais dos providers fora da aplicação; timeout, retry limitado e backoff ([ADR 0005](docs/adr/0005-resilience-policy.md)) | relatório mensal assíncrono (Passo 15) |
 | fallback técnico nas 4 capacidades e mini só na F1/F2 ([ADR 0006](docs/adr/0006-fallback-policy.md)) | |
 | chave virtual por consumidor, preço dos 4 modelos, orçamento e RPM com recusa antes do provider ([ADR 0010](docs/adr/0010-gateway-governance.md)) | |
@@ -249,6 +250,56 @@ docker run --rm -v "${PWD}:/w" -w /w python:3.12-slim \
 
 Modos de falha e consulta manual: `curl -s -X POST localhost:8090/admin/failures -H "Content-Type: application/json" -d '{"provider": "openai", "model": "gpt-fake-large", "mode": "timeout"}'`, depois `curl -s "localhost:8090/admin/calls?last=10"` e, sempre no fim, `curl -s -X POST localhost:8090/admin/reset`. Relatório: [docs/execucao/relatorio-execucao.md](docs/execucao/relatorio-execucao.md).
 
+### 10. Testar o streaming da F2 (Passo 14)
+
+Os testes de streaming ficam em `tests/execution/test_streaming_*.py` (contrato SSE, latência, falhas e governança pela borda e pelo gateway real; serialização, EOF sem conclusão e silêncio no meio do texto em processo). Rodam junto com a suíte do Passo 13 (comando da seção 9, ~7 min no total) ou sozinhos:
+
+```bash
+docker run --rm -v "${PWD}:/w" -w /w -e PYTHONDONTWRITEBYTECODE=1 \
+  -e HELPDESK_BASE_URL=http://host.docker.internal:8000 -e PROVIDER_ADMIN_URL=http://host.docker.internal:8090 \
+  -e GATEWAY_URL=http://host.docker.internal:4000 python:3.12-slim \
+  sh -c "pip install -q -r tests/execution/requirements.txt && python -m pytest tests/execution -v -p no:cacheprovider -k streaming"
+```
+
+Resultado esperado: `32 passed`. Demonstração e medição (o Passo 14 não precisa de Python no host):
+
+```bash
+# 1. provider em modo normal
+curl -s -X POST http://localhost:8090/admin/reset
+
+# 2. o texto chegando aos poucos pela borda (-N: sem buffer de saída no próprio curl)
+curl -N -sS -i -X POST http://localhost:8000/tickets/reply-suggestion \
+  -H "Content-Type: application/json" \
+  -d '{"ticket_id": "TK-00042", "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"}'
+
+# 3. medição numérica: headers, 1º trecho útil, intervalos, evento terminal, total, proporção
+docker run --rm -v "${PWD}:/w" -w /w -e HELPDESK_BASE_URL=http://host.docker.internal:8000 \
+  python:3.12-slim sh -c "pip install -q httpx && python docs/streaming/medir_sse.py"
+
+# 4. falha no meio da geração: parte do texto, depois event: error e fim do fluxo
+curl -s -X POST http://localhost:8090/admin/failures -H "Content-Type: application/json" \
+  -d '{"provider": "anthropic", "model": "claude-fake-large", "mode": "midstream_error"}'
+curl -N -sS -X POST http://localhost:8000/tickets/reply-suggestion \
+  -H "Content-Type: application/json" \
+  -d '{"ticket_id": "TK-00042", "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"}'
+
+# 5. chamadas físicas (stream: true; no midstream, status 500 e output_tokens null) e restauração
+curl -s "http://localhost:8090/admin/calls?last=5"
+curl -s -X POST http://localhost:8090/admin/reset
+```
+
+Experimentos com evidência em JSON (`docs/streaming/evidencias/`), um por vez, dentro da rede do compose para medir cada fronteira (provider, gateway, adapter, app e borda):
+
+```bash
+# baseline | provider | gateway | normal | fronteiras | integridade | fallback-500 | timeout | slow |
+# midstream | larges-500 | tudo-500 | tudo-timeout | equivalente-midstream | custo | desconexao |
+# concorrencia | consumidor-lento
+docker run --rm --network desafio-arquitetura-era-ia-1_default --env-file .env -v "${PWD}:/w" -w /w \
+  python:3.12-slim sh -c "pip install -q httpx openai==3.19.0 && python docs/streaming/sondas_streaming.py normal"
+```
+
+Relatório: [docs/streaming/relatorio-streaming.md](docs/streaming/relatorio-streaming.md).
+
 ## Roteiro de governança
 
 O gateway aplica as políticas por **chave virtual**, antes de encaminhar ao provider ([ADR 0010](docs/adr/0010-gateway-governance.md)). As chaves são criadas pelo `gateway-bootstrap` em todo `docker compose up`, com os valores do `.env` ([ADR 0008](docs/adr/0008-key-bootstrap-service.md)):
@@ -336,11 +387,11 @@ A aplicação pede **capacidades lógicas**; o gateway decide qual modelo físic
 | Capacidade | Feature | Primário | Fallback técnico | Modelo inferior | Tentativas máximas por destino (primário / técnico / inferior) | Timeout por tentativa | Deadline da app |
 |---|---|---|---|---|---|---|---|
 | `ticket-classification` | F1 classificação | `openai/gpt-fake-large` | `anthropic/claude-fake-large` | `openai/gpt-fake-mini` | 2 / 1 / 1 (total 4) | 3 / 3 / 2 s | 14 s |
-| `reply-suggestion` | F2 sugestão | `anthropic/claude-fake-large` | `openai/gpt-fake-large` | `anthropic/claude-fake-mini` | 2 / 1 / 1 (total 4) | 20 / 20 / 5 s | 25 s |
+| `reply-suggestion` | F2 sugestão (streaming) | `anthropic/claude-fake-large` | `openai/gpt-fake-large` | `anthropic/claude-fake-mini` | 2 / 1 / 1 (total 4), só antes do 1º trecho | silêncio 4 / 4 / 2 s (`stream_timeout`) | silêncio 15 s, 1º trecho 15 s, total 60 s |
 | `topics-report` | F3 relatório | `anthropic/claude-fake-large` | `openai/gpt-fake-large` | — (rejeitado) | 2 / 1 (total 3), por lote | 12 / 12 s | 25 s por lote |
 | `order-extraction` | F4 extração | `openai/gpt-fake-large` | `anthropic/claude-fake-large` | — (rejeitado) | 2 / 1 (total 3) | 3 / 3 s | 14 s |
 
-No primário, as 2 tentativas valem para `500`/`503`; `429`, timeout e `4xx` têm 1 tentativa e migram direto. `max_tokens` 2000 em todos os destinos Anthropic e nos de F2/F3.
+No primário, as 2 tentativas valem para `500`/`503`; `429`, timeout e `4xx` têm 1 tentativa e migram direto. `max_tokens` 2000 em todos os destinos Anthropic e nos de F2/F3. Na F2 (fluxo) o timeout por tentativa é de **silêncio** (sem bytes), não de duração: uma geração saudável de ~16 s nunca é cortada; os destinos da F2 mantêm `timeout: 20` só para chamadas sem streaming, que a app não faz mais.
 
 ## Tabela de fallback
 
@@ -349,11 +400,19 @@ Comportamento quando os **dois modelos `large`** estão indisponíveis (falha po
 | Feature | Aceita modelo inferior? | Comportamento esperado | Status HTTP atual | Justificativa |
 |---|---|---|---|---|
 | F1 | sim (`gpt-fake-mini`) | classificação pelo mini, mesmo contrato | `200` em 2,3 s | cliente esperando na abertura; mini igual ao large em 1.000/1.000 tickets |
-| F2 | sim (`claude-fake-mini`) | sugestão mais curta (~44% do texto) | `200` em 4,8 s | o atendente revisa e edita antes de enviar |
+| F2 | sim (`claude-fake-mini`) | sugestão mais curta (~44% do texto), também em streaming | `200` + `event: end`; 1º trecho em 2,6–2,7 s, fim em 4,5–4,7 s (Passo 14) | o atendente revisa e edita antes de enviar |
 | F3 | não | falha explícita, nenhum relatório parcial | `503 model_unavailable` em 3,0 s | ninguém espera e dá para reprocessar; um agregado errado não avisa ninguém |
 | F4 | não | falha explícita, sem campos nulos artificiais | `503 model_unavailable` em 2,4 s | automação sem revisão; o mini errou o pedido em 150/1.000 e omitiu o produto em 192/1.000 |
 
-Com os dois providers inteiros fora, as quatro respondem `503` em cerca de 2 s (4 chamadas na F1/F2, 3 na F3/F4). Esta tabela muda quando a F2 ganhar streaming (Passo 14) e a F3 virar assíncrona (Passo 15).
+Com os dois providers inteiros fora, as quatro respondem `503` em cerca de 2 s (4 chamadas na F1/F2, 3 na F3/F4). A tabela muda de novo quando a F3 virar assíncrona (Passo 15).
+
+**F2 em streaming: o momento da falha decide** ([ADR 0006, revisão do Passo 14](docs/adr/0006-fallback-policy.md)):
+
+| Momento da falha | Retry / fallback | Resposta ao atendente | Medido pela borda |
+|---|---|---|---|
+| Antes do 1º trecho (primário `500`, `429`, travado, lento) | sim, no gateway, como na tabela acima; o destino alternativo também faz streaming | `200`, texto do destino que respondeu, `event: end` | `500`: 1º trecho 2,6–3,8 s; travado: 4,8 s; texto idêntico ao do primário |
+| Antes do 1º trecho, cadeia inteira fora | esgotou | `503` JSON (`model_unavailable` em ~2,2 s; `model_timeout` em 10,1 s), nunca um `200` vazio | 4 / 3 chamadas, sem cadeia órfã |
+| Depois do 1º trecho (`midstream_error`) | **não**: nem retry nem fallback, nem na app nem no gateway | o texto parcial + `event: error`, sem `end`; o status já enviado (`200`) não muda | 151 trechos, erro aos 4,6 s, 1 chamada |
 
 ## Política de resiliência
 
@@ -365,19 +424,20 @@ Com os dois providers inteiros fora, as quatro respondem `503` em cerca de 2 s (
 | Migra sem repetir | `429` do provider, timeout, falha de conexão; nos destinos de fallback, qualquer erro (1 tentativa) |
 | Não repete | `400`, `401`, `403`, `404`, contexto excedido, política de conteúdo (o LiteLLM ainda percorre a cadeia em `400` na F1/F4, cada destino uma vez) |
 | Backoff | LiteLLM: 0,5 s × 2ⁿ + jitter de 0 a 0,75 s, mais uma pausa depois da última tentativa; só no primário |
-| Deadline | uma chamada HTTP da app ao gateway: trocar de destino não reinicia o prazo (14 s F1/F4, 25 s F2 e F3 por lote) |
+| Deadline | uma chamada HTTP da app ao gateway: trocar de destino não reinicia o prazo (14 s F1/F4, 25 s F3 por lote). F2 (fluxo, Passo 14): 15 s de silêncio, 15 s até o 1º trecho e 60 s de total |
+| Fluxo (F2) | retry e fallback só antes do 1º trecho; depois dele, `event: error` e fim do fluxo, sem nova geração |
 | Esgotou | `503` (`model_timeout`, `model_rate_limited`, `model_unavailable`) ou `502` (`model_rejected`), corpo `{"detail", "code"}` |
 
-Resultados do Passo 11: `500` no primário vira `200` pelo equivalente (F1 2,8 s, F4 3,6 s, F2 18,1 s, F3 12,4 s); F1 com o primário travado responde em 4,1 s; nenhum `504` da borda. Limitações: a F2 travada ainda responde `503` aos 25 s e deixa a cadeia correndo no gateway (cadeia órfã); a F3 do mês continua passando da borda. Detalhes em [docs/fallback/relatorio-fallback.md](docs/fallback/relatorio-fallback.md) e, para o Passo 10, [docs/resiliencia/relatorio-resiliencia.md](docs/resiliencia/relatorio-resiliencia.md).
+Resultados do Passo 11: `500` no primário vira `200` pelo equivalente (F1 2,8 s, F4 3,6 s, F2 18,1 s, F3 12,4 s); F1 com o primário travado responde em 4,1 s; nenhum `504` da borda. Limitações: a F3 do mês continua passando da borda. A limitação da F2 travada (`503` aos 25 s com cadeia órfã) foi resolvida no Passo 14: em fluxo, o primário travado é cortado por 4 s de silêncio e o equivalente entrega o 1º trecho aos 4,8 s. Detalhes em [docs/fallback/relatorio-fallback.md](docs/fallback/relatorio-fallback.md) e, para o Passo 10, [docs/resiliencia/relatorio-resiliencia.md](docs/resiliencia/relatorio-resiliencia.md).
 
 ## Fluxos
 
-Os quatro fluxos são síncronos (rotas `def`, resposta só no fim, sem streaming) e seguem o mesmo caminho: `edge` → `main` → feature → `ports.LanguageModel` → `adapters.gateway` → `gateway` → provider. O contrato HTTP é o mesmo da v1 (OpenAPI idêntico, [evidência](docs/v2/evidencias/22-openapi.txt)).
+Os quatro fluxos seguem o mesmo caminho: `edge` → `main` → feature → contrato (`ports`) → `adapters.gateway` → `gateway` → provider, com rotas `def`. F1, F3 e F4 respondem só no fim, com o contrato HTTP da v1. A F2 entrega em streaming SSE desde o Passo 14: mesma rota e mesma entrada, formato de entrega alterado de propósito (seção seguinte).
 
 | Fluxo | Rota | Capacidade | Chamadas ao modelo | Tempo típico |
 |---|---|---|---|---|
 | F1 classificação | `POST /tickets/classification` | `ticket-classification` | 1; JSON validado (502 se não for objeto JSON ou se a categoria ou a prioridade não existir) | ~1,1 s |
-| F2 sugestão | `POST /tickets/reply-suggestion` | `reply-suggestion` | 1; texto devolvido como veio | ~16 s |
+| F2 sugestão | `POST /tickets/reply-suggestion` | `reply-suggestion` | 1, em streaming; cada trecho repassado assim que chega | 1º trecho ~0,82 s; completo ~16,1 s |
 | F3 relatório | `POST /reports/topics` | `topics-report` | 1 por lote de 150 tickets do período, em série; temas somados e ordenados | ~10 s por dia; o mês passa dos 30 s da borda (Dor 1) |
 | F4 extração | `POST /tickets/extraction` | `order-extraction` | 1; JSON validado (502 se faltar um dos dois campos, se o número não for `#` + 6 dígitos ou se o produto não for texto) | ~1,1–1,2 s |
 
@@ -386,9 +446,12 @@ curl -s -X POST localhost:8000/tickets/classification -H "Content-Type: applicat
   -d '{"ticket_id": "TK-00042", "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"}'
 # {"ticket_id":"TK-00042","category":"delivery","priority":"high"}
 
-curl -s -X POST localhost:8000/tickets/reply-suggestion -H "Content-Type: application/json" \
+curl -N -s -X POST localhost:8000/tickets/reply-suggestion -H "Content-Type: application/json" \
   -d '{"ticket_id": "TK-00042", "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"}'
-# {"ticket_id":"TK-00042","suggestion":"Olá! Sinto muito pelo transtorno ..."}
+# data: {"chunk": "Olá!"}
+# data: {"chunk": " Sin"}  ... (606 eventos, ~40 por segundo)
+# event: end
+# data: {"ticket_id": "TK-00042"}
 
 curl -s -X POST localhost:8000/reports/topics -H "Content-Type: application/json" \
   -d '{"start": "2026-08-01", "end": "2026-08-01"}'
@@ -403,7 +466,7 @@ No Windows, o PowerShell corrompe os acentos do corpo: use Git Bash, `--data-bin
 
 ### Fluxos síncronos: F1 e F4 (Passo 13, [ADR 0011](docs/adr/0011-execution-modes.md))
 
-F1 e F4 são **Request-Response síncronos por decisão**: alguém (o cliente na tela, ou a automação de troca) espera o resultado agora, ele cabe com folga no orçamento de latência e não serve pela metade. Internamente as rotas são `def` (rodam no thread pool de 40 threads do FastAPI) com o cliente HTTP síncrono; isso não muda o contrato. F2 (streaming) e F3 (assíncrona) ainda são hipóteses dos Passos 14 e 15.
+F1 e F4 são **Request-Response síncronos por decisão**: alguém (o cliente na tela, ou a automação de troca) espera o resultado agora, ele cabe com folga no orçamento de latência e não serve pela metade. Internamente as rotas são `def` (rodam no thread pool de 40 threads do FastAPI) com o cliente HTTP síncrono; isso não muda o contrato. A F2 virou streaming no Passo 14 (seção seguinte); a F3 assíncrona ainda é hipótese do Passo 15.
 
 **F1: classificação**
 
@@ -443,6 +506,68 @@ curl -s -X POST http://localhost:8000/tickets/extraction \
 | Saída do modelo fora do contrato | `502 {"detail"}` | `502 {"detail"}`; nunca um `null` fictício |
 
 Limites de execução: timeout por tentativa 3 s (mini 2 s), no máximo 4 chamadas (F1) ou 3 (F4) por requisição, prazo global de 14 s na app, borda de 30 s. Nenhum cenário produziu `504` da borda. Limitações remanescentes: sem validação semântica (um `#123456` bem formado pode ser o pedido errado), trabalho órfão quando a app desiste, margem de 1 s entre o prazo e os 15 s, e no máximo 40 esperas simultâneas por processo ([relatório](docs/execucao/relatorio-execucao.md), seção 30).
+
+### Fluxo em streaming: F2 (Passo 14, [ADR 0011](docs/adr/0011-execution-modes.md))
+
+O atendente está na tela e pode ler e editar a sugestão enquanto ela é escrita. Por isso a F2 entrega o texto em **Server-Sent Events** de ponta a ponta (provider → gateway → adapter → app → nginx → consumidor), repassando cada trecho assim que ele chega do modelo, sem acumular. A rota e a entrada não mudaram; o formato de entrega mudou de propósito. O resultado lógico é o mesmo: a concatenação dos trechos é a sugestão de antes, byte a byte.
+
+```bash
+curl -N -sS -i -X POST http://localhost:8000/tickets/reply-suggestion \
+  -H "Content-Type: application/json" \
+  -d '{"ticket_id": "TK-00042", "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente"}'
+```
+
+```text
+HTTP/1.1 200 OK
+Content-Type: text/event-stream; charset=utf-8
+Transfer-Encoding: chunked
+cache-control: no-cache
+
+data: {"chunk": "Olá!"}
+
+data: {"chunk": " Sin"}
+
+data: {"chunk": "to m"}
+
+...
+
+event: end
+data: {"ticket_id": "TK-00042"}
+
+```
+
+| Elemento | Contrato |
+|---|---|
+| Entrada | `POST /tickets/reply-suggestion` com `{"ticket_id": str≥1, "text": str≥1}` (igual à v1); inválida → `422` JSON |
+| `Content-Type` | `text/event-stream; charset=utf-8`; cabeçalhos `Cache-Control: no-cache` e `X-Accel-Buffering: no` (este é consumido pelo nginx) |
+| Conteúdo | `data: {"chunk": "<texto>"}` + linha vazia, um por trecho, em ordem; espaços, quebras de linha e acentos ficam dentro do JSON |
+| Conclusão | `event: end` + `data: {"ticket_id": "..."}`; só quando o gateway declarou o fim da geração (`finish_reason`) |
+| Falha no meio | `event: error` + `data: {"ticket_id": "...", "message": "A geração foi interrompida"}`; o fluxo termina; nunca `end` depois |
+| Falha antes do 1º trecho | não abre fluxo: `503`/`502` JSON `{"detail", "code"}` como as outras features (cadeia esgotada, travamento, orçamento, RPM, credencial) |
+| Encerramento | exatamente um evento terminal (`end` ou `error`) e nada depois dele |
+
+O `200` é enviado junto com o 1º trecho e não pode mais mudar: depois disso, só o evento terminal diz se a geração terminou. Consumidores: `curl -N`, `httpx.stream()` (ver `docs/streaming/medir_sse.py`) ou, num navegador, `fetch()` lendo `response.body.getReader()`; o `EventSource` nativo não serve porque só faz GET sem corpo, e a rota não foi transformada em GET por isso.
+
+**Evidências de latência** (pela borda, `localhost:8000`, provider em modo normal, `docs/streaming/evidencias/10-normal.json`, 13 execuções: 10 × TK-00042 e 3 × TK-00100):
+
+| Requisito | Limite | Observado | Aprovado |
+|---|---|---|---|
+| 1º trecho útil | ≤ 1,5 s | 0,815–0,844 s (mediana 0,818) | ✅ |
+| Proporção 1º trecho ÷ total | < 50 % | 5,0–5,2 % (total 16,11–16,21 s) | ✅ |
+| Entrega progressiva | obrigatória | 606 eventos espalhados por 15,3 s, intervalo de 23–26 ms, ~40 por segundo | ✅ |
+| `Content-Type` | `text/event-stream` | `text/event-stream; charset=utf-8` | ✅ |
+| Encerramento normal | `event: end` | 13/13 com `end` e `ticket_id` correto | ✅ |
+| Falha intermediária | `event: error` | 151 trechos e `error` aos 4,64 s, sem `end` (3/3) | ✅ |
+| Timeout da borda | nenhum `504` | nenhum em 13 cenários, inclusive tudo travado (`503` JSON aos 10,06 s) | ✅ |
+
+| Métrica | Antes (síncrono, 6 execuções) | Depois (streaming, 13 execuções) | Variação |
+|---|---|---|---|
+| TTFB | 15,97–16,04 s | 0,815–0,844 s (cabeçalhos chegam com o 1º trecho) | −94,9 % |
+| 1º conteúdo útil | 15,97–16,04 s (o texto inteiro) | 0,815–0,844 s | **−94,9 %** (mediana 16,00 → 0,818 s) |
+| Tempo total | 15,97–16,04 s | 16,11–16,21 s | +0,8 % (o modelo não ficou mais rápido) |
+| Tokens / chamadas | 19 → 606, 1 chamada | 19 → 606, 1 chamada (`stream: true`) | iguais |
+
+Condições: Docker Desktop no Windows, um consumidor por vez, provider-fake determinístico (`claude-fake-large`: 0,8 s até o 1º token, 40 tokens/s). Medir: `docs/streaming/medir_sse.py` (relógio monotônico; conta só eventos `data` com texto). Limites: no gateway, 4 s de silêncio por tentativa (mini 2 s); na app, 15 s de silêncio, 15 s até o 1º trecho e 60 s de total; sem heartbeat (o maior silêncio legítimo, ~10 s, cabe nos 30 s da borda). Se o atendente fecha a conexão, a app fecha a conexão com o gateway e o gateway encerra a geração no provider (1,3 s em vez de 16 s). Limitações: fluxo interrompido (falha no meio ou desconexão) é subcontado no gateway (entrada + 1 token de saída); acima de ~40 fluxos simultâneos o 1º trecho passa de 1,5 s (45 simultâneos: máx. 1,84 s); texto parcial não é retomado (uma nova sugestão é uma nova requisição). Detalhes em [docs/streaming/relatorio-streaming.md](docs/streaming/relatorio-streaming.md).
 
 ## Troca de modelo
 
@@ -550,9 +675,9 @@ Medida com o mesmo comando sobre o código do Passo 09 e reproduzida com CSV id�
 | [0008](docs/adr/0008-key-bootstrap-service.md) | serviço de bootstrap idempotente cria as chaves a cada `up` | solução | aceita |
 | [0009](docs/adr/0009-corporate-ai-governance.md) | política corporativa (simulada): consumo só pelo gateway, identidade, orçamento e limite por consumidor | corporativa | aceita |
 | [0010](docs/adr/0010-gateway-governance.md) | preço por modelo, chave virtual, orçamento e RPM no gateway; recusa sem retry nem fallback | solução | aceita |
-| [0011](docs/adr/0011-execution-modes.md) | modo de execução por feature (ADR único): F1 e F4 síncronas; F2 streaming e F3 assíncrona como hipóteses | solução | aceita para F1 e F4; F2 e F3 preliminares (Passos 14 e 15) |
+| [0011](docs/adr/0011-execution-modes.md) | modo de execução por feature (ADR único): F1 e F4 síncronas; F2 em streaming SSE com fallback só antes do 1º trecho e `event: error` depois; F3 assíncrona como hipótese | solução | aceita para F1, F4 e F2 (Passo 14); F3 preliminar (Passo 15) |
 
-Os ADRs 0003, 0005 e 0006 têm seção de revisão do Passo 12. Execução síncrona: [docs/execucao/relatorio-execucao.md](docs/execucao/relatorio-execucao.md) e [checkpoint](docs/execucao/checkpoint-passo-13.md). Governança: [docs/governanca/relatorio-governanca.md](docs/governanca/relatorio-governanca.md) e [checkpoint](docs/governanca/checkpoint-passo-12.md). Fallback: [docs/fallback/relatorio-fallback.md](docs/fallback/relatorio-fallback.md) e [checkpoint](docs/fallback/checkpoint-passo-11.md). Plano da refatoração: [docs/refactoring-plan.md](docs/refactoring-plan.md) (versão 1.2). Piloto da F1: [docs/piloto/relatorio-piloto.md](docs/piloto/relatorio-piloto.md). Refatoração completa: [docs/v2/relatorio-v2.md](docs/v2/relatorio-v2.md).
+Os ADRs 0003, 0005 e 0006 têm seção de revisão do Passo 12; 0005 (silêncio em vez de duração no fluxo), 0006 (fronteira do 1º trecho) e 0010 (streaming não contorna a governança; `include_usage`; subcontagem de fluxo interrompido) têm seção de revisão do Passo 14. Streaming: [docs/streaming/relatorio-streaming.md](docs/streaming/relatorio-streaming.md) e [checkpoint](docs/streaming/checkpoint-passo-14.md). Execução síncrona: [docs/execucao/relatorio-execucao.md](docs/execucao/relatorio-execucao.md) e [checkpoint](docs/execucao/checkpoint-passo-13.md). Governança: [docs/governanca/relatorio-governanca.md](docs/governanca/relatorio-governanca.md) e [checkpoint](docs/governanca/checkpoint-passo-12.md). Fallback: [docs/fallback/relatorio-fallback.md](docs/fallback/relatorio-fallback.md) e [checkpoint](docs/fallback/checkpoint-passo-11.md). Plano da refatoração: [docs/refactoring-plan.md](docs/refactoring-plan.md) (versão 1.2). Piloto da F1: [docs/piloto/relatorio-piloto.md](docs/piloto/relatorio-piloto.md). Refatoração completa: [docs/v2/relatorio-v2.md](docs/v2/relatorio-v2.md).
 
 ## Diagnóstico da v1
 

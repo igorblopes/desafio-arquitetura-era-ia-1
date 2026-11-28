@@ -8,6 +8,7 @@ e lentidão reais pela borda.
 import ast
 import pathlib
 import re
+import time
 
 import pytest
 import yaml
@@ -30,15 +31,21 @@ CAPABILITY_OF = {"F1": "ticket-classification", "F2": "reply-suggestion",
 APPROVED_MINI = {"ticket-classification", "reply-suggestion"}  # decisão de produto
 
 
-def _app_deadlines() -> dict:
+def _app_setting(name: str) -> dict:
     tree = ast.parse((ROOT / "app" / "helpdesk" / "config.py").read_text(encoding="utf-8"))
     for node in tree.body:
-        if isinstance(node, ast.Assign) and node.targets[0].id == "GATEWAY_DEADLINE_SECONDS":
+        if isinstance(node, ast.Assign) and node.targets[0].id == name:
             return ast.literal_eval(node.value)
-    raise AssertionError("GATEWAY_DEADLINE_SECONDS não encontrado")
+    raise AssertionError(f"{name} não encontrado")
 
 
-DEADLINES = _app_deadlines()
+# Capacidades de resposta inteira (prazo global) e de fluxo (Passo 14: silêncio, 1º trecho e
+# total). Juntas, são as capacidades que a app pede.
+DEADLINES = _app_setting("GATEWAY_DEADLINE_SECONDS")
+STREAM_IDLE = _app_setting("GATEWAY_STREAM_IDLE_SECONDS")
+STREAM_FIRST = _app_setting("GATEWAY_STREAM_FIRST_CONTENT_SECONDS")
+STREAM_TOTAL = _app_setting("GATEWAY_STREAM_TOTAL_SECONDS")
+APP_CAPABILITIES = set(DEADLINES) | set(STREAM_IDLE)
 GROUPS: dict[str, list[dict]] = {}
 for entry in GATEWAY["model_list"]:
     GROUPS.setdefault(entry["model_name"], []).append(entry["litellm_params"])
@@ -69,10 +76,11 @@ def _worst_case(group: str) -> float:
 # ---------------- forma da cadeia ----------------
 
 def test_every_app_capability_has_a_chain_and_nothing_else_does():
-    assert set(FALLBACKS) == set(DEADLINES)
+    assert set(FALLBACKS) == APP_CAPABILITIES
+    assert not set(DEADLINES) & set(STREAM_IDLE)  # cada capacidade tem UM modo de entrega
 
 
-@pytest.mark.parametrize("capability", sorted(DEADLINES))
+@pytest.mark.parametrize("capability", sorted(APP_CAPABILITIES))
 def test_chain_order_large_then_equivalent_large_of_other_provider_then_approved_mini(capability):
     targets = FALLBACKS[capability]
     assert _physical(capability).endswith("-large")
@@ -122,19 +130,40 @@ def test_short_capabilities_fit_the_whole_chain_in_the_deadline(capability):
     assert worst + MARGIN <= DEADLINES[capability] < 15  # F1: sucesso ou erro em até 15 s
 
 
-@pytest.mark.parametrize("capability", ["reply-suggestion", "topics-report"])
-def test_long_capabilities_fit_fast_failure_recovery_in_the_deadline(capability):
+def test_topics_report_fits_fast_failure_and_hung_primary_recovery_in_the_deadline():
+    capability = "topics-report"
     equivalent = FALLBACKS[capability][0]
     fast_failure = PAUSES_WITH_ONE_RETRY + NORMAL[capability]  # 500, 500 e o equivalente responde
     assert fast_failure + MARGIN <= DEADLINES[capability] < EDGE_TIMEOUT
     hung_primary = _params(capability)["timeout"] + NORMAL[capability]
-    if capability == "topics-report":
-        assert hung_primary + MARGIN <= DEADLINES[capability]  # lote recuperável após travar
-    else:
-        # Limitação aceita (ADR 0006): a F2 síncrona não tem tempo para o equivalente depois
-        # de um primário travado. Resolve-se com streaming (Passo 14), não com prazo maior.
-        assert hung_primary > EDGE_TIMEOUT
+    assert hung_primary + MARGIN <= DEADLINES[capability]  # lote recuperável após travar
     assert _params(equivalent)["timeout"] == _params(capability)["timeout"]
+
+
+# A F2 virou fluxo no Passo 14 (ADR 0011). O que importa deixou de ser a geração inteira
+# (~16 s) e passou a ser o SILÊNCIO: o gateway só manda bytes com o 1º trecho, então a
+# espera sem bytes é a cadeia toda antes do texto, e ela tem de caber no limite de silêncio
+# da app, que tem de caber nos 30 s sem bytes da borda.
+STREAM_ATTEMPT_TTFT = {"reply-suggestion": 0.8, "reply-suggestion-equivalent": 0.8,
+                       "reply-suggestion-degraded": 0.3}   # provider-fake/README.md
+
+
+@pytest.mark.parametrize("capability", sorted(STREAM_IDLE))
+def test_stream_chain_before_first_content_fits_app_silence_limit_and_edge(capability):
+    chain_ = [capability, *FALLBACKS[capability]]
+    for group in chain_:  # cada destino corta pelo silêncio com folga sobre o 1º token normal
+        assert _params(group)["stream_timeout"] >= 2 * STREAM_ATTEMPT_TTFT[group]
+    worst_hung = sum(_params(g)["stream_timeout"] for g in chain_)                 # 4 + 4 + 2
+    worst_500_then_hung = PAUSES_WITH_ONE_RETRY + worst_hung                      # 500, 500, travou
+    assert max(worst_hung, worst_500_then_hung) + MARGIN <= STREAM_IDLE[capability] < EDGE_TIMEOUT
+    assert max(worst_hung, worst_500_then_hung) + MARGIN <= STREAM_FIRST[capability] < EDGE_TIMEOUT
+
+
+@pytest.mark.parametrize("capability", sorted(STREAM_TOTAL))
+def test_stream_total_limit_never_cuts_a_legitimate_generation(capability):
+    max_tokens = _params(capability)["max_tokens"]
+    longest_legit = STREAM_ATTEMPT_TTFT[capability] + max_tokens / 40   # large: 40 tokens/s
+    assert longest_legit < STREAM_TOTAL[capability]
 
 
 # ---------------- dinâmico ----------------
@@ -171,7 +200,20 @@ def test_f3_hung_primary_recovers_the_batch_inside_its_deadline(stack):
     assert seconds < DEADLINES["topics-report"]
 
 
-def test_f2_hung_primary_hits_the_deadline_and_the_orphan_chain_stays_finite(stack):
+def test_f2_hung_primary_now_recovers_on_the_equivalent(stack):
+    """Passo 14: era a limitação aceita do ADR 0006 (503 aos 25 s e cadeia órfã). Em fluxo,
+    o silêncio de 4 s corta o primário antes do 1º trecho e o equivalente responde."""
+    stack.fail(CLA_L, "timeout")
+
+    response, seconds = stack.run("F2")
+
+    assert response.status_code == 200
+    assert response.json() == FEATURES["F2"][4]
+    assert [(c["model"], c["status"]) for c in stack.calls("F2")] == [(CLA_L, 504), (GPT_L, 200)]
+    assert seconds < 25.0  # 4 s + geração inteira (~16 s), sem 504 da borda
+
+
+def test_f2_whole_chain_hung_fails_before_the_edge_without_orphan_chain(stack):
     stack.fail(CLA_L, "timeout")
     stack.fail(GPT_L, "timeout")
     stack.fail(CLA_M, "timeout")
@@ -180,7 +222,6 @@ def test_f2_hung_primary_hits_the_deadline_and_the_orphan_chain_stays_finite(sta
 
     assert response.status_code == 503
     assert response.json()["code"] == "model_timeout"  # da app, antes dos 30 s da borda
-    assert DEADLINES["reply-suggestion"] <= seconds < EDGE_TIMEOUT
-    # A app desistiu, mas o gateway segue a cadeia sozinho (sem deadline por requisição).
-    stack.wait_chain_end("F2", expected_calls=3, limit=30)
+    assert seconds <= STREAM_IDLE["reply-suggestion"]
+    time.sleep(2.0)  # nada chega depois: o gateway terminou a cadeia antes de a app responder
     assert [c["model"] for c in stack.calls("F2")] == chain("F2")  # termina no mini, sem ciclo

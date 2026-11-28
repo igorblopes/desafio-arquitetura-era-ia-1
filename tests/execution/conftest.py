@@ -1,4 +1,5 @@
-"""Infraestrutura dos testes de execução síncrona (Passo 13, ADR 0011).
+"""Infraestrutura dos testes de execução: síncrona F1/F4 (Passo 13) e streaming F2 (Passo 14),
+ADR 0011.
 
 Dois tipos de teste, com fronteiras diferentes:
 
@@ -13,9 +14,16 @@ Dois tipos de teste, com fronteiras diferentes:
    aceita a conexão e nunca responde. Cobre o que o simulador não produz (ele é
    determinístico e sempre devolve JSON bem formado) e o deadline da app sem precisar
    congelar o container do gateway.
+
+Streaming da F2 (test_streaming_*.py): os mesmos dois tipos. Pela borda, `Edge.stream()` lê
+o corpo progressivamente com relógio monotônico e registra a chegada de cada evento SSE
+completo; só conta como "primeiro trecho" um evento `data` com texto (nunca cabeçalhos,
+comentários ou eventos vazios). Em processo, um gateway de mentira (`fake_gateway`) produz
+fluxos que o simulador não produz (silêncio no meio do texto, fim sem conclusão).
 """
 
 import importlib
+import json
 import os
 import pathlib
 import sys
@@ -35,6 +43,8 @@ MINI = {GPT_M, CLA_M}
 # Requisitos do enunciado (medidos pela borda).
 F1_NORMAL_LIMIT = 3.0       # F1, resultado completo em modo normal
 SYNC_FAILURE_LIMIT = 15.0   # qualquer feature síncrona com provider travado: sucesso ou erro explícito
+F2_PATH = "/tickets/reply-suggestion"
+F2_FIRST_CONTENT_LIMIT = 1.5   # F2: 1º trecho em até 1,5 s com o provider normal (Passo 14)
 
 CATEGORIES = {"delivery", "payment", "exchange_return", "product_defect", "other"}
 PRIORITIES = {"low", "medium", "high"}
@@ -72,6 +82,82 @@ class Edge:
         start = time.perf_counter()
         response = self.client.post(path, json=body)
         return response, time.perf_counter() - start
+
+    def stream(self, body: dict, path: str = F2_PATH, stop_after: int | None = None) -> "Stream":
+        """POST lendo o corpo aos poucos; `stop_after` fecha a conexão depois de N trechos."""
+        result = Stream()
+        start = time.perf_counter()
+        with self.client.stream("POST", path, json=body) as response:
+            result.headers_s = time.perf_counter() - start
+            result.status, result.headers = response.status_code, response.headers
+            if not response.headers.get("content-type", "").startswith("text/event-stream"):
+                result.body = response.read().decode("utf-8")
+            else:
+                for name, data in sse_events(response.iter_lines()):
+                    result.add(time.perf_counter() - start, name, data)
+                    if stop_after is not None and len(result.chunks) >= stop_after:
+                        break
+            result.total_s = time.perf_counter() - start
+        return result
+
+
+def sse_events(lines):
+    """Linhas -> (evento, data) a cada linha vazia (WHATWG SSE); comentários viram 'comment'."""
+    name, data = "message", []
+    for line in lines:
+        if line == "":
+            if data:
+                yield name, "\n".join(data)
+            name, data = "message", []
+        elif line.startswith(":"):
+            yield "comment", line[1:]
+        else:
+            field, _, value = line.partition(":")
+            value = value[1:] if value.startswith(" ") else value
+            if field == "event":
+                name = value
+            elif field == "data":
+                data.append(value)
+    if data:
+        yield "incomplete", "\n".join(data)
+
+
+class Stream:
+    """Linha do tempo de uma resposta SSE da F2."""
+
+    def __init__(self) -> None:
+        self.status = None
+        self.headers = {}
+        self.body = None              # corpo JSON quando a resposta não é SSE (erro antes do 1º trecho)
+        self.headers_s = self.total_s = None
+        self.events: list[tuple[float, str, object]] = []
+        self.chunks: list[tuple[float, str]] = []
+        self.terminals: list[tuple[float, str, dict]] = []
+        self.after_terminal = 0
+
+    def add(self, t: float, name: str, data: str) -> None:
+        if name == "comment":
+            return
+        payload = json.loads(data) if name != "incomplete" else data
+        if self.terminals:
+            self.after_terminal += 1
+        self.events.append((t, name, payload))
+        if name == "message":
+            self.chunks.append((t, payload["chunk"]))
+        else:
+            self.terminals.append((t, name, payload))
+
+    @property
+    def text(self) -> str:
+        return "".join(c for _, c in self.chunks)
+
+    @property
+    def first_content_s(self) -> float | None:
+        return next((t for t, c in self.chunks if c), None)
+
+    @property
+    def terminal(self) -> str | None:
+        return self.terminals[-1][1] if self.terminals else None
 
 
 def explicit_app_error(response: httpx.Response, status: int, code: str) -> None:
