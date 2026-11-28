@@ -7,11 +7,14 @@ leva no máximo o seu timeout por tentativa.
 
 import pytest
 
+from conftest import explicit_failure
+
 # feature -> (chamadas, mínimo e máximo de segundos)
 #   F1: 3 + 3 + 2 (gpt L, claude L, gpt mini); F4: 3 + 3.
 #   F2: desde o Passo 14 é um fluxo: o gateway corta cada destino pelo silêncio antes do
 #       1º trecho (stream_timeout 4 + 4 + 2 s), sem cadeia órfã; antes eram 25 s e 2 chamadas.
-#   F3: 12 + 12 = 24 s, o gateway desiste antes.
+#   F3: 12 + 12 = 24 s, o gateway desiste antes. Desde o Passo 15 é o tempo até o job
+#       aparecer como `failed` na consulta de status (polling de 0,25 s).
 EXPECTED = {
     "F1": (3, 7.5, 10.0),
     "F4": (2, 5.5, 8.0),
@@ -27,8 +30,7 @@ def test_hung_provider_returns_explicit_error_in_time(stack, feature):
 
     response, seconds = stack.run(feature)
 
-    assert response.status_code == 503
-    assert response.json()["code"] == "model_timeout"  # JSON da app, não o HTML do nginx
+    explicit_failure(response, 503, "model_timeout")  # JSON da app (F3: job failed), não o HTML do nginx
     assert minimum <= seconds <= maximum
     assert len(stack.calls(feature)) == calls
 

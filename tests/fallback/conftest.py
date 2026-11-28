@@ -9,8 +9,10 @@ conta própria (o LiteLLM não tem deadline por requisição). Por isso `calls(f
 pela tarefa da feature e os testes que criam órfãos esperam a cadeia terminar.
 
 Desde o Passo 14 a F2 responde em SSE: `run()` devolve, para ela, um `StreamedReply` cujo
-`json()` é o resultado lógico (trechos concatenados + ticket_id do `end`), comparável com o
-golden master como antes.
+`json()` é o resultado lógico (trechos concatenados + ticket_id do `end`). Desde o Passo 15
+a F3 é assíncrona: `run()` acompanha o job até o terminal e devolve um `AsyncReport`; o tempo
+medido passa a ser até o estado terminal ficar visível na consulta de status. Nos dois casos
+o resultado continua comparável com o golden master como antes.
 """
 
 import json
@@ -100,7 +102,7 @@ class Stack:
         route, default, *_ = FEATURES[feature]
         start = time.monotonic()
         response = self.edge.post(route, json=body or default)
-        return delivered(response), time.monotonic() - start
+        return delivered(response, self.edge), time.monotonic() - start
 
     def wait_chain_end(self, feature: str, expected_calls: int, limit: float) -> None:
         """Espera a cadeia órfã do gateway registrar `expected_calls` chamadas (ou o limite)."""
@@ -155,11 +157,55 @@ class StreamedReply:
         return {"ticket_id": self.terminal[1]["ticket_id"], "suggestion": "".join(self.chunks)}
 
 
-def delivered(response: httpx.Response):
-    """A resposta como o teste a compara: SSE da F2 vira StreamedReply; o resto, intacto."""
+def delivered(response: httpx.Response, client: httpx.Client | None = None):
+    """A resposta como o teste a compara: SSE da F2 vira StreamedReply; o 202 da F3 vira
+    AsyncReport (acompanhado até o fim); o resto, intacto."""
     if response.headers.get("content-type", "").startswith("text/event-stream"):
         return StreamedReply(response)
+    if response.status_code == 202 and client is not None:
+        return AsyncReport(client, response)
     return response
+
+
+class AsyncReport:
+    """F3 desde o Passo 15 (ADR 0011): POST 202 -> status (200) -> 303 -> resultado (200).
+
+    Os testes de resiliência e fallback continuam olhando o RESULTADO lógico: quando o job
+    termina em `done`, `status_code` e `json()` são os do resultado (200 + o relatório da v1);
+    quando termina em `failed`, são os da consulta de status (200 + {"state": "failed",
+    "reason", "code", "progress"}). O erro explícito deixou de ser o status HTTP do POST.
+    """
+
+    def __init__(self, client: httpx.Client, accepted: httpx.Response, limit: float = 120.0) -> None:
+        assert accepted.status_code == 202, accepted.text
+        self.accepted, self.state = accepted, None
+        deadline = time.monotonic() + limit
+        while time.monotonic() < deadline:
+            time.sleep(0.25)
+            status = client.get(accepted.headers["location"], follow_redirects=False)
+            if status.status_code == 303:
+                self.state, self.response = "done", client.get(status.headers["location"])
+                break
+            if status.json()["state"] == "failed":
+                self.state, self.response = "failed", status
+                break
+        else:
+            raise AssertionError("o job da F3 não chegou a um estado terminal")
+        self.status_code, self.headers, self.text = (self.response.status_code, self.response.headers,
+                                                     self.response.text)
+
+    def json(self) -> dict:
+        return self.response.json()
+
+
+def explicit_failure(response, status: int, code: str) -> None:
+    """Falha explícita: JSON da app com status e `code`; na F3, o job em `failed` com o `code`."""
+    if isinstance(response, AsyncReport):
+        assert response.state == "failed" and response.json()["code"] == code, response.text
+        assert response.json()["reason"].startswith("Não foi possível concluir o relatório.")
+    else:
+        assert response.status_code == status, response.text
+        assert response.json()["code"] == code
 
 
 @pytest.fixture(scope="session")

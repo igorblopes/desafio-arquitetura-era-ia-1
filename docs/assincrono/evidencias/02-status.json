@@ -1,0 +1,236 @@
+{
+  "experimento": "02-status",
+  "gerado_em": "2026-11-28T13:43:30.902+00:00",
+  "execucao": {
+    "periodo": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+    },
+    "aceite": {
+      "status": 202,
+      "segundos": 0.0048,
+      "location": "/reports/topics/status/814e6b1b-fd5e-4775-a5ec-f1abdb44e0d3",
+      "retry_after": "5",
+      "corpo": {
+        "job_id": "814e6b1b-fd5e-4775-a5ec-f1abdb44e0d3",
+        "state": "pending"
+      }
+    },
+    "consultas": [
+      {
+        "t": 5.011,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/274",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 5.7
+      },
+      {
+        "t": 10.015,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/274",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 4.7
+      },
+      {
+        "t": 15.021,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/274",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 5.0
+      },
+      {
+        "t": 20.026,
+        "http": 303,
+        "estado": "done",
+        "progress": null,
+        "retry_after": null,
+        "location": "/reports/topics/814e6b1b-fd5e-4775-a5ec-f1abdb44e0d3",
+        "resposta_ms": 5.2
+      }
+    ],
+    "resultado": {
+      "status": 200,
+      "corpo": {
+        "start": "2026-08-01",
+        "end": "2026-08-02",
+        "total_tickets": 274,
+        "topics": [
+          {
+            "topic": "Problema no rastreio",
+            "count": 39,
+            "examples": [
+              "TK-00001",
+              "TK-00007",
+              "TK-00008"
+            ]
+          },
+          {
+            "topic": "Pedido extraviado",
+            "count": 33,
+            "examples": [
+              "TK-00005",
+              "TK-00006",
+              "TK-00009"
+            ]
+          },
+          {
+            "topic": "Problema com boleto",
+            "count": 20,
+            "examples": [
+              "TK-00020",
+              "TK-00027",
+              "TK-00029"
+            ]
+          },
+          {
+            "topic": "Defeito de fabricação",
+            "count": 18,
+            "examples": [
+              "TK-00035",
+              "TK-00041",
+              "TK-00071"
+            ]
+          },
+          {
+            "topic": "Pix não reconhecido",
+            "count": 18,
+            "examples": [
+              "TK-00021",
+              "TK-00023",
+              "TK-00050"
+            ]
+          },
+          {
+            "topic": "Troca por tamanho",
+            "count": 18,
+            "examples": [
+              "TK-00015",
+              "TK-00039",
+              "TK-00045"
+            ]
+          },
+          {
+            "topic": "Arrependimento de compra",
+            "count": 17,
+            "examples": [
+              "TK-00022",
+              "TK-00034",
+              "TK-00044"
+            ]
+          },
+          {
+            "topic": "Atraso na entrega",
+            "count": 17,
+            "examples": [
+              "TK-00010",
+              "TK-00025",
+              "TK-00028"
+            ]
+          },
+          {
+            "topic": "Outros assuntos",
+            "count": 17,
+            "examples": [
+              "TK-00003",
+              "TK-00011",
+              "TK-00017"
+            ]
+          },
+          {
+            "topic": "Produto danificado",
+            "count": 14,
+            "examples": [
+              "TK-00002",
+              "TK-00040",
+              "TK-00048"
+            ]
+          },
+          {
+            "topic": "Produto não liga",
+            "count": 14,
+            "examples": [
+              "TK-00018",
+              "TK-00030",
+              "TK-00036"
+            ]
+          },
+          {
+            "topic": "Cobrança duplicada",
+            "count": 13,
+            "examples": [
+              "TK-00058",
+              "TK-00099",
+              "TK-00102"
+            ]
+          },
+          {
+            "topic": "Estorno pendente",
+            "count": 13,
+            "examples": [
+              "TK-00024",
+              "TK-00033",
+              "TK-00046"
+            ]
+          },
+          {
+            "topic": "Cupom de desconto",
+            "count": 12,
+            "examples": [
+              "TK-00004",
+              "TK-00107",
+              "TK-00108"
+            ]
+          },
+          {
+            "topic": "Acesso à conta",
+            "count": 11,
+            "examples": [
+              "TK-00012",
+              "TK-00014",
+              "TK-00072"
+            ]
+          }
+        ]
+      }
+    },
+    "terminal_s": 20.026,
+    "estados_vistos": [
+      "running 0/274",
+      "running 150/274",
+      "done"
+    ]
+  },
+  "chamadas": [
+    {
+      "ts": "2026-11-28T13:43:09.413+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 200,
+      "input_tokens": 6711,
+      "output_tokens": 361,
+      "duration_ms": 9826
+    },
+    {
+      "ts": "2026-11-28T13:43:19.252+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 200,
+      "input_tokens": 5492,
+      "output_tokens": 360,
+      "duration_ms": 9802
+    }
+  ],
+  "resposta_status_ms": {
+    "min": 4.7,
+    "mediana": 5.1,
+    "max": 5.7
+  }
+}

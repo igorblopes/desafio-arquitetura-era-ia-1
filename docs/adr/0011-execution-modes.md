@@ -1,14 +1,14 @@
-# 0011. Escolher o modo de execução de cada feature pelo consumidor: síncrono na F1 e F4, streaming na F2
+# 0011. Escolher o modo de execução de cada feature pelo consumidor: síncrono na F1 e F4, streaming na F2, Asynchronous Request-Reply na F3
 
-- Status: aceita para F1 e F4 (validadas no Passo 13) e para F2 (validada no Passo 14); **preliminar** para F3 (Passo 15)
-- Data: 2026-11-28 (F1 e F4); 2026-11-28 (F2, Passo 14)
+- Status: aceita para as quatro features: F1 e F4 (validadas no Passo 13), F2 (Passo 14) e F3 (Passo 15)
+- Data: 2026-11-28 (F1 e F4); 2026-11-28 (F2, Passo 14); 2026-11-28 (F3, Passo 15)
 - Nível: solução
-- Depende de: [0003](0003-ai-gateway.md), [0005](0005-resilience-policy.md), [0006](0006-fallback-policy.md), [0010](0010-gateway-governance.md)
-- Evidências: [`docs/execucao/evidencias/`](../execucao/evidencias/) (F1, F4) · [`docs/streaming/evidencias/`](../streaming/evidencias/) (F2) · Relatórios: [`docs/execucao/relatorio-execucao.md`](../execucao/relatorio-execucao.md), [`docs/streaming/relatorio-streaming.md`](../streaming/relatorio-streaming.md)
+- Depende de: [0003](0003-ai-gateway.md), [0005](0005-resilience-policy.md), [0006](0006-fallback-policy.md), [0010](0010-gateway-governance.md); a execução da F3 está no [0012](0012-in-process-report-jobs.md)
+- Evidências: [`docs/execucao/evidencias/`](../execucao/evidencias/) (F1, F4) · [`docs/streaming/evidencias/`](../streaming/evidencias/) (F2) · [`docs/assincrono/evidencias/`](../assincrono/evidencias/) (F3) · Relatórios: [`docs/execucao/relatorio-execucao.md`](../execucao/relatorio-execucao.md), [`docs/streaming/relatorio-streaming.md`](../streaming/relatorio-streaming.md), [`docs/assincrono/relatorio-assincrono.md`](../assincrono/relatorio-assincrono.md)
 
 > **Legenda de cores:** 🟦 Consumidor, borda e app · ⬜ Gateway · 🟩 Provider e sucesso · 🟥 Falha ou recusa · 🟨 Decisão
 
-Este ADR é o registro **único** dos modos de execução do helpdesk, com uma seção por feature, como o enunciado exige. A seção da F2 foi concluída no Passo 14; a da F3 fica como hipótese até o Passo 15 e será completada aqui, sem criar ADRs paralelos.
+Este ADR é o registro **único** dos modos de execução do helpdesk, com uma seção por feature, como o enunciado exige. A seção da F2 foi concluída no Passo 14 e a da F3 no Passo 15; onde a tarefa da F3 vive e quem a executa está no [ADR 0012](0012-in-process-report-jobs.md), sem duplicar esta decisão.
 
 ## Contexto
 
@@ -58,7 +58,7 @@ flowchart TD
     F1["F1 classificação"]:::e -.-> S
     F4["F4 extração"]:::e -.-> S
     F2["F2 sugestão"]:::e -.-> ST
-    F3["F3 relatório (preliminar)"]:::e -.-> A
+    F3["F3 relatório"]:::e -.-> A
     classDef d fill:#fef3c7,stroke:#b45309,color:#78350f
     classDef p fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef e fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -74,9 +74,9 @@ Duas ressalvas: (a) "cabe no orçamento" inclui o pior caso de falha, não só a
 | F1 classificação | sim, o cliente na tela | sim: ~1,1 s normal; ≤ 8,1 s no pior caso do gateway; teto de 14 s | não: 2 valores de enum | **síncrono** | ✅ validado |
 | F4 extração | sim, uma automação bloqueada | sim: ~1,1 s normal; ≤ 6,1 s no pior caso do gateway; teto de 14 s | não: a automação precisa do par pedido + produto | **síncrono** | ✅ validado |
 | F2 sugestão | sim, o atendente | não: 16,0 s até qualquer texto; primário travado não cabia (503 aos 25 s) | sim: texto lido e editado enquanto é escrito | **streaming (SSE)** | ✅ validado (Passo 14) |
-| F3 relatório | não, ninguém fica na tela | não: o mês passa dos 30 s da borda | não: um agregado parcial engana | assíncrono | ⏳ hipótese (Passo 15) |
+| F3 relatório | não: o painel pede e volta depois; ninguém fica na tela | não: o mês leva 335,6 s (34 lotes de ~9,7 s), 11× os 30 s da borda | não: um agregado parcial engana | **Asynchronous Request-Reply** | ✅ validado (Passo 15) |
 
-**Internamente, as rotas continuam `def`** (F2 inclusive: o generator síncrono do fluxo é consumido pelo Starlette no thread pool, um `next()` por evento). **F1 e F4 continuam como estão:** rotas `def` (o FastAPI as executa no thread pool), cliente HTTP síncrono, uma única chamada ao gateway com prazo global de 14 s. O modo de comunicação percebido pelo consumidor (síncrono) é independente do modelo de execução interno (thread bloqueada); trocar para `async def` + cliente assíncrono não mudaria o contrato nem os tempos medidos, só a forma de esperar, e não resolve nenhum problema observado (seção "Consequências").
+**Internamente, as rotas continuam `def`** (F2 e F3 inclusive; na F3 o trabalho longo nem roda na rota, e sim num thread pool próprio, ADR 0012: o generator síncrono do fluxo é consumido pelo Starlette no thread pool, um `next()` por evento). **F1 e F4 continuam como estão:** rotas `def` (o FastAPI as executa no thread pool), cliente HTTP síncrono, uma única chamada ao gateway com prazo global de 14 s. O modo de comunicação percebido pelo consumidor (síncrono) é independente do modelo de execução interno (thread bloqueada); trocar para `async def` + cliente assíncrono não mudaria o contrato nem os tempos medidos, só a forma de esperar, e não resolve nenhum problema observado (seção "Consequências").
 
 ### 🟦 F1: classificação de tickets
 
@@ -177,12 +177,51 @@ Requisitos do enunciado: 1º trecho ≤ 1,5 s (máx. 0,844 s ✅); 1º trecho < 
   - ⚠️ Fluxo interrompido (falha no meio ou desconexão) é subcontado pelo gateway: entrada + 1 token de saída, não o que o provider gerou (ADR 0010, revisão do Passo 14).
   - ⚠️ A correção da desconexão depende de o Starlette rodar a tarefa de fundo depois do cancelamento (Starlette 0.41.3) e de o LiteLLM fechar o upstream quando o cliente fecha (v1.102.1); uma atualização de qualquer um exige repetir `23-desconexao`.
 
-### 🟦 F3: relatório de temas (preliminar)
+### 🟦 F3: relatório de temas (Asynchronous Request-Reply, validado no Passo 15)
 
-- **Negócio:** a gestão pede o relatório de um período; ninguém precisa dele em segundos; um agregado errado induz decisões erradas.
-- **Hipótese:** Asynchronous Request-Reply: `202` com um identificador, processamento fora da requisição, consulta de status, estado `failed` explícito.
-- **Justificativa preliminar:** o mês tem 34 lotes de ~10 s em série e passa dos 30 s da borda (Dor 1); não há entrega parcial útil.
-- **Pendente no Passo 15:** onde o job roda e é guardado (sem serviço novo sem justificativa); prazo do job; recusa de governança no meio do lote; idempotência e reprocessamento.
+- **Negócio:** a gestão pede, num painel interno do navegador, o relatório de temas de um período (o mês tem 5.000 tickets). Ninguém precisa dele em segundos; precisa dele **correto** e disponível depois. O painel não expõe callback. Um agregado errado ou incompleto induz decisões erradas sem avisar ninguém.
+- **Diagnóstico original (Dor 1, README):** o `POST` processava 34 lotes em série dentro da requisição: `504` da borda aos 30,03 s, e a thread seguiu chamando o modelo por ~5 min (30 chamadas e US$ 0,75 **depois** do `504`), em silêncio. Baseline deste passo (`00-baseline-sincrona.json`): 1 dia 9,9 s, 2 dias 19,7 s, **3 dias 29,6 s**; três lotes é o máximo que cabe na borda.
+- **Processamento:** `tickets.in_period` (datas inclusivas) → lotes de 150 (`TICKETS_PER_CALL`, imposto pela janela de 8.000 tokens: ~6.700 tokens de entrada por lote cheio) → 1 chamada `topics-report` por lote, em série → soma das contagens por tema, até 3 exemplos, ordenação por contagem e nome. O mês: **34 lotes (33 × 150 + 1 × 50)**. Mantido sequencial: o requisito é o aceite, não a conclusão; paralelizar multiplicaria RPM e custo simultâneo sem requisito que o justifique.
+- **Alternativas:** síncrono (contrato simples, mas o mês não cabe: aumentar o timeout da borda só desloca o problema, mantém conexão e thread presas por minutos, e `edge/` não pode mudar); streaming (mantém a conexão os mesmos 5,6 min, sem entrega parcial útil: o valor está no agregado final); **assíncrono** (desacopla o tempo do consumidor do tempo do trabalho, ao custo de estado de tarefa no servidor).
+- **Decisão:** Asynchronous Request-Reply com **polling** (o painel não tem endpoint para webhook; long polling e SSE manteriam conexões abertas). Tarefa em memória, executada por um thread pool de 2 workers no processo da app, capacidade de 6 tarefas não terminais ([ADR 0012](0012-in-process-report-jobs.md)).
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending: POST admitido (UUID, 202)
+    pending --> running: worker assume
+    pending --> failed: não começou em 30 min, app encerrando
+    running --> done: todos os lotes ok e agregação (resultado gravado na mesma transição)
+    running --> failed: lote falhou após retry e fallback, recusa de governança, saída inválida, sem progresso, limite do job, app encerrando
+    done --> [*]
+    failed --> [*]
+```
+
+- **Contrato HTTP:**
+
+| Operação | Requisição | Resposta |
+|---|---|---|
+| Pedir | `POST /reports/topics` `{"start","end"}` (inalterado) | `202` + `Location: /reports/topics/status/{id}` + `Retry-After: 5` + `{"job_id","state":"pending"}`; `422` para período inválido (sem tarefa); `503 report_capacity_exceeded` + `Retry-After: 30` sem vaga (sem tarefa) |
+| Acompanhar | `GET /reports/topics/status/{id}` | `200 {"state":"pending"}` · `200 {"state":"running","progress":"1800/5000"}` + `Retry-After: 5` · `200 {"state":"failed","progress","reason","code"}` · `303` + `Location: /reports/topics/{id}` · `404 report_not_found` |
+| Recuperar | `GET /reports/topics/{id}` | `200` + o relatório da v1 (`start`, `end`, `total_tickets`, `topics`) · `409 report_not_done` (pending, running ou failed) + `Location` do status · `404` |
+
+  `progress` = tickets de lotes **concluídos** / tickets do período (nunca adiantado; retry e fallback não contam em dobro). `reason` começa com "Não foi possível concluir o relatório." e `code` é estável (`model_unavailable`, `model_timeout`, `model_budget_exceeded`, `model_throttled`, `model_rejected`, `model_invalid_output`, `job_stalled`, `job_deadline_exceeded`, `job_not_started`, `job_interrupted`, `report_error`). Consultas não chamam o modelo nem refazem a soma.
+- **Resiliência:** retry e fallback continuam **por chamada, no gateway** (primário `claude-fake-large` 2× em `500`; equivalente `gpt-fake-large` 1×; **sem mini**, ADR 0006). O executor não repete nada. Um lote que esgota a cadeia encerra o job em `failed`: os lotes já feitos não são refeitos, os seguintes não começam e nada é publicado. Prazos: 12 s por tentativa (gateway), 25 s por lote (app), 40 s sem progresso, limite do job = lotes × 25 s + 30 s.
+- **Governança:** cada lote é uma requisição ao gateway com a chave `helpdesk-app`; orçamento e RPM podem recusar o 1º lote ou um do meio. A recusa não chega ao provider, não dispara fallback nem troca de chave, e o job termina `failed` (`model_budget_exceeded`, `model_throttled`). Status e resultado não consomem tokens.
+- **Resultados (pela borda, `docs/assincrono/evidencias/`):**
+
+| Cenário | Aceite | Estado terminal | Tempo até o terminal visível | Chamadas `topics` | Evidência |
+|---|---|---|---|---|---|
+| Mês, normal | `202` em 4,6 ms | `done`, `total_tickets: 5000`, 15 temas | 335,6 s (polling no `Retry-After`) | 34 × `claude-fake-large 200`; 222.114 / 12.162 tokens; US$ 0,848772 | `04-mensal.json`, `04b-mensal-custo-gateway.json` |
+| Dois providers inteiros em `error_500`, mês | `202` em 4,8 ms | `failed`, `model_unavailable`, `progress 0/5000` | **2,48 s** (polling 0,25 s); 5,21 s no `Retry-After` | 3 (claude 500 ×2, gpt 500); nenhum lote depois | `06-falha-total-60s.json`, `06b-falha-total-60s-resolucao.json` |
+| Primário `500`, 2 dias | `202` | `done`, igual ao normal | 24,0 s | por lote: claude 500 ×2 + gpt 200 | `05-fallback-500.json` |
+| Primário travado, 1 dia | `202` | `done` | 22,0 s | claude 504 + gpt 200 | `07a-timeout-primario.json` |
+| Tudo travado, 1 dia | `202` | `failed`, `model_timeout` | 24,3 s | claude 504 + gpt 504 | `07c-tudo-timeout.json` |
+| Dois large `500`, mini no ar | `202` | `failed`, `model_unavailable` | 2,8 s | 3; **nenhuma no mini** | `08-larges-500.json` |
+| Falha a partir do 2º lote, 3 dias | `202` | `failed`, `progress 150/443` | 12,4 s | lote 1 `200` uma vez; lote 2 a cadeia inteira; lote 3 nunca | `09-falha-intermediaria.json` |
+| 2 relatórios + F1, F2, F4, health e status | `202` × 2 | `done` × 2, isolados | — | 3 | `12-concorrencia.json` (status 2 ms; F1 1,09 s; F2 1º trecho 0,82 s) |
+
+- **Consequências:** ✅ o consumidor espera ~5 ms em vez de receber `504`; o trabalho em background tem identidade, estado, progresso real e fim garantido (`done` ou `failed`); nenhum relatório parcial é publicado. ⚠️ Estado de tarefa no servidor (perdido ao reiniciar, ADR 0012); o consumidor precisa fazer polling e tratar `failed`; o tempo total do relatório **não** diminuiu (335,6 s, contra ~5,4 min da v1) e o custo é o mesmo (US$ 0,85): o que mudou é que ninguém fica esperando e o trabalho deixou de ser órfão.
+- **Limitações:** sem retomar a partir do lote que falhou (um novo pedido refaz tudo); sem deduplicação de pedidos iguais (não exigida); encerrar o job localmente não cancela a chamada em andamento no gateway e no provider.
 
 ### 🟦 F4: extração de dados do pedido
 
@@ -209,9 +248,11 @@ Num fluxo síncrono, o consumidor confia que `200` significa "resultado utilizá
 
 ## Consequências gerais
 
+Os três padrões convivem porque cada um responde a um consumidor diferente: o síncrono (F1, F4) devolve tudo na mesma conexão; o streaming (F2) mantém a conexão mas entrega desde o 1º trecho; o assíncrono (F3) encerra a conexão em milissegundos e transfere a espera para consultas curtas. As consequências abaixo são das features síncronas (F1, F4); as da F2 e da F3 estão nas seções delas.
+
 ✅ **Benefícios**
-- Contrato HTTP da v1 preservado nas quatro rotas; nenhum cliente precisa mudar.
-- Operação simples: nenhum estado de job, nenhuma fila, nenhum serviço novo.
+- Contrato HTTP da v1 preservado em F1 e F4 (e nas entradas de F2 e F3); só a forma de entrega da F2 e da F3 mudou, de propósito.
+- Operação simples nas síncronas: nenhum estado de job, nenhuma fila. Nenhum serviço novo em nenhuma das quatro (a F3 usa memória e um thread pool do próprio processo, ADR 0012).
 - Resultado disponível no fim da mesma requisição; erros explícitos com status e `code`.
 - Tempos limitados por construção: timeout por tentativa e cadeia finita no gateway, prazo global de 14 s na app, abaixo dos 15 s exigidos e dos 30 s da borda.
 
@@ -224,4 +265,4 @@ Num fluxo síncrono, o consumidor confia que `200` significa "resultado utilizá
 
 ## Revisão
 
-Revisar quando: o enunciado fixar latência para a F4; aparecer requisito de throughput ou de atendentes simultâneos na F2; o volume da automação da F4 pedir lote; a borda mudar de prazo ou de configuração de buffering; ou o LiteLLM passar a fazer fallback depois do 1º trecho (o `MidStreamFallbackError` existe no código e hoje só age sem conteúdo gerado). A seção da F3 será concluída no Passo 15.
+Revisar quando: o enunciado fixar latência para a F4; aparecer requisito de throughput ou de atendentes simultâneos na F2; o volume da automação da F4 pedir lote; a borda mudar de prazo ou de configuração de buffering; o LiteLLM passar a fazer fallback depois do 1º trecho (o `MidStreamFallbackError` existe no código e hoje só age sem conteúdo gerado); ou a F3 precisar de durabilidade, várias réplicas ou retomada a partir do lote que falhou (ADR 0012).

@@ -36,3 +36,17 @@ class TopicsReport(BaseModel):
     end: date
     total_tickets: int
     topics: list[Topic]
+
+
+# F3 assíncrona (Passo 15): só documentação do contrato (OpenAPI). O resultado continua
+# sendo TopicsReport, igual ao da v1.
+class ReportAccepted(BaseModel):
+    job_id: str
+    state: str
+
+
+class ReportStatus(BaseModel):
+    state: str                     # pending | running | failed (done responde 303)
+    progress: str | None = None    # "<tickets de lotes concluídos>/<tickets do período>"
+    reason: str | None = None      # só em failed
+    code: str | None = None        # só em failed

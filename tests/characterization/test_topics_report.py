@@ -3,11 +3,33 @@
 Só períodos pequenos: um dia (137 tickets, ~10 s) e um período sem tickets.
 O mês inteiro passa dos 30 s da borda (dor já diagnosticada) e não é
 caracterizado aqui como sucesso.
+
+Passo 15 (ADR 0011): a ENTREGA mudou de propósito, de um JSON na resposta do POST para
+Asynchronous Request-Reply (`202` + Location, consulta de status, `303` e o resultado em
+outra URL). O RESULTADO de negócio caracterizado não mudou: o relatório recuperado tem de
+ser o mesmo golden master. As validações de entrada continuam `422` no próprio POST. Os
+goldens não foram alterados; nas tags v1-coupled e v2-decoupled este teste continua
+lendo o relatório na resposta do POST.
 """
+
+import time
 
 import pytest
 
 URL = "/reports/topics"
+
+
+def _relatorio(client, resp, limite: float = 60.0):
+    """Acompanha a tarefa aceita (202) até o 303 e devolve a resposta do resultado."""
+    assert resp.status_code == 202, resp.text
+    fim = time.monotonic() + limite
+    while time.monotonic() < fim:
+        status = client.get(resp.headers["location"], follow_redirects=False)
+        if status.status_code == 303:
+            return client.get(status.headers["location"])
+        assert status.status_code == 200 and status.json()["state"] in ("pending", "running"), status.text
+        time.sleep(0.5)
+    raise AssertionError("o relatório não ficou pronto")
 
 
 def test_relatorio_de_um_dia(client, load_golden):
@@ -15,7 +37,7 @@ def test_relatorio_de_um_dia(client, load_golden):
     esperado = load_golden("topics_2026-08-01")
 
     # Act
-    resp = client.post(URL, json=esperado["request"])
+    resp = _relatorio(client, client.post(URL, json=esperado["request"]))
 
     # Assert: total, ordem dos tópicos, contagens e exemplos
     assert resp.status_code == esperado["status"], resp.text
@@ -23,7 +45,7 @@ def test_relatorio_de_um_dia(client, load_golden):
 
 
 def test_periodo_sem_tickets(client):
-    resp = client.post(URL, json={"start": "2026-09-01", "end": "2026-09-30"})
+    resp = _relatorio(client, client.post(URL, json={"start": "2026-09-01", "end": "2026-09-30"}))
 
     assert resp.status_code == 200
     assert resp.json() == {"start": "2026-09-01", "end": "2026-09-30",

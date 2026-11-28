@@ -6,7 +6,7 @@ que rejeita degradação não pode chamá-los.
 
 import pytest
 
-from conftest import FEATURES, MINI, PRIMARY_ATTEMPTS_500, chain
+from conftest import FEATURES, MINI, PRIMARY_ATTEMPTS_500, chain, explicit_failure
 
 CATEGORIES = {"delivery", "payment", "exchange_return", "product_defect", "other"}
 PRIORITIES = {"low", "medium", "high"}
@@ -39,8 +39,12 @@ def test_rejecting_features_fail_explicitly_and_never_call_a_mini(stack, feature
 
     response, seconds = stack.run(feature)
 
-    assert response.status_code == 503
-    assert response.json() == {"detail": "O modelo está indisponível.", "code": "model_unavailable"}
+    explicit_failure(response, 503, "model_unavailable")
+    if feature == "F4":
+        assert response.json() == {"detail": "O modelo está indisponível.", "code": "model_unavailable"}
+    else:  # F3 assíncrona (Passo 15): 202 no pedido; a falha é o estado do job, sem relatório
+        assert response.json()["reason"].endswith("O modelo está indisponível.")
+        assert "topics" not in response.json()
     assert stack.sequence(feature) == [(primary, 500)] * PRIMARY_ATTEMPTS_500 + [(equivalent, 500)]
     assert not {c["model"] for c in stack.calls()} & MINI
     assert seconds <= 5

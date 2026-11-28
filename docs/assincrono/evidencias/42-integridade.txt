@@ -1,0 +1,16 @@
+== 2026-11-28T14:08:26Z
+$ git diff --stat v2-decoupled -- provider-fake/ edge/ data/
+$ git status --short -- provider-fake/ edge/ data/
+$ git diff --stat v1-coupled v2-decoupled -- tests/characterization/
+$ grep -rE "gpt-fake|claude-fake" app/ --include=*.py
+$ grep -rE "FAKE_OPENAI_KEY|FAKE_ANTHROPIC_KEY|sk-fake-openai|sk-ant-fake" app/ --include=*.py
+$ git rev-parse v1-coupled^{commit} v2-decoupled^{commit}
+80283055f02175a84c8b6bc62dacf81964ad15f0
+b637c5ae2036642c0eaffa985880691a6c9aed66
+$ git diff --stat -- compose.yaml gateway/
+$ docker compose exec app env | grep -E "GATEWAY|FAKE|MASTER|DB_PASSWORD" (nomes)
+GATEWAY_URL
+GATEWAY_API_KEY
+$ curl health pela borda
+HTTP/1.1 200 OK
+{"status":"ok"}

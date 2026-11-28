@@ -1,0 +1,104 @@
+{
+  "experimento": "08-larges-500",
+  "gerado_em": "2026-11-28T13:48:32.004+00:00",
+  "descricao": "E08: os dois large em error_500, os mini no ar; 1 dia",
+  "execucao": {
+    "periodo": {
+      "start": "2026-08-01",
+      "end": "2026-08-01"
+    },
+    "aceite": {
+      "status": 202,
+      "segundos": 0.0051,
+      "location": "/reports/topics/status/6c06673b-075a-451e-9545-f5512b85267b",
+      "retry_after": "5",
+      "corpo": {
+        "job_id": "6c06673b-075a-451e-9545-f5512b85267b",
+        "state": "pending"
+      }
+    },
+    "falha": {
+      "state": "failed",
+      "progress": "0/137",
+      "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+      "code": "model_unavailable"
+    },
+    "terminal_s": 2.788,
+    "estados_vistos": [
+      "running 0/137",
+      "failed 0/137"
+    ],
+    "consultas_total": 11,
+    "consultas_amostra": [
+      {
+        "t": 0.258,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/137",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 0.511,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/137",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.7
+      },
+      {
+        "t": 2.535,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/137",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 2.788,
+        "http": 200,
+        "estado": "failed",
+        "progress": "0/137",
+        "retry_after": null,
+        "location": null,
+        "resposta_ms": 2.9
+      }
+    ]
+  },
+  "chamadas": [
+    {
+      "ts": "2026-11-28T13:48:27.761+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 6132,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:48:28.737+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 6132,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:48:30.222+00:00",
+      "provider": "openai",
+      "model": "gpt-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 6132,
+      "output_tokens": null,
+      "duration_ms": 1
+    }
+  ],
+  "modelos_mini_chamados": []
+}

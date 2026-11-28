@@ -1,0 +1,519 @@
+{
+  "experimento": "09-falha-intermediaria",
+  "gerado_em": "2026-11-28T13:48:46.937+00:00",
+  "descricao": "E09: 3 dias; falha de todos os destinos a partir do 2º lote",
+  "falha_ligada_em": "2026-11-28T13:48:33.076+00:00",
+  "execucao": {
+    "periodo": {
+      "start": "2026-08-01",
+      "end": "2026-08-03"
+    },
+    "aceite": {
+      "status": 202,
+      "segundos": 0.0042,
+      "location": "/reports/topics/status/ff7d74c4-8bf8-4d0f-9072-a3bb61512de7",
+      "retry_after": "5",
+      "corpo": {
+        "job_id": "ff7d74c4-8bf8-4d0f-9072-a3bb61512de7",
+        "state": "pending"
+      }
+    },
+    "consultas": [
+      {
+        "t": 0.257,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.5
+      },
+      {
+        "t": 0.51,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 0.763,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.8
+      },
+      {
+        "t": 1.016,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.8
+      },
+      {
+        "t": 1.268,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.5
+      },
+      {
+        "t": 1.522,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.3
+      },
+      {
+        "t": 1.776,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.1
+      },
+      {
+        "t": 2.028,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.8
+      },
+      {
+        "t": 2.281,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.7
+      },
+      {
+        "t": 2.534,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 2.788,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 3.041,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.1
+      },
+      {
+        "t": 3.295,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.2
+      },
+      {
+        "t": 3.548,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 3.8,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.6
+      },
+      {
+        "t": 4.053,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.9
+      },
+      {
+        "t": 4.306,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.3
+      },
+      {
+        "t": 4.559,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.9
+      },
+      {
+        "t": 4.812,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.9
+      },
+      {
+        "t": 5.065,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.2
+      },
+      {
+        "t": 5.318,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.5
+      },
+      {
+        "t": 5.571,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.9
+      },
+      {
+        "t": 5.824,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.9
+      },
+      {
+        "t": 6.077,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.1
+      },
+      {
+        "t": 6.33,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 6.583,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.8
+      },
+      {
+        "t": 6.837,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 7.09,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.1
+      },
+      {
+        "t": 7.343,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.2
+      },
+      {
+        "t": 7.597,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 7.851,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.1
+      },
+      {
+        "t": 8.104,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.8
+      },
+      {
+        "t": 8.356,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.4
+      },
+      {
+        "t": 8.609,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.1
+      },
+      {
+        "t": 8.863,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 9.115,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.7
+      },
+      {
+        "t": 9.368,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.8
+      },
+      {
+        "t": 9.621,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.9
+      },
+      {
+        "t": 9.874,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.9
+      },
+      {
+        "t": 10.127,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.7
+      },
+      {
+        "t": 10.379,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.3
+      },
+      {
+        "t": 10.633,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 10.886,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.8
+      },
+      {
+        "t": 11.139,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 11.392,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.6
+      },
+      {
+        "t": 11.645,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 11.898,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.1
+      },
+      {
+        "t": 12.151,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/443",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 12.404,
+        "http": 200,
+        "estado": "failed",
+        "progress": "150/443",
+        "retry_after": null,
+        "location": null,
+        "resposta_ms": 3.0
+      }
+    ],
+    "falha": {
+      "state": "failed",
+      "progress": "150/443",
+      "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+      "code": "model_unavailable"
+    },
+    "terminal_s": 12.404,
+    "estados_vistos": [
+      "running 0/443",
+      "running 150/443",
+      "failed 150/443"
+    ]
+  },
+  "chamadas": [
+    {
+      "ts": "2026-11-28T13:48:33.071+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 200,
+      "input_tokens": 6711,
+      "output_tokens": 361,
+      "duration_ms": 9826
+    },
+    {
+      "ts": "2026-11-28T13:48:42.910+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 6637,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:48:43.561+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 6637,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:48:45.239+00:00",
+      "provider": "openai",
+      "model": "gpt-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 6637,
+      "output_tokens": null,
+      "duration_ms": 1
+    }
+  ]
+}

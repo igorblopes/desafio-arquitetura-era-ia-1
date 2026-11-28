@@ -1,0 +1,109 @@
+{
+  "roteiro": "falha-60s",
+  "inicio_utc": "2026-11-28T13:49:57.722+00:00",
+  "periodo": {
+    "start": "2026-08-01",
+    "end": "2026-08-31"
+  },
+  "modos_do_provider": {
+    "providers": {
+      "openai": "error_500",
+      "anthropic": "error_500"
+    },
+    "models": {},
+    "effective_by_model": {
+      "gpt-fake-large": "error_500",
+      "gpt-fake-mini": "error_500",
+      "claude-fake-large": "error_500",
+      "claude-fake-mini": "error_500"
+    }
+  },
+  "aceite": {
+    "status": 202,
+    "segundos": 0.0048,
+    "location": "/reports/topics/status/d348edb2-3141-4749-a579-c974a7a45808",
+    "retry_after": "5",
+    "corpo": {
+      "job_id": "d348edb2-3141-4749-a579-c974a7a45808",
+      "state": "pending"
+    }
+  },
+  "consultas": [
+    {
+      "t": 0.208,
+      "http": 200,
+      "estado": "running",
+      "progress": "0/5000",
+      "retry_after": "5",
+      "location": null,
+      "resposta_s": 0.0028
+    },
+    {
+      "t": 5.213,
+      "http": 200,
+      "estado": "failed",
+      "progress": "0/5000",
+      "retry_after": null,
+      "location": null,
+      "resposta_s": 0.0052
+    }
+  ],
+  "edge_504": 0,
+  "falha": {
+    "state": "failed",
+    "progress": "0/5000",
+    "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+    "code": "model_unavailable"
+  },
+  "estado_final": "failed",
+  "tempo_ate_terminal_s": 5.213,
+  "chamadas": [
+    {
+      "ts": "2026-11-28T13:49:57.774+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "status": 500,
+      "input_tokens": 6711,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:49:58.750+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "status": 500,
+      "input_tokens": 6711,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:49:59.909+00:00",
+      "provider": "openai",
+      "model": "gpt-fake-large",
+      "status": 500,
+      "input_tokens": 6711,
+      "output_tokens": null,
+      "duration_ms": 1
+    }
+  ],
+  "resumo_chamadas": {
+    "total": 3,
+    "por_modelo_status": {
+      "claude-fake-large 500": 2,
+      "gpt-fake-large 500": 1
+    },
+    "tokens_entrada": 20133,
+    "tokens_saida": 0
+  },
+  "criterios": {
+    "202": true,
+    "aceite_ate_1s": true,
+    "location": true,
+    "retry_after": true,
+    "sem_504_da_borda": true,
+    "failed": true,
+    "falha_ate_60s": true,
+    "motivo": true,
+    "nenhum_lote_depois_da_falha": true
+  }
+}

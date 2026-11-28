@@ -1,0 +1,43 @@
+component                     ca  ce     i     a     d  classes  zona-de-dor
+adapters.gateway               1   2  0.67  0.00  0.33  0/1      -
+classification                 1   2  0.67  0.00  0.33  0/0      -
+config                         4   0  0.00  0.00  1.00  0/0      SIM
+extraction                     1   2  0.67  0.00  0.33  0/0      -
+jobs                           1   0  0.00  0.00  1.00  0/7      SIM
+main                           0  10  1.00  0.00  0.00  0/0      -
+ports                          7   0  0.00  0.67  0.33  2/3      -
+report                         1   4  0.80  0.00  0.20  0/1      -
+schemas                        5   0  0.00  0.00  1.00  0/8      SIM
+sse                            1   1  0.50  0.00  0.50  0/0      -
+suggestion                     1   2  0.67  0.00  0.33  0/0      -
+tickets                        1   1  0.50  0.00  0.50  0/0      -
+
+arestas (24):
+  adapters.gateway -> config
+  adapters.gateway -> ports
+  classification -> ports
+  classification -> schemas
+  extraction -> ports
+  extraction -> schemas
+  main -> adapters.gateway
+  main -> classification
+  main -> config
+  main -> extraction
+  main -> jobs
+  main -> ports
+  main -> report
+  main -> schemas
+  main -> sse
+  main -> suggestion
+  report -> config
+  report -> ports
+  report -> schemas
+  report -> tickets
+  sse -> ports
+  suggestion -> ports
+  suggestion -> schemas
+  tickets -> config
+soma Ca = 24, soma Ce = 24 (ok)
+
+CSV: docs/assincrono/metricas/async-execution-step-15.csv
+PNG: docs/assincrono/metricas/async-execution-step-15.png

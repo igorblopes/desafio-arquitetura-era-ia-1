@@ -7,7 +7,7 @@ Fork de trabalho do desafio **Arquitetura na Era da IA** (Full Cycle). O enuncia
 
 ## Visão geral
 
-O helpdesk tem quatro funcionalidades de IA: classificação de tickets (F1) e extração de dados do pedido (F4), síncronas; sugestão de resposta (F2), entregue em **streaming SSE** desde o Passo 14; e relatório de temas (F3), ainda síncrono até o Passo 15. A aplicação é **desacoplada** dos providers (Passo 09, tag `v2-decoupled`), **resiliente** a falha de provider (timeout, retry e fallback, Passos 10 e 11) e **governada** no gateway (Passo 12): consome com uma chave virtual própria, com preço por modelo, orçamento e limite de requisições aplicados antes do provider:
+O helpdesk tem quatro funcionalidades de IA: classificação de tickets (F1) e extração de dados do pedido (F4), síncronas; sugestão de resposta (F2), entregue em **streaming SSE** desde o Passo 14; e relatório de temas (F3), **assíncrono** (Asynchronous Request-Reply) desde o Passo 15: o pedido recebe `202` em milissegundos e o relatório é consultado depois. A aplicação é **desacoplada** dos providers (Passo 09, tag `v2-decoupled`), **resiliente** a falha de provider (timeout, retry e fallback, Passos 10 e 11) e **governada** no gateway (Passo 12): consome com uma chave virtual própria, com preço por modelo, orçamento e limite de requisições aplicados antes do provider:
 
 - cada feature pede uma **capacidade lógica** (`ticket-classification`, `reply-suggestion`, `topics-report`, `order-extraction`) por um contrato pequeno: `ports.LanguageModel.complete(capability, prompt)` (texto inteiro, F1/F3/F4) ou `ports.StreamingLanguageModel.stream(capability, prompt)` (trechos em ordem, F2);
 - um único adapter (`app/helpdesk/adapters/gateway.py`) fala com o **AI Gateway** (LiteLLM Proxy, serviço `gateway`), e só `main.py` o conhece;
@@ -35,11 +35,12 @@ flowchart LR
 | todas as chamadas pelo gateway, com capacidades lógicas | alta disponibilidade do gateway e contadores compartilhados (Redis) |
 | troca de modelo só na configuração do gateway | cancelamento da geração no provider quando o atendente desiste |
 | streaming SSE de ponta a ponta na F2, 1º trecho em 0,82 s ([ADR 0011](docs/adr/0011-execution-modes.md)) | |
-| credenciais dos providers fora da aplicação; timeout, retry limitado e backoff ([ADR 0005](docs/adr/0005-resilience-policy.md)) | relatório mensal assíncrono (Passo 15) |
+| credenciais dos providers fora da aplicação; timeout, retry limitado e backoff ([ADR 0005](docs/adr/0005-resilience-policy.md)) | tarefas da F3 duráveis e compartilhadas entre réplicas (hoje em memória de um processo, [ADR 0012](docs/adr/0012-in-process-report-jobs.md)) |
 | fallback técnico nas 4 capacidades e mini só na F1/F2 ([ADR 0006](docs/adr/0006-fallback-policy.md)) | |
+| relatório do mês (5.000 tickets) assíncrono: `202` em ~5 ms, `done` em 335,6 s, `failed` em 2,5 s com tudo fora ([ADR 0011](docs/adr/0011-execution-modes.md), [ADR 0012](docs/adr/0012-in-process-report-jobs.md)) | |
 | chave virtual por consumidor, preço dos 4 modelos, orçamento e RPM com recusa antes do provider ([ADR 0010](docs/adr/0010-gateway-governance.md)) | |
 
-Com um provider fora do ar, cada feature é atendida pelo modelo `large` equivalente do outro provider; com os dois `large` fora, F1 e F2 usam um `mini` e F3 e F4 falham explicitamente (`503`); com o gateway fora do ar, as quatro falham. Detalhes do passo em [docs/v2/relatorio-v2.md](docs/v2/relatorio-v2.md).
+Com um provider fora do ar, cada feature é atendida pelo modelo `large` equivalente do outro provider; com os dois `large` fora, F1 e F2 usam um `mini`, a F4 falha explicitamente (`503`) e o relatório da F3 termina em `failed` com motivo; com o gateway fora do ar, as quatro falham. Detalhes do passo em [docs/v2/relatorio-v2.md](docs/v2/relatorio-v2.md).
 
 ## Como rodar
 
@@ -94,7 +95,7 @@ docker run --rm -v "${PWD}:/w" -w /w -e PYTHONDONTWRITEBYTECODE=1 \
 | `HELPDESK_BASE_URL` | `http://localhost:8000` | Borda (edge) do helpdesk |
 | `PROVIDER_ADMIN_URL` | `http://localhost:8090` | Admin do provider-fake (reset para o modo `normal`) |
 
-Resultado esperado: `32 passed` em cerca de 60 s (F1 13, F4 9, F2 4, F3 6). A F2 leva ~16 s por caso e a F3 (um dia) ~10 s, ambas abaixo dos 30 s da borda. A suíte é a mesma da `v1-coupled` (`git diff v1-coupled -- tests/characterization/` vazio).
+Resultado esperado: `32 passed` em cerca de 60 s (F1 13, F4 9, F2 4, F3 6). A F2 leva ~16 s por caso e a F3 (um dia) ~10 s. Os testes das tags são os mesmos (`git diff v1-coupled v2-decoupled -- tests/characterization/` vazio); na `main`, dois testes mudaram só a forma de ler a entrega, nunca os goldens: a F2 reconstrói o texto a partir dos eventos SSE (Passo 14) e a F3 acompanha o `202` até o `303` e compara o relatório recuperado (Passo 15).
 
 Os valores esperados vêm de respostas reais observadas (golden masters em `tests/characterization/expected/`). Uma falha significa que o comportamento mudou: confira se a mudança foi intencional antes de atualizar qualquer expectativa. Detalhes em [docs/caracterizacao/relatorio-caracterizacao.md](docs/caracterizacao/relatorio-caracterizacao.md).
 
@@ -300,6 +301,71 @@ docker run --rm --network desafio-arquitetura-era-ia-1_default --env-file .env -
 
 Relatório: [docs/streaming/relatorio-streaming.md](docs/streaming/relatorio-streaming.md).
 
+### 11. Testar o relatório assíncrono da F3 (Passo 15)
+
+Os testes da F3 ficam em `tests/execution/`: `test_job_lifecycle.py` e `test_report_processing.py` (máquina de estados, prazos, capacidade, lotes, agregação e contrato HTTP com o código real em processo, sem Docker), `test_async_report.py`, `test_report_failures.py` e `test_report_latency.py` (pela borda, com gateway e provider reais) e `test_report_governance.py` (app em processo contra o gateway real, com chaves efêmeras). Rodam junto com a suíte da seção 9 ou sozinhos:
+
+```bash
+docker run --rm -v "${PWD}:/w" -w /w -e PYTHONDONTWRITEBYTECODE=1 \
+  -e HELPDESK_BASE_URL=http://host.docker.internal:8000 -e PROVIDER_ADMIN_URL=http://host.docker.internal:8090 \
+  -e GATEWAY_URL=http://host.docker.internal:4000 python:3.12-slim \
+  sh -c "pip install -q -r tests/execution/requirements.txt && python -m pytest tests/execution -v -p no:cacheprovider -k 'job or report'"
+```
+
+Resultado registrado (`docs/assincrono/evidencias/40-todas-as-suites.txt`): `tests/execution` inteira com `162 passed, 1 skipped` em ~11,5 min (91 dos Passos 13 e 14 + 71 da F3); caracterização 32, resiliência 33, fallback 42 e governança 33, todas passando com a F3 assíncrona. O relatório do mês inteiro (~5,6 min, ~US$ 0,85 do orçamento do `helpdesk-app`) é o `skipped`: só roda quando pedido: acrescente `-e RUN_MONTHLY_REPORT=1`. Demonstração passo a passo, sem Python no host (no Windows, use Git Bash ou `curl.exe`):
+
+```bash
+# 1. providers em modo normal
+curl -s -X POST http://localhost:8090/admin/reset
+
+# 2. pedir o relatório do mês: 202 imediato, com Location e Retry-After
+curl -sS -i -X POST http://localhost:8000/reports/topics -H "Content-Type: application/json" \
+  -d '{"start": "2026-08-01", "end": "2026-08-31"}' -w '\nTempo de aceite: %{time_total}s\n'
+
+# 3. consultar o status no endereço do Location, a cada Retry-After (5 s), SEM seguir redirecionamento
+curl -sS -i http://localhost:8000/reports/topics/status/<id>
+#   200 {"state":"running","progress":"1800/5000"}  ...  depois  303 + location: /reports/topics/<id>
+
+# 4. recuperar o resultado (pode repetir: não chama o modelo de novo)
+curl -sS -i http://localhost:8000/reports/topics/<id>     # 200 {"start":...,"total_tickets":5000,"topics":[...]}
+
+# 5. as 34 chamadas da tarefa topics
+curl -s "http://localhost:8090/admin/calls?last=40"
+
+# 6. falha em até 60 s: os dois providers INTEIROS em error_500 (sem "model")
+curl -s -X POST http://localhost:8090/admin/failures -H "Content-Type: application/json" -d '{"provider": "openai", "mode": "error_500"}'
+curl -s -X POST http://localhost:8090/admin/failures -H "Content-Type: application/json" -d '{"provider": "anthropic", "mode": "error_500"}'
+curl -sS -i -X POST http://localhost:8000/reports/topics -H "Content-Type: application/json" \
+  -d '{"start": "2026-08-01", "end": "2026-08-31"}'
+curl -sS -i http://localhost:8000/reports/topics/status/<id>
+#   200 {"state":"failed","progress":"0/5000","reason":"Não foi possível concluir o relatório. O modelo está indisponível.","code":"model_unavailable"}
+
+# 7. restaurar os providers
+curl -s -X POST http://localhost:8090/admin/reset
+```
+
+Instrumento de validação (ciclo completo com relógio monotônico, sem seguir o `303` sozinho, critérios conferidos e evidência em JSON; restaura os providers no fim):
+
+```bash
+# mensal: 202 em <= 1 s, done, 5.000 tickets, 34 chamadas topics 200, 2ª leitura sem chamadas
+# falha-60s: dois providers em error_500, failed com motivo em <= 60 s, nenhum 504
+docker run --rm -v "${PWD}:/w" -w /w -e HELPDESK_BASE_URL=http://host.docker.internal:8000 \
+  -e PROVIDER_ADMIN_URL=http://host.docker.internal:8090 python:3.12-slim \
+  sh -c "pip install -q httpx && python docs/assincrono/validar_relatorio.py falha-60s"
+```
+
+Experimentos com evidência em JSON (`docs/assincrono/evidencias/`), um por vez e nunca junto com as suítes (o provider é estado global):
+
+```bash
+# baseline | aceite | status | resultado | fallback-500 | timeout-primario | slow-primario |
+# tudo-timeout | larges-500 | falha-intermediaria | invalidas | concorrencia | capacidade
+docker run --rm -v "${PWD}:/w" -w /w -e HELPDESK_BASE_URL=http://host.docker.internal:8000 \
+  -e PROVIDER_ADMIN_URL=http://host.docker.internal:8090 python:3.12-slim \
+  sh -c "pip install -q httpx && python docs/assincrono/sondas_assincrono.py falha-intermediaria"
+```
+
+Relatório: [docs/assincrono/relatorio-assincrono.md](docs/assincrono/relatorio-assincrono.md).
+
 ## Roteiro de governança
 
 O gateway aplica as políticas por **chave virtual**, antes de encaminhar ao provider ([ADR 0010](docs/adr/0010-gateway-governance.md)). As chaves são criadas pelo `gateway-bootstrap` em todo `docker compose up`, com os valores do `.env` ([ADR 0008](docs/adr/0008-key-bootstrap-service.md)):
@@ -388,7 +454,7 @@ A aplicação pede **capacidades lógicas**; o gateway decide qual modelo físic
 |---|---|---|---|---|---|---|---|
 | `ticket-classification` | F1 classificação | `openai/gpt-fake-large` | `anthropic/claude-fake-large` | `openai/gpt-fake-mini` | 2 / 1 / 1 (total 4) | 3 / 3 / 2 s | 14 s |
 | `reply-suggestion` | F2 sugestão (streaming) | `anthropic/claude-fake-large` | `openai/gpt-fake-large` | `anthropic/claude-fake-mini` | 2 / 1 / 1 (total 4), só antes do 1º trecho | silêncio 4 / 4 / 2 s (`stream_timeout`) | silêncio 15 s, 1º trecho 15 s, total 60 s |
-| `topics-report` | F3 relatório | `anthropic/claude-fake-large` | `openai/gpt-fake-large` | — (rejeitado) | 2 / 1 (total 3), por lote | 12 / 12 s | 25 s por lote |
+| `topics-report` | F3 relatório (assíncrono) | `anthropic/claude-fake-large` | `openai/gpt-fake-large` | — (rejeitado) | 2 / 1 (total 3), por lote | 12 / 12 s | 25 s por lote; no job: 40 s sem progresso e lotes × 25 s + 30 s ao todo |
 | `order-extraction` | F4 extração | `openai/gpt-fake-large` | `anthropic/claude-fake-large` | — (rejeitado) | 2 / 1 (total 3) | 3 / 3 s | 14 s |
 
 No primário, as 2 tentativas valem para `500`/`503`; `429`, timeout e `4xx` têm 1 tentativa e migram direto. `max_tokens` 2000 em todos os destinos Anthropic e nos de F2/F3. Na F2 (fluxo) o timeout por tentativa é de **silêncio** (sem bytes), não de duração: uma geração saudável de ~16 s nunca é cortada; os destinos da F2 mantêm `timeout: 20` só para chamadas sem streaming, que a app não faz mais.
@@ -401,10 +467,20 @@ Comportamento quando os **dois modelos `large`** estão indisponíveis (falha po
 |---|---|---|---|---|
 | F1 | sim (`gpt-fake-mini`) | classificação pelo mini, mesmo contrato | `200` em 2,3 s | cliente esperando na abertura; mini igual ao large em 1.000/1.000 tickets |
 | F2 | sim (`claude-fake-mini`) | sugestão mais curta (~44% do texto), também em streaming | `200` + `event: end`; 1º trecho em 2,6–2,7 s, fim em 4,5–4,7 s (Passo 14) | o atendente revisa e edita antes de enviar |
-| F3 | não | falha explícita, nenhum relatório parcial | `503 model_unavailable` em 3,0 s | ninguém espera e dá para reprocessar; um agregado errado não avisa ninguém |
+| F3 | não | `POST` aceito (`202`); o lote esgota a cadeia e o job termina em `failed` com `reason` e `code` `model_unavailable`; nenhum relatório parcial (`GET` do resultado: `409`) | `202` em ~5 ms; `failed` visível em 2,8 s, 3 chamadas, nenhuma ao mini (Passo 15, `docs/assincrono/evidencias/08-larges-500.json`) | ninguém espera e dá para pedir de novo; um agregado errado não avisa ninguém |
 | F4 | não | falha explícita, sem campos nulos artificiais | `503 model_unavailable` em 2,4 s | automação sem revisão; o mini errou o pedido em 150/1.000 e omitiu o produto em 192/1.000 |
 
-Com os dois providers inteiros fora, as quatro respondem `503` em cerca de 2 s (4 chamadas na F1/F2, 3 na F3/F4). A tabela muda de novo quando a F3 virar assíncrona (Passo 15).
+Com os dois providers inteiros fora, F1, F2 e F4 respondem `503` em cerca de 2 s (4 chamadas na F1/F2, 3 na F4); a F3 aceita o pedido (`202`) e o job aparece `failed` em 2,5 s (3 chamadas, só o 1º lote). Na F3 o comportamento não é mais descrito pelo status do `POST`, que é sempre `202` para uma entrada válida, e sim pelo **estado terminal** do job:
+
+| F3 (assíncrona) | Retry | Fallback | Estado terminal | Comportamento |
+|---|---|---|---|---|
+| Falha transitória de um lote (`500`/`503` passageiro) | primário 1× no gateway | se persistir, equivalente | `done` | o lote é somado uma vez; o progresso só avança quando ele volta |
+| Primário travado ou lento | não (timeout não repete) | equivalente aos 12 s | `done` | 22,0 s para 1 dia |
+| Primário em `500` | 1× | equivalente | `done`, igual ao normal | 3 chamadas por lote |
+| Dois providers fora | 1× no primário | equivalente, sem mini | `failed` `model_unavailable` | 2,5 s; lotes seguintes não começam |
+| Orçamento esgotado | não | não | `failed` `model_budget_exceeded` | recusa no gateway, sem chamada ao provider |
+| RPM da chave | não | não | `failed` `model_throttled` | idem; o lote recusado não chega ao provider |
+| Falha inesperada (saída inválida, defeito, encerramento, sem progresso) | não | não | `failed` (`model_invalid_output`, `report_error`, `job_interrupted`, `job_stalled`) | nada publicado; motivo sem detalhe interno |
 
 **F2 em streaming: o momento da falha decide** ([ADR 0006, revisão do Passo 14](docs/adr/0006-fallback-policy.md)):
 
@@ -424,21 +500,22 @@ Com os dois providers inteiros fora, as quatro respondem `503` em cerca de 2 s (
 | Migra sem repetir | `429` do provider, timeout, falha de conexão; nos destinos de fallback, qualquer erro (1 tentativa) |
 | Não repete | `400`, `401`, `403`, `404`, contexto excedido, política de conteúdo (o LiteLLM ainda percorre a cadeia em `400` na F1/F4, cada destino uma vez) |
 | Backoff | LiteLLM: 0,5 s × 2ⁿ + jitter de 0 a 0,75 s, mais uma pausa depois da última tentativa; só no primário |
-| Deadline | uma chamada HTTP da app ao gateway: trocar de destino não reinicia o prazo (14 s F1/F4, 25 s F3 por lote). F2 (fluxo, Passo 14): 15 s de silêncio, 15 s até o 1º trecho e 60 s de total |
+| Deadline | uma chamada HTTP da app ao gateway: trocar de destino não reinicia o prazo (14 s F1/F4, 25 s F3 por lote). F2 (fluxo, Passo 14): 15 s de silêncio, 15 s até o 1º trecho e 60 s de total. F3 (job, Passo 15): 40 s sem lote concluído, lotes × 25 s + 30 s ao todo, 30 min para começar |
+| Job (F3) | o executor não repete nada; o 1º lote que esgota a cadeia encerra o job em `failed`; lotes feitos não são refeitos, os seguintes não começam, nada parcial é publicado |
 | Fluxo (F2) | retry e fallback só antes do 1º trecho; depois dele, `event: error` e fim do fluxo, sem nova geração |
 | Esgotou | `503` (`model_timeout`, `model_rate_limited`, `model_unavailable`) ou `502` (`model_rejected`), corpo `{"detail", "code"}` |
 
-Resultados do Passo 11: `500` no primário vira `200` pelo equivalente (F1 2,8 s, F4 3,6 s, F2 18,1 s, F3 12,4 s); F1 com o primário travado responde em 4,1 s; nenhum `504` da borda. Limitações: a F3 do mês continua passando da borda. A limitação da F2 travada (`503` aos 25 s com cadeia órfã) foi resolvida no Passo 14: em fluxo, o primário travado é cortado por 4 s de silêncio e o equivalente entrega o 1º trecho aos 4,8 s. Detalhes em [docs/fallback/relatorio-fallback.md](docs/fallback/relatorio-fallback.md) e, para o Passo 10, [docs/resiliencia/relatorio-resiliencia.md](docs/resiliencia/relatorio-resiliencia.md).
+Resultados do Passo 11: `500` no primário vira `200` pelo equivalente (F1 2,8 s, F4 3,6 s, F2 18,1 s, F3 12,4 s); F1 com o primário travado responde em 4,1 s; nenhum `504` da borda. A F3 do mês deixou de passar da borda no Passo 15: o pedido é aceito em ~5 ms e o trabalho segue em background. A limitação da F2 travada (`503` aos 25 s com cadeia órfã) foi resolvida no Passo 14: em fluxo, o primário travado é cortado por 4 s de silêncio e o equivalente entrega o 1º trecho aos 4,8 s. Detalhes em [docs/fallback/relatorio-fallback.md](docs/fallback/relatorio-fallback.md) e, para o Passo 10, [docs/resiliencia/relatorio-resiliencia.md](docs/resiliencia/relatorio-resiliencia.md).
 
 ## Fluxos
 
-Os quatro fluxos seguem o mesmo caminho: `edge` → `main` → feature → contrato (`ports`) → `adapters.gateway` → `gateway` → provider, com rotas `def`. F1, F3 e F4 respondem só no fim, com o contrato HTTP da v1. A F2 entrega em streaming SSE desde o Passo 14: mesma rota e mesma entrada, formato de entrega alterado de propósito (seção seguinte).
+Os quatro fluxos seguem o mesmo caminho: `edge` → `main` → feature → contrato (`ports`) → `adapters.gateway` → `gateway` → provider, com rotas `def`. F1 e F4 respondem só no fim, com o contrato HTTP da v1. A F2 entrega em streaming SSE desde o Passo 14 e a F3 é assíncrona desde o Passo 15 (o relatório roda num thread pool da app, fora da requisição): mesmas rotas e mesmas entradas, formato de entrega alterado de propósito (seções seguintes).
 
 | Fluxo | Rota | Capacidade | Chamadas ao modelo | Tempo típico |
 |---|---|---|---|---|
 | F1 classificação | `POST /tickets/classification` | `ticket-classification` | 1; JSON validado (502 se não for objeto JSON ou se a categoria ou a prioridade não existir) | ~1,1 s |
 | F2 sugestão | `POST /tickets/reply-suggestion` | `reply-suggestion` | 1, em streaming; cada trecho repassado assim que chega | 1º trecho ~0,82 s; completo ~16,1 s |
-| F3 relatório | `POST /reports/topics` | `topics-report` | 1 por lote de 150 tickets do período, em série; temas somados e ordenados | ~10 s por dia; o mês passa dos 30 s da borda (Dor 1) |
+| F3 relatório | `POST /reports/topics` → `202`; `GET /reports/topics/status/{id}`; `GET /reports/topics/{id}` | `topics-report` | 1 por lote de 150 tickets do período, em série, em background; temas somados e ordenados | aceite ~5 ms; ~10 s por dia de processamento; o mês 335,6 s |
 | F4 extração | `POST /tickets/extraction` | `order-extraction` | 1; JSON validado (502 se faltar um dos dois campos, se o número não for `#` + 6 dígitos ou se o produto não for texto) | ~1,1–1,2 s |
 
 ```bash
@@ -453,8 +530,11 @@ curl -N -s -X POST localhost:8000/tickets/reply-suggestion -H "Content-Type: app
 # event: end
 # data: {"ticket_id": "TK-00042"}
 
-curl -s -X POST localhost:8000/reports/topics -H "Content-Type: application/json" \
+curl -s -i -X POST localhost:8000/reports/topics -H "Content-Type: application/json" \
   -d '{"start": "2026-08-01", "end": "2026-08-01"}'
+# HTTP/1.1 202 Accepted / location: /reports/topics/status/<id> / retry-after: 5
+curl -s -i localhost:8000/reports/topics/status/<id>     # 200 running ... depois 303 + location
+curl -s localhost:8000/reports/topics/<id>
 # {"start":"2026-08-01","end":"2026-08-01","total_tickets":137,"topics":[...]}
 
 curl -s -X POST localhost:8000/tickets/extraction -H "Content-Type: application/json" \
@@ -569,6 +649,71 @@ O `200` é enviado junto com o 1º trecho e não pode mais mudar: depois disso, 
 
 Condições: Docker Desktop no Windows, um consumidor por vez, provider-fake determinístico (`claude-fake-large`: 0,8 s até o 1º token, 40 tokens/s). Medir: `docs/streaming/medir_sse.py` (relógio monotônico; conta só eventos `data` com texto). Limites: no gateway, 4 s de silêncio por tentativa (mini 2 s); na app, 15 s de silêncio, 15 s até o 1º trecho e 60 s de total; sem heartbeat (o maior silêncio legítimo, ~10 s, cabe nos 30 s da borda). Se o atendente fecha a conexão, a app fecha a conexão com o gateway e o gateway encerra a geração no provider (1,3 s em vez de 16 s). Limitações: fluxo interrompido (falha no meio ou desconexão) é subcontado no gateway (entrada + 1 token de saída); acima de ~40 fluxos simultâneos o 1º trecho passa de 1,5 s (45 simultâneos: máx. 1,84 s); texto parcial não é retomado (uma nova sugestão é uma nova requisição). Detalhes em [docs/streaming/relatorio-streaming.md](docs/streaming/relatorio-streaming.md).
 
+### Fluxo assíncrono: F3 (Passo 15, [ADR 0011](docs/adr/0011-execution-modes.md) e [ADR 0012](docs/adr/0012-in-process-report-jobs.md))
+
+Ninguém fica na tela esperando o relatório do mês: o painel pede, guarda o endereço e volta depois. Por isso a F3 é **Asynchronous Request-Reply**: o `POST` só valida, registra a tarefa e a entrega a um executor em background, e responde `202` em milissegundos. O processamento (34 lotes em série, ~5,6 min) acontece fora da requisição; o painel acompanha pelo status e busca o resultado quando ele existe. A rota e a entrada não mudaram; o relatório recuperado é o mesmo da v1.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as Painel
+    participant E as edge (nginx)
+    participant A as app (rotas)
+    participant J as JobStore + JobRunner
+    participant R as report.topics (thread report-job)
+    participant G as gateway
+    P->>E: POST /reports/topics {start, end}
+    E->>A: repassa
+    A->>A: valida o período (422 se inválido)
+    A->>J: admite (503 se não há vaga) e registra pending
+    J-->>R: entrega ao thread pool (não espera)
+    A-->>P: 202 + Location /reports/topics/status/{id} + Retry-After: 5
+    R->>J: running, progress 0/5000
+    loop 34 lotes, um depois do outro
+        R->>G: complete(topics-report, lote de 150)
+        G-->>R: temas do lote (retry e fallback dentro do gateway)
+        R->>J: progress +150 (só depois do lote)
+    end
+    R->>J: done + resultado (mesma transição)
+    P->>A: GET /reports/topics/status/{id} (a cada Retry-After)
+    A-->>P: 200 running "1800/5000" ... 303 + Location /reports/topics/{id}
+    P->>A: GET /reports/topics/{id}
+    A-->>P: 200 relatório (lido da memória, sem chamar o modelo)
+```
+
+| Operação | Método e rota | Respostas |
+|---|---|---|
+| Solicitar | `POST /reports/topics` com `{"start": "AAAA-MM-DD", "end": "AAAA-MM-DD"}` | `202` + `Location: /reports/topics/status/{id}` + `Retry-After: 5` + corpo `{"job_id": "<uuid>", "state": "pending"}` · `422` período inválido (nenhuma tarefa criada) · `503 {"detail", "code": "report_capacity_exceeded"}` + `Retry-After: 30` quando já há 6 relatórios não terminais |
+| Consultar (pendente) | `GET /reports/topics/status/{id}` | `200 {"state": "pending"}` + `Retry-After: 5` |
+| Consultar (em execução) | idem | `200 {"state": "running", "progress": "1800/5000"}` + `Retry-After: 5` (`progress` = tickets de lotes concluídos / tickets do período; aparece quando o total é conhecido) |
+| Consultar (falhou) | idem | `200 {"state": "failed", "progress": "0/5000", "reason": "Não foi possível concluir o relatório. <motivo>", "code": "model_unavailable"}`, sem `Retry-After` |
+| Consultar (concluído) | idem | `303 See Other` + `Location: /reports/topics/{id}` |
+| Recuperar | `GET /reports/topics/{id}` | `200` + `{"start", "end", "total_tickets", "topics": [{"topic", "count", "examples"}]}` · `409 {"detail", "code": "report_not_done", "state"}` + `Location` do status, se ainda não concluiu ou falhou |
+| Id inexistente ou malformado | qualquer `GET` acima | `404 {"detail": "Relatório não encontrado", "code": "report_not_found"}` |
+
+O `200` de uma consulta significa "a consulta funcionou", não "o relatório deu certo": o estado está no corpo. Um job **nunca fica indefinidamente em `running`**: cada lote tem 25 s de prazo, 40 s sem lote concluído viram `failed` (`job_stalled`) e o job inteiro tem teto de lotes × 25 s + 30 s. `code` possíveis em `failed`: `model_unavailable`, `model_timeout`, `model_rate_limited`, `model_budget_exceeded`, `model_throttled`, `model_rejected`, `model_invalid_output`, `job_stalled`, `job_deadline_exceeded`, `job_not_started`, `job_interrupted`, `report_error`. Nenhum relatório parcial é publicado.
+
+**Evidências de latência** (pela borda, `localhost:8000`, `docs/assincrono/evidencias/`):
+
+| Medida | Requisito | Observado | Aprovado |
+|---|---|---|---|
+| Aceite do mês, provider normal | ≤ 1 s | `202` em **4,6 ms** (1 dia: 4,2–5,1 ms) | ✅ |
+| Relatório do mês | concluir e ser recuperável | `done` em **335,6 s**; `total_tickets: 5000`, 15 temas; 34 lotes (33 × 150 + 50) | ✅ |
+| Chamadas do mês | registradas em `/admin/calls` | 34 × `claude-fake-large` `topics` `200`, em série (9,74 s em média), 222.114 / 12.162 tokens, US$ 0,848772 no gateway | ✅ |
+| Falha com os dois providers inteiros em `error_500` | `failed` com motivo em ≤ 60 s | **2,48 s** desde antes do `POST` (polling de 0,25 s); 5,21 s no ritmo do `Retry-After`; 3 chamadas, nenhum lote depois | ✅ |
+| `504` da borda | nenhum | nenhum (todas as respostas da F3 levam milissegundos) | ✅ |
+| Consulta de status durante o processamento | rápida, sem chamar o modelo | 1,9–5,7 ms | ✅ |
+
+| Métrica | V1 (síncrono, Dor 1) | Main (assíncrono) |
+|---|---|---|
+| Tempo até a resposta inicial | 30,03 s, e era um `504` | 4,6 ms (`202`) |
+| Tempo total de processamento | ~5,4 min (terminava órfão) | 335,6 s (5,6 min): **não ficou mais rápido** |
+| Conexão do consumidor | presa até o `504` | encerrada no aceite; consultas de milissegundos |
+| Resultado | nunca chegava | recuperável quantas vezes quiser |
+| Custo | US$ 0,85, 88 % pago depois que o cliente desistiu | US$ 0,85, todo ele virando um relatório entregue |
+
+Detalhes, diagramas e perguntas de fixação em [docs/assincrono/relatorio-assincrono.md](docs/assincrono/relatorio-assincrono.md).
+
 ## Troca de modelo
 
 O mapeamento capacidade → modelo físico fica só em [`gateway/config.yaml`](gateway/config.yaml). Para trocar o modelo de uma capacidade, altere o bloco `litellm_params` dela e reinicie **só** o gateway. Exemplo com a F2 (feito no Passo 09):
@@ -675,9 +820,10 @@ Medida com o mesmo comando sobre o código do Passo 09 e reproduzida com CSV id�
 | [0008](docs/adr/0008-key-bootstrap-service.md) | serviço de bootstrap idempotente cria as chaves a cada `up` | solução | aceita |
 | [0009](docs/adr/0009-corporate-ai-governance.md) | política corporativa (simulada): consumo só pelo gateway, identidade, orçamento e limite por consumidor | corporativa | aceita |
 | [0010](docs/adr/0010-gateway-governance.md) | preço por modelo, chave virtual, orçamento e RPM no gateway; recusa sem retry nem fallback | solução | aceita |
-| [0011](docs/adr/0011-execution-modes.md) | modo de execução por feature (ADR único): F1 e F4 síncronas; F2 em streaming SSE com fallback só antes do 1º trecho e `event: error` depois; F3 assíncrona como hipótese | solução | aceita para F1, F4 e F2 (Passo 14); F3 preliminar (Passo 15) |
+| [0011](docs/adr/0011-execution-modes.md) | modo de execução por feature (ADR único): F1 e F4 síncronas; F2 em streaming SSE com fallback só antes do 1º trecho e `event: error` depois; F3 em Asynchronous Request-Reply com polling (`202`, status, `303`, resultado) | solução | aceita para as quatro (F3 no Passo 15) |
+| [0012](docs/adr/0012-in-process-report-jobs.md) | tarefas da F3 em memória e executadas por um thread pool de 2 workers no processo da app; capacidade 6 (a 7ª recebe `503`); prazos do job; nenhum serviço novo | solução | aceita (Passo 15) |
 
-Os ADRs 0003, 0005 e 0006 têm seção de revisão do Passo 12; 0005 (silêncio em vez de duração no fluxo), 0006 (fronteira do 1º trecho) e 0010 (streaming não contorna a governança; `include_usage`; subcontagem de fluxo interrompido) têm seção de revisão do Passo 14. Streaming: [docs/streaming/relatorio-streaming.md](docs/streaming/relatorio-streaming.md) e [checkpoint](docs/streaming/checkpoint-passo-14.md). Execução síncrona: [docs/execucao/relatorio-execucao.md](docs/execucao/relatorio-execucao.md) e [checkpoint](docs/execucao/checkpoint-passo-13.md). Governança: [docs/governanca/relatorio-governanca.md](docs/governanca/relatorio-governanca.md) e [checkpoint](docs/governanca/checkpoint-passo-12.md). Fallback: [docs/fallback/relatorio-fallback.md](docs/fallback/relatorio-fallback.md) e [checkpoint](docs/fallback/checkpoint-passo-11.md). Plano da refatoração: [docs/refactoring-plan.md](docs/refactoring-plan.md) (versão 1.2). Piloto da F1: [docs/piloto/relatorio-piloto.md](docs/piloto/relatorio-piloto.md). Refatoração completa: [docs/v2/relatorio-v2.md](docs/v2/relatorio-v2.md).
+Os ADRs 0003, 0005 e 0006 têm seção de revisão do Passo 12; 0005 (silêncio em vez de duração no fluxo), 0006 (fronteira do 1º trecho) e 0010 (streaming não contorna a governança; `include_usage`; subcontagem de fluxo interrompido) têm seção de revisão do Passo 14; 0005 (camadas de prazo do job), 0006 (fallback por lote, sem mini) e 0010 (um relatório = até 34 requisições ao gateway; recusa no meio do job) têm seção de revisão do Passo 15. Assíncrono: [docs/assincrono/relatorio-assincrono.md](docs/assincrono/relatorio-assincrono.md) e [checkpoint](docs/assincrono/checkpoint-passo-15.md). Streaming: [docs/streaming/relatorio-streaming.md](docs/streaming/relatorio-streaming.md) e [checkpoint](docs/streaming/checkpoint-passo-14.md). Execução síncrona: [docs/execucao/relatorio-execucao.md](docs/execucao/relatorio-execucao.md) e [checkpoint](docs/execucao/checkpoint-passo-13.md). Governança: [docs/governanca/relatorio-governanca.md](docs/governanca/relatorio-governanca.md) e [checkpoint](docs/governanca/checkpoint-passo-12.md). Fallback: [docs/fallback/relatorio-fallback.md](docs/fallback/relatorio-fallback.md) e [checkpoint](docs/fallback/checkpoint-passo-11.md). Plano da refatoração: [docs/refactoring-plan.md](docs/refactoring-plan.md) (versão 1.2). Piloto da F1: [docs/piloto/relatorio-piloto.md](docs/piloto/relatorio-piloto.md). Refatoração completa: [docs/v2/relatorio-v2.md](docs/v2/relatorio-v2.md).
 
 ## Diagnóstico da v1
 

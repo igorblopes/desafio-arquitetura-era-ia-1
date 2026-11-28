@@ -7,7 +7,7 @@ o esgotamento põe os dois providers inteiros em falha.
 
 import pytest
 
-from conftest import FALLBACK_DESTINATIONS, FEATURES
+from conftest import FALLBACK_DESTINATIONS, FEATURES, AsyncReport
 
 # tentativas no primário por modo: 1 + retentativas da política do primário
 PRIMARY_ATTEMPTS = {"error_500": 2, "error_429": 1}
@@ -20,7 +20,10 @@ def test_persistent_failure_limits_attempts_per_destination(stack, feature, mode
 
     response, seconds = stack.run(feature)
 
-    assert response.status_code == 503
+    if isinstance(response, AsyncReport):  # F3 assíncrona: o job termina em failed
+        assert response.state == "failed"
+    else:
+        assert response.status_code == 503
     assert seconds <= 15
     calls = stack.calls(feature)
     _, _, provider, model = FEATURES[feature]

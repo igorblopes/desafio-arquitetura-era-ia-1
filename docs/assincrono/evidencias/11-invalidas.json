@@ -1,0 +1,166 @@
+{
+  "experimento": "11-invalidas",
+  "gerado_em": "2026-11-28T13:49:10.495+00:00",
+  "matriz": [
+    {
+      "cenario": "data inicial inválida",
+      "esperado": 422,
+      "observado": 422,
+      "location": null,
+      "corpo": {
+        "detail": [
+          {
+            "type": "date_from_datetime_parsing",
+            "loc": [
+              "body",
+              "start"
+            ],
+            "msg": "Input should be a valid date or datetime, month value is outside expected range of 1-12",
+            "input": "2026-13-01",
+            "ctx": {
+              "error": "month value is outside expected range of 1-12"
+            }
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "cenario": "data final inválida",
+      "esperado": 422,
+      "observado": 422,
+      "location": null,
+      "corpo": {
+        "detail": [
+          {
+            "type": "date_from_datetime_parsing",
+            "loc": [
+              "body",
+              "end"
+            ],
+            "msg": "Input should be a valid date or datetime, day value is outside expected range",
+            "input": "2026-08-32",
+            "ctx": {
+              "error": "day value is outside expected range"
+            }
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "cenario": "campo obrigatório ausente",
+      "esperado": 422,
+      "observado": 422,
+      "location": null,
+      "corpo": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "end"
+            ],
+            "msg": "Field required",
+            "input": {
+              "start": "2026-08-01"
+            }
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "cenario": "formato brasileiro",
+      "esperado": 422,
+      "observado": 422,
+      "location": null,
+      "corpo": {
+        "detail": [
+          {
+            "type": "date_from_datetime_parsing",
+            "loc": [
+              "body",
+              "start"
+            ],
+            "msg": "Input should be a valid date or datetime, invalid character in year",
+            "input": "01/08/2026",
+            "ctx": {
+              "error": "invalid character in year"
+            }
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "cenario": "início depois do fim",
+      "esperado": 422,
+      "observado": 422,
+      "location": null,
+      "corpo": {
+        "detail": "A data inicial é posterior à data final"
+      },
+      "ok": true
+    },
+    {
+      "cenario": "status de id inexistente (UUID válido)",
+      "esperado": 404,
+      "observado": 404,
+      "location": null,
+      "corpo": {
+        "detail": "Relatório não encontrado",
+        "code": "report_not_found"
+      },
+      "ok": true
+    },
+    {
+      "cenario": "status de id malformado",
+      "esperado": 404,
+      "observado": 404,
+      "location": null,
+      "corpo": {
+        "detail": "Relatório não encontrado",
+        "code": "report_not_found"
+      },
+      "ok": true
+    },
+    {
+      "cenario": "resultado de id inexistente",
+      "esperado": 404,
+      "observado": 404,
+      "location": null,
+      "corpo": {
+        "detail": "Relatório não encontrado",
+        "code": "report_not_found"
+      },
+      "ok": true
+    },
+    {
+      "cenario": "resultado antes da conclusão",
+      "esperado": 409,
+      "observado": 409,
+      "location": "/reports/topics/status/7e47749b-c09f-48d9-8abb-a03f8e9e782e",
+      "corpo": {
+        "detail": "O relatório não está concluído",
+        "code": "report_not_done",
+        "state": "running"
+      },
+      "ok": true
+    },
+    {
+      "cenario": "resultado de tarefa com falha",
+      "esperado": 409,
+      "observado": 409,
+      "location": "/reports/topics/status/85214d84-838d-44f4-a968-a9d7cdabc256",
+      "corpo": {
+        "detail": "O relatório não está concluído",
+        "code": "report_not_done",
+        "state": "failed"
+      },
+      "ok": true
+    }
+  ],
+  "chamadas_topics": [],
+  "nota": "as únicas chamadas são do relatório de 1 dia válido (1 lote) e do relatório com os providers em falha (3 tentativas); as entradas recusadas não geram nenhuma"
+}

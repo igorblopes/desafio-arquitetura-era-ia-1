@@ -20,6 +20,13 @@ o corpo progressivamente com relógio monotônico e registra a chegada de cada e
 completo; só conta como "primeiro trecho" um evento `data` com texto (nunca cabeçalhos,
 comentários ou eventos vazios). Em processo, um gateway de mentira (`fake_gateway`) produz
 fluxos que o simulador não produz (silêncio no meio do texto, fim sem conclusão).
+
+Relatório assíncrono da F3 (Passo 15; test_job_lifecycle.py, test_report_*.py,
+test_async_report.py): pela borda, `Edge.report()` faz o POST, consulta o status sem seguir
+redirecionamentos (o 303 precisa ser visto) e busca o resultado; o tempo é medido desde antes
+do POST com relógio monotônico. Em processo, o gerenciador de tarefas roda com relógio
+controlado e o relatório com um modelo substituto. O relatório do mês inteiro (~5,6 min) só
+roda com RUN_MONTHLY_REPORT=1.
 """
 
 import importlib
@@ -45,6 +52,13 @@ F1_NORMAL_LIMIT = 3.0       # F1, resultado completo em modo normal
 SYNC_FAILURE_LIMIT = 15.0   # qualquer feature síncrona com provider travado: sucesso ou erro explícito
 F2_PATH = "/tickets/reply-suggestion"
 F2_FIRST_CONTENT_LIMIT = 1.5   # F2: 1º trecho em até 1,5 s com o provider normal (Passo 14)
+REPORTS = "/reports/topics"
+F3_ACCEPT_LIMIT = 1.0          # F3: aceite (202) em até 1 s (Passo 15)
+F3_FAILURE_LIMIT = 60.0        # F3: failed visível em até 60 s com os dois providers em error_500
+DAY1 = {"start": "2026-08-01", "end": "2026-08-01"}    # 137 tickets, 1 lote
+DAYS2 = {"start": "2026-08-01", "end": "2026-08-02"}   # 274 tickets, 2 lotes
+DAYS3 = {"start": "2026-08-01", "end": "2026-08-03"}   # 443 tickets, 3 lotes
+MONTH = {"start": "2026-08-01", "end": "2026-08-31"}   # 5.000 tickets, 34 lotes
 
 CATEGORIES = {"delivery", "payment", "exchange_return", "product_defect", "other"}
 PRIORITIES = {"low", "medium", "high"}
@@ -83,6 +97,30 @@ class Edge:
         response = self.client.post(path, json=body)
         return response, time.perf_counter() - start
 
+    def report(self, period: dict, interval: float = 0.25, limit: float = 120.0) -> "ReportRun":
+        """F3 assíncrona (Passo 15): POST, status até o terminal e o resultado, sem seguir
+        redirecionamentos sozinho. `interval` curto mede o instante da mudança de estado;
+        `limit` só impede o teste de travar (não decide nada no servidor)."""
+        run = ReportRun()
+        start = time.perf_counter()
+        run.accepted = self.client.post(REPORTS, json=period)
+        run.accept_s = time.perf_counter() - start
+        if run.accepted.status_code != 202:
+            return run
+        location = run.accepted.headers["location"]
+        while time.perf_counter() - start < limit:
+            time.sleep(interval)
+            status = self.client.get(location, follow_redirects=False)
+            body = status.json() if status.status_code != 303 else {"state": "done"}
+            run.polls.append((time.perf_counter() - start, status.status_code, body))
+            if status.status_code == 303:
+                run.result = self.client.get(status.headers["location"], follow_redirects=False)
+                break
+            if body.get("state") == "failed":
+                break
+        run.terminal_s = run.polls[-1][0] if run.polls else None
+        return run
+
     def stream(self, body: dict, path: str = F2_PATH, stop_after: int | None = None) -> "Stream":
         """POST lendo o corpo aos poucos; `stop_after` fecha a conexão depois de N trechos."""
         result = Stream()
@@ -99,6 +137,29 @@ class Edge:
                         break
             result.total_s = time.perf_counter() - start
         return result
+
+
+class ReportRun:
+    """Linha do tempo de uma tarefa da F3: aceite, consultas de status e resultado."""
+
+    def __init__(self) -> None:
+        self.accepted: httpx.Response | None = None
+        self.accept_s: float | None = None
+        self.polls: list[tuple[float, int, dict]] = []   # (segundos desde antes do POST, HTTP, corpo)
+        self.result: httpx.Response | None = None
+        self.terminal_s: float | None = None
+
+    @property
+    def state(self) -> str | None:
+        return self.polls[-1][2].get("state") if self.polls else None
+
+    @property
+    def status(self) -> dict:
+        return self.polls[-1][2] if self.polls else {}
+
+    @property
+    def job_id(self) -> str:
+        return self.accepted.json()["job_id"]
 
 
 def sse_events(lines):

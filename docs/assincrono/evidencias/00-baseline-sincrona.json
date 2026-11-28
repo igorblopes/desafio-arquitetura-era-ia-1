@@ -1,0 +1,107 @@
+{
+  "experimento": "00-baseline-sincrona",
+  "gerado_em": "2026-11-28T13:42:28.950+00:00",
+  "descricao": "F3 síncrona antes do Passo 15, pela borda",
+  "mes_referencia": "README, Dor 1: 504 aos 30,03 s; 34 chamadas, 30 iniciadas depois do 504, ~5,4 min, US$ 0,85 (não repetido)",
+  "execucoes": [
+    {
+      "periodo": "1 dia",
+      "start": "2026-08-01",
+      "end": "2026-08-01",
+      "status": 200,
+      "segundos": 9.876,
+      "total_tickets": 137,
+      "temas": 15,
+      "chamadas_ate_a_resposta": 1,
+      "chamadas_no_total": 1,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T13:41:25.357+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "topics",
+          "status": 200,
+          "input_tokens": 6132,
+          "output_tokens": 360,
+          "duration_ms": 9801
+        }
+      ]
+    },
+    {
+      "periodo": "2 dias",
+      "start": "2026-08-01",
+      "end": "2026-08-02",
+      "status": 200,
+      "segundos": 19.697,
+      "total_tickets": 274,
+      "temas": 15,
+      "chamadas_ate_a_resposta": 2,
+      "chamadas_no_total": 2,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T13:41:36.722+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "topics",
+          "status": 200,
+          "input_tokens": 6711,
+          "output_tokens": 361,
+          "duration_ms": 9826
+        },
+        {
+          "ts": "2026-11-28T13:41:46.563+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "topics",
+          "status": 200,
+          "input_tokens": 5492,
+          "output_tokens": 360,
+          "duration_ms": 9802
+        }
+      ]
+    },
+    {
+      "periodo": "3 dias",
+      "start": "2026-08-01",
+      "end": "2026-08-03",
+      "status": 200,
+      "segundos": 29.56,
+      "total_tickets": 443,
+      "temas": 15,
+      "chamadas_ate_a_resposta": 3,
+      "chamadas_no_total": 3,
+      "chamadas": [
+        {
+          "ts": "2026-11-28T13:41:57.926+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "topics",
+          "status": 200,
+          "input_tokens": 6711,
+          "output_tokens": 361,
+          "duration_ms": 9826
+        },
+        {
+          "ts": "2026-11-28T13:42:07.767+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "topics",
+          "status": 200,
+          "input_tokens": 6637,
+          "output_tokens": 361,
+          "duration_ms": 9827
+        },
+        {
+          "ts": "2026-11-28T13:42:17.606+00:00",
+          "provider": "anthropic",
+          "model": "claude-fake-large",
+          "task": "topics",
+          "status": 200,
+          "input_tokens": 6318,
+          "output_tokens": 361,
+          "duration_ms": 9827
+        }
+      ]
+    }
+  ]
+}

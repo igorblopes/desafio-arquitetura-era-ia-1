@@ -144,3 +144,22 @@ Com a F2 em streaming ([ADR 0011](0011-execution-modes.md)), "quanto esperar" de
 - Nenhum timeout é contado do início da resposta inteira: um corte assim interromperia uma geração saudável que ainda está entregando texto.
 - Sem heartbeat: o maior silêncio legítimo (~10 s, antes do 1º trecho) já cabe na borda, e um heartbeat esconderia o travamento que o limite de silêncio precisa detectar.
 - A cadeia órfã do Passo 11 deixou de existir na F2: o gateway termina a cadeia (10 s) antes do limite de silêncio da app (15 s).
+
+## Revisão no Passo 15 (2026-11-28)
+
+Com a F3 assíncrona ([ADR 0011](0011-execution-modes.md), [ADR 0012](0012-in-process-report-jobs.md)), o relatório deixou de ter uma resposta HTTP a proteger: o `POST` responde `202` em ~5 ms e o trabalho segue em background. O que precisa de limite passa a ser **o ciclo de vida da tarefa**, em três camadas que não se repetem:
+
+| Dimensão | Onde | Valor | Fundamento |
+|---|---|---|---|
+| Timeout por tentativa | gateway (`timeout` dos destinos `topics-report*`) | 12 s | lote cheio normal ~9,8 s (34 lotes do mês: média 9,74 s) |
+| Retry | gateway (política do primário) | 1× em `500`/`503`, só no primário; equivalente 1 tentativa | inalterado; **o executor não repete nada** (nenhuma segunda política) |
+| Deadline por lote | app (`GATEWAY_DEADLINE_SECONDS["topics-report"]`) | 25 s | cabe "primário travado (12 s) + equivalente (~10 s)": medido 22,0 s (`07a`) |
+| Sem progresso | `JobStore` (vigia passivo) | 40 s | um lote nunca passa de 25 s; 40 s sem lote concluído é travamento fora da chamada |
+| Limite do job | `JobStore` | lotes × 25 s + 30 s (mês: 880 s) | o pior caso em que todo lote termina no limite e ainda assim conclui; um relatório saudável (335,6 s) nunca é cortado |
+| Espera para começar | `JobStore` | 30 min | duas rodadas do pior caso com 2 workers e 6 tarefas ativas |
+| Falha definitiva | `report.topics` + `JobRunner` | o 1º lote que esgota a cadeia encerra o job em `failed` | lotes concluídos não são refeitos; os seguintes não começam; nada é publicado |
+
+- **Requisito dos 60 s:** com os dois providers inteiros em `error_500`, o 1º lote esgota a cadeia em ~2,5 s (3 chamadas) e o job aparece `failed` em 2,48 s desde antes do `POST` (5,21 s no ritmo do `Retry-After`). Os 60 s não foram aplicados à conclusão de um relatório saudável.
+- **15 s das síncronas não valem aqui:** não foi aplicado nem ao relatório inteiro nem ao lote (cujo pior caso legítimo é 22 s).
+- **Encerramento local x cancelamento remoto:** quando o job falha por prazo, a chamada em andamento continua até o próprio timeout; o resultado é descartado. Com `slow`, o provider segue gerando depois que o gateway desistiu (`07b-slow-primario.json`: a chamada ao `claude-fake-large` ainda sem status quando o relatório já tinha concluído pelo equivalente).
+- **Amplificação:** no pior caso, um lote faz 3 chamadas físicas (2 + 1); o mês, no máximo 102. Medido: 34 (normal), 3 (tudo fora), 6 para 2 lotes com o primário em `500`.

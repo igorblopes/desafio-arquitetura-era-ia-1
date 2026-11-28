@@ -1,0 +1,26 @@
+== 2026-11-28T14:20:13Z cópia limpa da árvore de trabalho (git ls-files, sem .env), projeto compose passo15-limpo
+$ cp .env.example .env && docker compose up -d --build --wait
+ Container passo15-limpo-provider-fake-1 Healthy 
+ Container passo15-limpo-edge-1 Healthy 
+ Container passo15-limpo-gateway-1 Healthy 
+ Container passo15-limpo-gateway-bootstrap-1 Exited 
+tempo: 29 s
+app Up 3 seconds (healthy)
+edge Up 1 second
+gateway Up 20 seconds (healthy)
+gateway-bootstrap Exited (0) 4 seconds ago
+gateway-db Up 26 seconds (healthy)
+provider-fake Up 25 seconds (healthy)
+$ curl -s -i http://localhost:8000/health
+HTTP/1.1 200 OK
+{"status":"ok"}
+$ POST /reports/topics (1 dia)
+HTTP/1.1 202 Accepted
+location: /reports/topics/status/673ece2d-03db-4a86-95bc-2dc7c8067862
+retry-after: 5
+aceite=0.003293s
+status após 10s: 303
+HTTP/1.1 303 See Other
+location: /reports/topics/673ece2d-03db-4a86-95bc-2dc7c8067862
+{"start":"2026-08-01","end":"2026-08-01","total_tickets":137,"topics":[{"topic":"Problema no rastreio","count":20,"examp
+$ docker compose -p passo15-limpo down -v (volume só do projeto temporário); main restaurada: {"status":"ok"}

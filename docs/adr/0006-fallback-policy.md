@@ -203,3 +203,18 @@ A política de destinos não mudou (F2: `claude-fake-large` → `gpt-fake-large`
 - **O gateway confirma a regra:** o LiteLLM `v1.102.1` só faz fallback de fluxo quando nenhum conteúdo foi gerado (`MidStreamFallbackError` com `is_pre_first_chunk` ou sem conteúdo); depois disso, repassa o erro. Medido: `midstream_error` no primário → 1 chamada, nenhuma ao equivalente; equivalente em `midstream_error` depois do fallback → o mini não é chamado.
 - **Limitação aceita resolvida:** a F2 com o primário travado, antes `503` aos 25 s, agora recupera no equivalente com o 1º trecho aos 4,83 s (`stream_timeout: 4`, ADR 0005).
 - **O mini também faz streaming:** 267 trechos em 1,9 s, texto menor (1.066 caracteres) e utilizável, como no Passo 11.
+
+## Revisão no Passo 15 (2026-11-28)
+
+A cadeia da F3 não mudou (`claude-fake-large` → `gpt-fake-large`, **sem modelo inferior**), mas agora ela age **por lote** dentro de um job assíncrono ([ADR 0011](0011-execution-modes.md)). Nenhuma cadeia nova foi criada para o worker.
+
+| Situação | O que acontece | Evidência (`docs/assincrono/evidencias/`) |
+|---|---|---|
+| Primário `500` | cada lote: primário 2×, equivalente 1× `200`; job `done`, relatório idêntico ao do primário | `05-fallback-500.json` (2 dias: 6 chamadas, 24,0 s) |
+| Primário travado | lote migra aos 12 s; job `done` em 22,0 s | `07a-timeout-primario.json` |
+| Dois `large` fora, `mini` no ar | o lote esgota a cadeia; job `failed` (`model_unavailable`) em 2,8 s; **nenhuma chamada ao mini** | `08-larges-500.json` |
+| Falha a partir do 2º lote | lote 1 feito uma vez; lote 2 esgota; lote 3 nunca; `failed` com `progress 150/443` | `09-falha-intermediaria.json` |
+
+- **Por que continuar rejeitando o mini na F3:** num relatório o erro do modelo inferior não aparece para ninguém; misturar lotes de modelos diferentes produziria contagens de qualidade desigual num único agregado sem nenhuma marcação. A política não foi relaxada para o job conseguir terminar.
+- **Agregação uma vez por lote:** o lote recuperado pelo equivalente entra na soma uma única vez (o progresso só avança quando o lote volta com sucesso). Os dois `large` dão a mesma saída para a mesma entrada (`provider-fake/README.md`), então o relatório com fallback é igual ao normal (teste `test_primario_em_500_cada_lote_recupera_no_equivalente`).
+- **Tabela de fallback do README:** a F3 deixa de ser descrita pelo status do `POST` (agora sempre `202`) e passa a ser descrita pelo estado terminal do job.

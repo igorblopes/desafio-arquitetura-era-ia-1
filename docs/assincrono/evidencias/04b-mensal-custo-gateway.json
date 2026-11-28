@@ -1,0 +1,289 @@
+{
+  "descricao": "Gasto registrado pelo gateway (LiteLLM_SpendLogs, chave helpdesk-app) para o relatório mensal do E04 (04-mensal.json)",
+  "janela_utc": [
+    "2026-11-28T13:50:25",
+    "2026-11-28T13:55:50"
+  ],
+  "requisicoes": 34,
+  "custo_registrado_usd": 0.848772,
+  "prompt_tokens": 222114,
+  "completion_tokens": 12162,
+  "custo_esperado_pelo_provider_usd": 0.848772,
+  "modelos": [
+    "anthropic/claude-fake-large"
+  ],
+  "por_requisicao": [
+    {
+      "inicio": "2026-11-28T13:50:25.699000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6711,
+      "completion_tokens": 361,
+      "custo": 0.025548
+    },
+    {
+      "inicio": "2026-11-28T13:50:35.543000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6637,
+      "completion_tokens": 361,
+      "custo": 0.025326
+    },
+    {
+      "inicio": "2026-11-28T13:50:45.391000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6627,
+      "completion_tokens": 361,
+      "custo": 0.025296
+    },
+    {
+      "inicio": "2026-11-28T13:50:55.231000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6656,
+      "completion_tokens": 337,
+      "custo": 0.025023
+    },
+    {
+      "inicio": "2026-11-28T13:51:04.471000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6644,
+      "completion_tokens": 357,
+      "custo": 0.025287
+    },
+    {
+      "inicio": "2026-11-28T13:51:14.212000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6581,
+      "completion_tokens": 361,
+      "custo": 0.025158
+    },
+    {
+      "inicio": "2026-11-28T13:51:24.052000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6624,
+      "completion_tokens": 357,
+      "custo": 0.025227
+    },
+    {
+      "inicio": "2026-11-28T13:51:33.797000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6678,
+      "completion_tokens": 361,
+      "custo": 0.025449
+    },
+    {
+      "inicio": "2026-11-28T13:51:43.636000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6712,
+      "completion_tokens": 358,
+      "custo": 0.025506
+    },
+    {
+      "inicio": "2026-11-28T13:51:53.408000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6681,
+      "completion_tokens": 355,
+      "custo": 0.025368
+    },
+    {
+      "inicio": "2026-11-28T13:52:03.099000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6702,
+      "completion_tokens": 361,
+      "custo": 0.025521
+    },
+    {
+      "inicio": "2026-11-28T13:52:12.938000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6686,
+      "completion_tokens": 361,
+      "custo": 0.025473
+    },
+    {
+      "inicio": "2026-11-28T13:52:22.778000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6653,
+      "completion_tokens": 361,
+      "custo": 0.025374
+    },
+    {
+      "inicio": "2026-11-28T13:52:32.618000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6691,
+      "completion_tokens": 362,
+      "custo": 0.025503
+    },
+    {
+      "inicio": "2026-11-28T13:52:42.483000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6641,
+      "completion_tokens": 358,
+      "custo": 0.025293
+    },
+    {
+      "inicio": "2026-11-28T13:52:52.249000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6642,
+      "completion_tokens": 358,
+      "custo": 0.025296
+    },
+    {
+      "inicio": "2026-11-28T13:53:02.019000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6660,
+      "completion_tokens": 361,
+      "custo": 0.025395
+    },
+    {
+      "inicio": "2026-11-28T13:53:11.858000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6634,
+      "completion_tokens": 361,
+      "custo": 0.025317
+    },
+    {
+      "inicio": "2026-11-28T13:53:21.700000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6679,
+      "completion_tokens": 358,
+      "custo": 0.025407
+    },
+    {
+      "inicio": "2026-11-28T13:53:31.465000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6675,
+      "completion_tokens": 361,
+      "custo": 0.02544
+    },
+    {
+      "inicio": "2026-11-28T13:53:41.305000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6729,
+      "completion_tokens": 358,
+      "custo": 0.025557
+    },
+    {
+      "inicio": "2026-11-28T13:53:51.070000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6649,
+      "completion_tokens": 358,
+      "custo": 0.025317
+    },
+    {
+      "inicio": "2026-11-28T13:54:00.836000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6644,
+      "completion_tokens": 361,
+      "custo": 0.025347
+    },
+    {
+      "inicio": "2026-11-28T13:54:10.682000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6619,
+      "completion_tokens": 361,
+      "custo": 0.025272
+    },
+    {
+      "inicio": "2026-11-28T13:54:20.523000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6630,
+      "completion_tokens": 361,
+      "custo": 0.025305
+    },
+    {
+      "inicio": "2026-11-28T13:54:30.363000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6708,
+      "completion_tokens": 361,
+      "custo": 0.025539
+    },
+    {
+      "inicio": "2026-11-28T13:54:40.203000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6699,
+      "completion_tokens": 358,
+      "custo": 0.025467
+    },
+    {
+      "inicio": "2026-11-28T13:54:49.969000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6679,
+      "completion_tokens": 361,
+      "custo": 0.025452
+    },
+    {
+      "inicio": "2026-11-28T13:54:59.810000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6693,
+      "completion_tokens": 360,
+      "custo": 0.025479
+    },
+    {
+      "inicio": "2026-11-28T13:55:09.625000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6699,
+      "completion_tokens": 355,
+      "custo": 0.025422
+    },
+    {
+      "inicio": "2026-11-28T13:55:19.319000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6651,
+      "completion_tokens": 360,
+      "custo": 0.025353
+    },
+    {
+      "inicio": "2026-11-28T13:55:29.136000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6648,
+      "completion_tokens": 361,
+      "custo": 0.025359
+    },
+    {
+      "inicio": "2026-11-28T13:55:38.979000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 6627,
+      "completion_tokens": 361,
+      "custo": 0.025296
+    },
+    {
+      "inicio": "2026-11-28T13:55:48.818000Z",
+      "modelo": "anthropic/claude-fake-large",
+      "status": "success",
+      "prompt_tokens": 2225,
+      "completion_tokens": 315,
+      "custo": 0.0114
+    }
+  ]
+}

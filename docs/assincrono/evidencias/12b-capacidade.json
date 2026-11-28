@@ -1,0 +1,140 @@
+{
+  "experimento": "12b-capacidade",
+  "gerado_em": "2026-11-28T13:49:52.469+00:00",
+  "respostas": [
+    {
+      "http": 202,
+      "ms": 5.0,
+      "retry_after": "5",
+      "location": "/reports/topics/status/e76cbabc-2cac-4cd1-ace2-468a6877ff59",
+      "corpo": {
+        "job_id": "e76cbabc-2cac-4cd1-ace2-468a6877ff59",
+        "state": "pending"
+      }
+    },
+    {
+      "http": 202,
+      "ms": 2.5,
+      "retry_after": "5",
+      "location": "/reports/topics/status/32e436dc-f025-4bb9-b5e6-b9efa75207a5",
+      "corpo": {
+        "job_id": "32e436dc-f025-4bb9-b5e6-b9efa75207a5",
+        "state": "pending"
+      }
+    },
+    {
+      "http": 202,
+      "ms": 3.0,
+      "retry_after": "5",
+      "location": "/reports/topics/status/867f75e4-14d2-4bf1-b465-a3ccc0bff623",
+      "corpo": {
+        "job_id": "867f75e4-14d2-4bf1-b465-a3ccc0bff623",
+        "state": "pending"
+      }
+    },
+    {
+      "http": 202,
+      "ms": 2.9,
+      "retry_after": "5",
+      "location": "/reports/topics/status/043d142b-1ace-4489-bb87-5515802a1c1b",
+      "corpo": {
+        "job_id": "043d142b-1ace-4489-bb87-5515802a1c1b",
+        "state": "pending"
+      }
+    },
+    {
+      "http": 202,
+      "ms": 2.9,
+      "retry_after": "5",
+      "location": "/reports/topics/status/a64834b5-06f1-48bc-9855-7a9056173d26",
+      "corpo": {
+        "job_id": "a64834b5-06f1-48bc-9855-7a9056173d26",
+        "state": "pending"
+      }
+    },
+    {
+      "http": 202,
+      "ms": 50.0,
+      "retry_after": "5",
+      "location": "/reports/topics/status/458ea923-c93b-4054-a6d9-959e326f9001",
+      "corpo": {
+        "job_id": "458ea923-c93b-4054-a6d9-959e326f9001",
+        "state": "pending"
+      }
+    },
+    {
+      "http": 503,
+      "ms": 1.8,
+      "retry_after": "30",
+      "location": null,
+      "corpo": {
+        "detail": "Há relatórios demais em andamento. Tente novamente mais tarde.",
+        "code": "report_capacity_exceeded"
+      }
+    }
+  ],
+  "finais": [
+    {
+      "http": 200,
+      "corpo": {
+        "state": "failed",
+        "progress": "0/137",
+        "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+        "code": "model_unavailable"
+      }
+    },
+    {
+      "http": 200,
+      "corpo": {
+        "state": "failed",
+        "progress": "0/137",
+        "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+        "code": "model_unavailable"
+      }
+    },
+    {
+      "http": 200,
+      "corpo": {
+        "state": "failed",
+        "progress": "0/137",
+        "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+        "code": "model_unavailable"
+      }
+    },
+    {
+      "http": 200,
+      "corpo": {
+        "state": "failed",
+        "progress": "0/137",
+        "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+        "code": "model_unavailable"
+      }
+    },
+    {
+      "http": 200,
+      "corpo": {
+        "state": "failed",
+        "progress": "0/137",
+        "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+        "code": "model_unavailable"
+      }
+    },
+    {
+      "http": 200,
+      "corpo": {
+        "state": "failed",
+        "progress": "0/137",
+        "reason": "Não foi possível concluir o relatório. O modelo está indisponível.",
+        "code": "model_unavailable"
+      }
+    }
+  ],
+  "chamadas": 18,
+  "depois_de_esvaziar": {
+    "http": 202,
+    "corpo": {
+      "job_id": "d0f90a55-7b81-44d5-a1d4-0ceaf5eea9a7",
+      "state": "pending"
+    }
+  }
+}

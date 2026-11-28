@@ -1,0 +1,163 @@
+{
+  "experimento": "05-fallback-500",
+  "gerado_em": "2026-11-28T13:44:14.805+00:00",
+  "descricao": "E05: claude-fake-large em error_500; 2 dias (2 lotes)",
+  "execucao": {
+    "periodo": {
+      "start": "2026-08-01",
+      "end": "2026-08-02"
+    },
+    "aceite": {
+      "status": 202,
+      "segundos": 0.0048,
+      "location": "/reports/topics/status/7905ce1f-ae8b-44bd-accf-ea221950848e",
+      "retry_after": "5",
+      "corpo": {
+        "job_id": "7905ce1f-ae8b-44bd-accf-ea221950848e",
+        "state": "pending"
+      }
+    },
+    "resultado": {
+      "status": 200,
+      "total_tickets": 274,
+      "temas": 15,
+      "primeiros": [
+        {
+          "topic": "Problema no rastreio",
+          "count": 39,
+          "examples": [
+            "TK-00001",
+            "TK-00007",
+            "TK-00008"
+          ]
+        },
+        {
+          "topic": "Pedido extraviado",
+          "count": 33,
+          "examples": [
+            "TK-00005",
+            "TK-00006",
+            "TK-00009"
+          ]
+        },
+        {
+          "topic": "Problema com boleto",
+          "count": 20,
+          "examples": [
+            "TK-00020",
+            "TK-00027",
+            "TK-00029"
+          ]
+        }
+      ]
+    },
+    "terminal_s": 24.042,
+    "estados_vistos": [
+      "running 0/274",
+      "running 150/274",
+      "done"
+    ],
+    "consultas_total": 95,
+    "consultas_amostra": [
+      {
+        "t": 0.258,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/274",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.0
+      },
+      {
+        "t": 0.511,
+        "http": 200,
+        "estado": "running",
+        "progress": "0/274",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 2.9
+      },
+      {
+        "t": 23.79,
+        "http": 200,
+        "estado": "running",
+        "progress": "150/274",
+        "retry_after": "5",
+        "location": null,
+        "resposta_ms": 3.1
+      },
+      {
+        "t": 24.042,
+        "http": 303,
+        "estado": "done",
+        "progress": null,
+        "retry_after": null,
+        "location": "/reports/topics/7905ce1f-ae8b-44bd-accf-ea221950848e",
+        "resposta_ms": 2.4
+      }
+    ]
+  },
+  "chamadas": [
+    {
+      "ts": "2026-11-28T13:43:49.314+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 6711,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:43:49.937+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 6711,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:43:51.013+00:00",
+      "provider": "openai",
+      "model": "gpt-fake-large",
+      "task": "topics",
+      "status": 200,
+      "input_tokens": 6711,
+      "output_tokens": 361,
+      "duration_ms": 9827
+    },
+    {
+      "ts": "2026-11-28T13:44:00.855+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 5492,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:44:01.931+00:00",
+      "provider": "anthropic",
+      "model": "claude-fake-large",
+      "task": "topics",
+      "status": 500,
+      "input_tokens": 5492,
+      "output_tokens": null,
+      "duration_ms": 1
+    },
+    {
+      "ts": "2026-11-28T13:44:03.280+00:00",
+      "provider": "openai",
+      "model": "gpt-fake-large",
+      "task": "topics",
+      "status": 200,
+      "input_tokens": 5492,
+      "output_tokens": 360,
+      "duration_ms": 9802
+    }
+  ],
+  "modelos_mini_chamados": []
+}

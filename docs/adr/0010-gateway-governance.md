@@ -149,3 +149,25 @@ Limitações novas:
 
 1. **Fluxo interrompido é subcontado.** No `midstream_error` o provider gerou ~151 tokens (604 caracteres entregues), mas o gateway registra só a entrada e 1 token de saída (o que o `message_start` informou): US$ 0,000072, status `failure`. Na desconexão do atendente, o mesmo valor com status `success`. Um provider real cobraria o que gerou; o orçamento da chave fica otimista nesses casos.
 2. **Reserva de orçamento durante o fluxo (não medido):** se a reserva do custo máximo (limitação 2 acima) durar o fluxo inteiro, ~16 s por sugestão, a recusa por reserva perto do teto fica mais provável com F2 em andamento. Fica como hipótese a verificar se o orçamento do `helpdesk-app` ficar apertado.
+
+## Revisão no Passo 15 (2026-11-28)
+
+A F3 assíncrona ([ADR 0011](0011-execution-modes.md)) transforma **uma** solicitação HTTP ao helpdesk em **até 34** requisições ao gateway (uma por lote), cada uma podendo ter até 3 tentativas físicas. A política não mudou; o que foi verificado:
+
+| Requisição | Consome tokens? | Conta no RPM da chave? |
+|---|---|---|
+| `POST /reports/topics` (criação) | não | não (não chama o gateway) |
+| `GET /reports/topics/status/{id}` e `GET /reports/topics/{id}` | não | não |
+| Requisição ao gateway (um lote) | sim | 1 por lote |
+| Tentativa física no provider (retry/fallback) | só a que gera | não (a cadeia conta 1) |
+
+| Cenário (app real em processo, gateway real, chave efêmera) | Resultado | Teste |
+|---|---|---|
+| Orçamento esgotado antes | `failed` `model_budget_exceeded`, `progress 0/137`, **0** chamadas ao provider, mesmo com o primário em `500` | `test_orcamento_esgotado_antes_falha_sem_chamar_o_provider` |
+| RPM 2 e um relatório de 3 lotes | lotes 1 e 2 `200`; o 3º recusado; `failed` `model_throttled` com `progress 300/443`; o lote recusado não chega ao provider | `test_rpm_esgotado_no_meio_encerra_no_lote_recusado` |
+| Orçamento para ~1 lote, 5 lotes | recusa no meio (o gasto vai ao banco em lote, então o gateway pode deixar passar mais um lote antes de recusar); `failed` `model_budget_exceeded`; só lotes autorizados chegaram ao provider | `test_orcamento_que_acaba_durante_o_processamento_encerra_sem_relatorio` |
+| Credencial inválida | `failed` `model_rejected`, nenhuma chamada | `test_credencial_invalida_falha_sem_trocar_de_chave` |
+
+- **Sem contorno:** a app tem uma única chave; recusa não dispara fallback (acontece antes do router) e o executor não repete. O job termina em `failed` e nenhum relatório parcial é publicado.
+- **Custo do mês:** 34 requisições, 222.114 tokens de entrada e 12.162 de saída, **US$ 0,848772** registrados na chave `helpdesk-app`, iguais aos tokens que o provider registrou × preço (`04b-mensal-custo-gateway.json`). É o mesmo trabalho da v1 (Dor 1: US$ 0,85); a diferença é que agora ninguém o abandona no meio.
+- **Orçamento e capacidade:** com 2 workers, no máximo ~US$ 1,70 em relatórios em voo; o orçamento mensal de US$ 20 do `helpdesk-app` paga ~23 relatórios mensais. Um job que esgota o orçamento no meio desperdiça os lotes já pagos (sem retomada, ADR 0012).
