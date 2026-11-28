@@ -44,6 +44,8 @@ Depois do Passo 10, um provider fora do ar derruba a feature dele: duas tentativ
 
 ## Decisão
 
+> **Leitura:** esta seção e a "Decisão por funcionalidade" registram a decisão como foi tomada no Passo 11, quando as quatro features ainda eram síncronas. A cadeia de fallback e a política do mini por feature não mudaram. A forma de entregar a falha mudou na F2 (streaming, [Revisão no Passo 14](#revisão-no-passo-14-2026-11-28)) e na F3 (job assíncrono, [Revisão no Passo 15](#revisão-no-passo-15-2026-11-28)). Onde o texto original diverge do comportamento atual, vale a revisão.
+
 Opção 5, com responsabilidades distribuídas: o **gateway** guarda a cadeia, os destinos físicos e as tentativas; a **app** pede só a capacidade lógica, impõe o deadline global (uma única chamada HTTP, então o prazo não reinicia ao trocar de destino) e registra quando a resposta veio de fallback.
 
 ```mermaid
@@ -109,6 +111,8 @@ flowchart LR
 7. **Justificativa:** sem sugestão o atendente escreve do zero; uma curta revisada é melhor que nenhuma.
 8. **Sem destino:** `503`. Com o primário **travado**, o deadline de 25 s chega antes do equivalente terminar: `503 model_timeout` aos 25 s (limitação aceita até o streaming do Passo 14).
 
+> **Superado pela [Revisão no Passo 14](#revisão-no-passo-14-2026-11-28)** (o texto acima fica como registro da decisão original). Com a F2 em streaming, o primário travado é cortado por 4 s de silêncio e o equivalente entrega o 1º trecho em ~4,8 s, sem o `503` aos 25 s. Sem nenhum destino antes do 1º trecho, a resposta é `503` JSON; depois do 1º trecho, uma falha vira `event: error` dentro do fluxo, sem retry nem fallback.
+
 ### F3 — Relatório: rejeita mini
 1. **Negócio:** consolida milhares de tickets para decisão; ninguém espera na tela; pode ser executado de novo.
 2. **Primário:** `claude-fake-large`. 3. **Técnico:** `gpt-fake-large`, por **lote** (só a chamada que falhou é refeita).
@@ -117,6 +121,8 @@ flowchart LR
 6. **Impacto de aceitar:** um relatório parte large, parte mini teria procedência mista e nada no `TopicsReport` diria isso; contagens erradas viram decisões erradas sem ninguém perceber.
 7. **Justificativa:** custo assimétrico. Esperar e reprocessar custa pouco (Passo 15 trará job assíncrono com deadline de 60 s); um erro silencioso num agregado custa caro. Com amostra pequena e modelo real diferente do simulador, o ganho de disponibilidade não paga o risco.
 8. **Sem destino:** `503`; nenhum relatório parcial, `total_tickets` nunca é ajustado.
+
+> **Superado pela [Revisão no Passo 15](#revisão-no-passo-15-2026-11-28)** (o texto acima fica como registro da decisão original). Com a F3 em Asynchronous Request-Reply, o `POST` responde sempre `202` para uma entrada válida, e a falha aparece no status da tarefa: `200 {"state": "failed", "code": "model_unavailable", "reason": ...}`, em segundos e sempre antes de 60 s. O `GET` do resultado responde `409`. Continua não havendo relatório parcial nem chamada ao mini.
 
 ### F4 — Extração: rejeita mini
 1. **Negócio:** alimenta troca e devolução **sem revisão humana**; erro vira frete, estoque e prejuízo.

@@ -7,8 +7,8 @@ Complemento do README: não substitui nenhuma das dez seções obrigatórias. Aq
 | Item | Valor |
 |---|---|
 | Versão avaliada | **candidata do Passo 16**: `main` em `38c0b1e` + alterações deste passo na árvore de trabalho (só documentação, métricas da `main` e scripts de homologação; nenhum arquivo de `app/`, `gateway/`, `compose.yaml`, `tests/` ou `.env.example` mudou) |
-| Commit de referência | `38c0b1e9baa160a844d978423304754d3038d086` (Passo 15), que é também o `origin/main` publicado |
-| Commit homologado | o commit que o Igor criar com estas alterações (o Passo 16 foi conduzido sem commit, a pedido); ver seção 17 |
+| Commit de referência | `38c0b1e9baa160a844d978423304754d3038d086` (Passo 15), o `origin/main` publicado durante a homologação |
+| Commit homologado | `6bb1e532cdd2c653926549815f153fafecf7bf84` ("Consolidacao final de arquitetura, ADRs e evidencias"), a candidata commitada e publicada; é o `origin/main` do fork. Em relação a `38c0b1e`, não muda nada em `app/`, `gateway/`, `compose.yaml` nem `tests/` (seção 17) |
 | `v1-coupled` | tag anotada `07c2026d` → commit `8028305` (publicada) |
 | `v2-decoupled` | tag anotada `c954c434` → commit `b637c5a` (publicada) |
 | Repositório base | `a1aedd7` ("initial commit", `upstream/main`) |
@@ -40,7 +40,7 @@ Complemento do README: não substitui nenhuma das dez seções obrigatórias. Aq
 | Repositório base | `a1aedd7` | aplicação original | `upstream/main`; `app/` com `llm.py` e dois SDKs |
 | `v1-coupled` | `8028305` (tag anotada) | aplicação original + caracterização + diagnóstico | `git diff a1aedd7 v1-coupled -- app/` **vazio**; também vazio para `provider-fake/ edge/ data/ compose.yaml .env.example`; contém `tests/characterization/` (32 testes), `docs/diagnostico/` e `docs/model-comparison/` |
 | `v2-decoupled` | `b637c5a` (tag anotada) | desacoplada, só pelo gateway, capacidades lógicas, sem chaves de provider, mesmo comportamento | sem `gpt-fake`/`claude-fake`, sem chaves de provider e sem SDK `anthropic` em `app/` (`03`); `app` recebe só `GATEWAY_URL` e `GATEWAY_API_KEY` (na v2, o valor era a master key do gateway; a chave virtual própria chegou no Passo 12); caracterização **32/32** (`05`) |
-| `main` | `38c0b1e` + candidata | arquitetura final | seções 6 a 11 |
+| `main` | `6bb1e53` (candidata publicada) | arquitetura final | seções 6 a 11 |
 
 A ordem dos commits mostra a sequência exigida: caracterização e tag v1 (`8028305`) antes da ferramenta de métricas (`13fc247`), plano (`b3fdeb2`), gateway (`6efadeb`), piloto (`4a3447a`) e refatoração (`b637c5a`, tag v2); resiliência, fallback e governança (`062b25f`, `ce6c041`, `8227f5a`) e as mudanças deliberadas de contrato (`a7650bc`, `2ca9462`, `38c0b1e`) vêm **depois** da tag v2. `v1-coupled` é ancestral de `v2-decoupled`, que é ancestral da `main`. As tags no `origin` apontam para os mesmos objetos que as locais.
 
@@ -285,7 +285,7 @@ Critérios de aceite do enunciado, todos obrigatórios. Situação = resultado o
 | RC2 | Restrições | `cp .env.example .env && docker compose up -d --build --wait` + health 200, sem passo manual | `compose.yaml`, bootstrap | clone limpo | `30`: 28 s, `HTTP/1.1 200 OK` | 0008 | aprovado |
 | RC3 | Restrições | `provider-fake/`, `edge/`, `data/` inalterados | — | `git diff a1aedd7 HEAD -- provider-fake/ edge/ data/` + `git status` | `02` (vazio) | — | aprovado |
 | RC4 | Restrições | todo serviço além dos 4 tem ADR | `gateway-db`, `gateway-bootstrap` | `docker compose config --services` | ADR 0007, 0008 | 0007, 0008 | aprovado |
-| PB1 | Entregável | fork público, `main` final e as duas tags publicadas | GitHub | `git ls-remote`, API pública | `01`; seção 17 | — | **pendente**: tags publicadas e fork público; a `main` publicada é o Passo 15, falta o commit e o push do Passo 16 (ação do Igor) |
+| PB1 | Entregável | fork público, `main` final e as duas tags publicadas | GitHub | `git ls-remote`, API pública | `01`; seção 17 | — | aprovado: fork público, tags publicadas apontando para os mesmos objetos das locais, `origin/main` = `6bb1e53` (Passo 16) |
 
 ## 6. Métricas
 
@@ -526,7 +526,7 @@ Segurança ([`20-seguranca-publicacao.txt`](homologacao/evidencias/20-seguranca-
 | NC-07 | Linha `Nível:` dos ADRs 0008 e 0012 com comentário entre parênteses | melhoria | AD1 | linha exata `- Nível: solução` e a observação numa linha própria | corrigida |
 | NC-08 | Tabela de fallback com tempos e caminho de evidência do Passo 11 e colunas diferentes das pedidas | relevante | GW6, RC1 | tabela refeita com as colunas pedidas e a medição deste passo | corrigida |
 | NC-09 | Visão geral com tabela de pendências e mais de dois parágrafos; seções fora da ordem do enunciado | melhoria | RC1 | reescrita em dois parágrafos; seções reordenadas | corrigida |
-| NC-10 | A versão homologada ainda não é um commit publicado | bloqueante para a entrega | PB1 | commit e push pelo Igor (comandos na seção 17); repetir o clone limpo a partir do fork | **pendente** |
+| NC-10 | A versão homologada ainda não é um commit publicado | bloqueante para a entrega | PB1 | commit e push pelo Igor como `6bb1e53`; clone limpo repetido a partir do fork publicado (seção 17) | corrigida |
 | L-01 | Tarefas da F3 em memória: perdidas num reinício; um processo só | limitação conhecida | — | fora do escopo do enunciado; ADR 0012 | aceita |
 | L-02 | Gateway é dependência única de todas as features | limitação conhecida | — | ADR 0003; HA do gateway é evolução futura | aceita |
 | L-03 | Experimentos com simulador determinístico, um host, um consumidor por vez | limitação conhecida | — | seção 16 | aceita |
@@ -545,7 +545,7 @@ Nenhuma correção tocou `app/`, `gateway/`, `compose.yaml` ou `tests/`, então 
 
 ## 17. Resultado final
 
-**Critérios de aceite do enunciado: 32 de 32 aprovados sobre a versão candidata** (seção 5, grupos DC, ME, PR, GW, FX, AD, RC), todos com evidência reproduzível produzida neste passo, inclusive num clone limpo. **A entrega ainda não está homologada**, porque o critério de publicação (PB1) está pendente: a candidata não foi commitada nem publicada, por decisão do Igor, e "a versão validada corresponde ao commit publicado" só pode ser verdade depois disso.
+**Critérios de aceite do enunciado: 33 de 33 aprovados.** Os 32 critérios técnicos (seção 5, grupos DC, ME, PR, GW, FX, AD, RC) foram aprovados sobre a candidata, com evidência reproduzível produzida neste passo, inclusive num clone limpo. O critério de publicação (PB1) foi fechado quando a candidata foi commitada e publicada como `6bb1e53`, que é o `origin/main` do fork.
 
 | Grupo | Critérios obrigatórios | Aprovados | Reprovados | Pendentes |
 |---|---|---|---|---|
@@ -560,21 +560,22 @@ Nenhuma correção tocou `app/`, `gateway/`, `compose.yaml` ou `tests/`, então 
 | ADRs | 4 | 4 | 0 | 0 |
 | Documentação | 1 | 1 | 0 | 0 |
 | Integridade | 3 | 3 | 0 | 0 |
-| Publicação | 1 | 0 | 0 | 1 |
-| **Total** | **33** | **32 (97 %)** | **0** | **1** |
+| Publicação | 1 | 1 | 0 | 0 |
+| **Total** | **33** | **33 (100 %)** | **0** | **0** |
 
-Para fechar (ação do Igor, na raiz do repositório):
+**Publicação e verificação pós-push (2026-11-28, 19:40–20:40 UTC).** O Passo 16 foi commitado e publicado como `6bb1e53`. `git ls-remote origin` mostra `refs/heads/main` = `6bb1e53` e as tags nos mesmos objetos das locais (`v1-coupled` → `8028305`, `v2-decoupled` → `b637c5a`). O fork responde sem credencial, ou seja, é público. Entre `38c0b1e` e `6bb1e53` nada mudou em `app/`, `gateway/`, `compose.yaml` ou `tests/`. Depois do push, a verificação foi repetida num clone novo do fork, em diretório temporário e com projeto compose próprio:
 
-```bash
-git add -A
-git status                       # conferir: README, docs/, metrics/results/main.*; nada em app/, gateway/, tests/
-git commit -m "docs: consolidate final architecture measurement, ADRs and acceptance evidence"
-git push origin main
-git ls-remote origin refs/heads/main    # deve mostrar o hash do commit acima
-git ls-remote --tags origin             # v1-coupled^{} = 8028305..., v2-decoupled^{} = b637c5a...
-```
+| Verificação | Resultado |
+|---|---|
+| `cp .env.example .env && docker compose up -d --build --wait` + `curl localhost:8000/health` | sobe em 28 s, `HTTP/1.1 200 OK`, `gateway-bootstrap` `Exited (0)` |
+| `bash docs/homologacao/rodar_suites.sh` | métricas 64, caracterização 32, resiliência 33, fallback 42, governança 33, execução 162 (+1 opt-in); nenhuma falha |
+| `homologar.py todos` | todos os critérios `OK`: F1 ≤ 3 s, F2 com 1º trecho em 0,81 s (5 % do total), F3 `202` em 2 ms, timeout da F1/F4 → `200` em 4,1 s, fallback técnico com ≤ 2 tentativas no primário nas 4 capacidades, dois `large` fora conforme a tabela, `midstream_error` → `event: error`, nenhum `504` da borda |
+| `validar_relatorio.py mensal` e `falha-60s` | mês `done` em 335,6 s, `total_tickets` 5000, 34 chamadas `topics` 200; com os dois providers fora, `failed` com motivo em 5,2 s; nenhum `504` |
+| Roteiro de governança do README | recusa por orçamento (`budget_exceeded`) e por RPM (`429`, `Retry-After: 60`) com a contagem do `/admin/calls` inalterada (3 → 3, 6 → 6) |
+| Troca de modelo do README | `ticket-classification` passou de `gpt-fake-large` para `claude-fake-large` com `restart` só do gateway; o container da app manteve o mesmo Id, o mesmo início e `RestartCount=0` |
+| Tag `v2-decoupled` num clone do fork | sobe, health 200, caracterização `32 passed`, `app` só com `GATEWAY_URL` e `GATEWAY_API_KEY`, greps vazios, só modelos `large` no `/admin/calls` |
 
-Depois do push, a verificação final é repetir a seção 6 do roteiro num clone do fork (`git clone https://github.com/igorblopes/desafio-arquitetura-era-ia-1 helpdesk-validation`), com o comando obrigatório, o health e `bash docs/homologacao/rodar_suites.sh`. Nenhuma tag nova é necessária; as duas tags existentes não mudam.
+Nenhuma tag nova é necessária; as duas tags existentes não mudam.
 
 ## 18. Retrospectiva arquitetural
 
